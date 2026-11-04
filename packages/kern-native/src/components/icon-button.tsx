@@ -44,12 +44,12 @@ export type NativeIconButtonShape = "pill" | "square";
 export type NativeIconButtonWidth = "default" | "narrow" | "wide";
 
 const ICON_BUTTON_BOX: Record<NativeIconButtonSize, number> = {
-  xs: 32,
-  sm: 36,
+  xs: 28,
+  sm: 32,
   default: 40,
-  md: 56,
-  lg: 96,
-  xl: 136,
+  md: 44,
+  lg: 48,
+  xl: 56,
   "2xl": 96,
   "3xl": 136,
 };
@@ -60,20 +60,20 @@ const ICON_BUTTON_SQUARE_RADIUS: Record<NativeIconButtonSize, number> = {
   default: 12,
   md: 12,
   lg: 16,
-  xl: 28,
+  xl: 16,
   "2xl": 28,
   "3xl": 28,
 };
 
 const ICON_BUTTON_PRESSED_RADIUS: Record<NativeIconButtonSize, number> = {
-  xs: 4,
-  sm: 4,
+  xs: 8,
+  sm: 8,
   default: 8,
-  md: 8,
+  md: 12,
   lg: 12,
   xl: 16,
-  "2xl": 16,
-  "3xl": 16,
+  "2xl": 28,
+  "3xl": 28,
 };
 
 export type NativeIconButtonStyleOptions = {

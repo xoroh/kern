@@ -21,7 +21,7 @@ export function toggleStyles(
     borderRadius: Number.parseFloat(scheme.shape.full),
     overflow: "hidden",
     paddingHorizontal: 12,
-    backgroundColor: pressed ? scheme.color.primary : "transparent",
+    backgroundColor: pressed ? scheme.color.secondaryContainer : "transparent",
     opacity: disabled ? DISABLED_CONTENT_OPACITY : 1,
   };
 }
@@ -64,7 +64,7 @@ export function Toggle({
       {...props}
       testID={testID ?? "kern-toggle"}
       role="button"
-      aria-selected={active}
+      aria-pressed={active}
       aria-disabled={disabled ?? undefined}
       disabled={disabled ?? undefined}
       hitSlop={hitSlop ?? { top: 8, bottom: 8, left: 8, right: 8 }}
@@ -83,12 +83,18 @@ export function Toggle({
         <>
           <Text
             variant="label"
-            style={active ? { color: scheme.color.onPrimary } : undefined}
+            style={
+              active ? { color: scheme.color.onSecondaryContainer } : undefined
+            }
           >
             {children}
           </Text>
           <StateLayer
-            ink={active ? scheme.color.onPrimary : scheme.color.onSurface}
+            ink={
+              active
+                ? scheme.color.onSecondaryContainer
+                : scheme.color.onSurface
+            }
             radius={Number.parseFloat(scheme.shape.full)}
             visible={pressedState && !disabled}
           />

@@ -95,13 +95,19 @@ export function ToggleGroup({
               justifyContent: "center",
               paddingHorizontal: 12,
               borderRadius: Number.parseFloat(scheme.shape.full),
-              backgroundColor: active ? scheme.color.primary : "transparent",
+              backgroundColor: active
+                ? scheme.color.secondaryContainer
+                : "transparent",
               opacity: option.disabled ? DISABLED_CONTENT_OPACITY : 1,
             }}
           >
             <Text
               variant="label"
-              style={active ? { color: scheme.color.onPrimary } : undefined}
+              style={
+                active
+                  ? { color: scheme.color.onSecondaryContainer }
+                  : undefined
+              }
             >
               {option.label}
             </Text>

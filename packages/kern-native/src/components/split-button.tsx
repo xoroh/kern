@@ -54,9 +54,9 @@ const SPLIT_HEIGHT: Record<NativeSplitButtonSize, number> = {
   xs: 32,
   sm: 36,
   default: 40,
-  md: 56,
-  lg: 96,
-  xl: 136,
+  md: 48,
+  lg: 56,
+  xl: 96,
 };
 
 const SPLIT_OVERFLOW_WIDTH: Record<NativeSplitButtonSize, number> = {
@@ -100,7 +100,7 @@ export function splitButtonStyles(
     variant === "tonal"
       ? scheme.color.onSecondaryContainer
       : variant === "outlined"
-        ? scheme.color.onSurfaceVariant
+        ? scheme.color.primary
         : scheme.color.onPrimary;
   const border: ViewStyle =
     variant === "outlined"

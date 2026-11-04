@@ -210,21 +210,30 @@ describe("iconButtonStyles", () => {
 });
 
 describe("iconButton M3 sizes + selected treatments", () => {
-  it("walks the M3 size ladder XS 32 to XL 136", async () => {
+  it("walks the M3 size ladder XS 28 to XL 136 (web parity)", async () => {
     expect(
       iconButtonStyles("standard", false, false, undefined, "xs").width,
+    ).toBe(28);
+    expect(
+      iconButtonStyles("standard", false, false, undefined, "sm").width,
     ).toBe(32);
     expect(
       iconButtonStyles("standard", false, false, undefined, "default").width,
     ).toBe(40);
     expect(
       iconButtonStyles("standard", false, false, undefined, "md").width,
-    ).toBe(56);
+    ).toBe(44);
     expect(
       iconButtonStyles("standard", false, false, undefined, "lg").width,
-    ).toBe(96);
+    ).toBe(48);
     expect(
       iconButtonStyles("standard", false, false, undefined, "xl").width,
+    ).toBe(56);
+    expect(
+      iconButtonStyles("standard", false, false, undefined, "2xl").width,
+    ).toBe(96);
+    expect(
+      iconButtonStyles("standard", false, false, undefined, "3xl").width,
     ).toBe(136);
   });
 
