@@ -77,4 +77,24 @@ describe("PulseButton", () => {
     );
     expect(screen.getByTestId("pb-link")).not.toHaveAttribute("href");
   });
+
+  it("uses canonical motion + state-layer tokens on icon and bloom nodes", () => {
+    render(
+      <PulseButton icon={<svg />} testID="pb-tokens">
+        Tokens
+      </PulseButton>,
+    );
+    const btn = screen.getByTestId("pb-tokens");
+    const icon = btn.querySelector('[data-slot="pulse-icon"]');
+    const bloom = btn.querySelector('[data-slot="pulse-bloom"]');
+    expect(icon?.className ?? "").toContain("--sys-motion-spring-spatial-fast");
+    expect(icon?.className ?? "").not.toContain("spring-fast-spatial");
+    expect(bloom?.className ?? "").toContain(
+      "--sys-motion-spring-effects-default",
+    );
+    expect(bloom?.className ?? "").not.toContain("spring-fast-effects");
+    expect(bloom?.className ?? "").toContain("var(--sys-state-hover)");
+    expect(bloom?.className ?? "").toContain("var(--sys-state-press)");
+    expect(bloom?.className ?? "").not.toContain("state-layer-opacity");
+  });
 });

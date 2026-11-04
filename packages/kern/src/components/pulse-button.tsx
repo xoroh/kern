@@ -132,7 +132,7 @@ function InlinePulseSpinner() {
  * Consumes the exact same variant/color/size/shape token tables as `Button`
  * via `button-shared.ts` (D1024 C1 & C4), locking `border-radius` across
  * rest, hover, press, and toggle while expressing tactile feedback through:
- * 1. Spring scale pulse (`--sys-motion-spring-fast-spatial`, 0.97 press / 1.015 hover),
+ * 1. Spring scale pulse (`--sys-motion-spring-spatial-fast`, 0.97 press),
  * 2. Radial state-layer bloom (`[data-slot="pulse-bloom"]`),
  * 3. Kinetic icon micro-nudge (1.5px shift / 1.08 scale on active).
  */
@@ -200,7 +200,7 @@ export function PulseButton(props: PulseButtonProps) {
       data-slot="pulse-icon"
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 transition-transform [transition-timing-function:var(--sys-motion-spring-fast-spatial)] [transition-duration:var(--sys-motion-spring-fast-spatial-duration)] group-active/button:scale-[1.08] group-active/button:translate-x-[1.5px] motion-reduce:transition-none motion-reduce:group-active/button:scale-100 motion-reduce:group-active/button:translate-x-0",
+        "inline-flex shrink-0 transition-transform [transition-timing-function:var(--sys-motion-spring-spatial-fast)] [transition-duration:var(--sys-motion-duration-short3)] group-active/button:scale-[1.08] group-active/button:translate-x-[1.5px] motion-reduce:transition-none motion-reduce:group-active/button:scale-100 motion-reduce:group-active/button:translate-x-0",
         flipIcon && "rtl:scale-x-[-1]",
       )}
     >
@@ -211,7 +211,7 @@ export function PulseButton(props: PulseButtonProps) {
     <span
       data-slot="pulse-bloom"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 rounded-[inherit] bg-current opacity-0 scale-75 transition-[transform,opacity] [transition-timing-function:var(--sys-motion-spring-fast-effects)] [transition-duration:var(--sys-motion-spring-fast-effects-duration)] group-hover/button:opacity-[var(--sys-state-hover-state-layer-opacity)] group-hover/button:scale-100 group-active/button:opacity-[var(--sys-state-pressed-state-layer-opacity)] group-active/button:scale-100 motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] bg-current opacity-0 scale-75 transition-[transform,opacity] [transition-timing-function:var(--sys-motion-spring-effects-default)] [transition-duration:var(--sys-motion-duration-medium1)] group-hover/button:opacity-[var(--sys-state-hover)] group-hover/button:scale-100 group-active/button:opacity-[var(--sys-state-press)] group-active/button:scale-100 motion-reduce:transition-none"
     />
   );
   const content = (
