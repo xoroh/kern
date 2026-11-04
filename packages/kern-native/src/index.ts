@@ -43,6 +43,15 @@ export type { NativeBadgeProps } from "./components/badge";
 export { Badge } from "./components/badge";
 export type { NativeBillingPageProps } from "./components/billing-page";
 export { BillingPage } from "./components/billing-page";
+export type {
+  NativeBloomButtonColor,
+  NativeBloomButtonIconPosition,
+  NativeBloomButtonProps,
+  NativeBloomButtonShape,
+  NativeBloomButtonSize,
+  NativeBloomButtonVariant,
+} from "./components/bloom-button";
+export { BloomButton, bloomButtonStyles } from "./components/bloom-button";
 export type { NativeBottomAppBarProps } from "./components/bottom-app-bar";
 export {
   BOTTOM_APP_BAR_HEIGHT,
