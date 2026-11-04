@@ -19,6 +19,7 @@ import { AUTOCOMPLETE_CONFIGURATOR } from "./configurators/autocomplete";
 import { AVATAR_CONFIGURATOR } from "./configurators/avatar";
 import { BADGE_CONFIGURATOR } from "./configurators/badge";
 import { BANNER_CONFIGURATOR } from "./configurators/banner";
+import { BLOOM_BUTTON_CONFIGURATOR } from "./configurators/bloom-button";
 import { BUTTON_CONFIGURATOR } from "./configurators/button";
 import { CALENDAR_CONFIGURATOR } from "./configurators/calendar";
 import { CARD_CONFIGURATOR } from "./configurators/card";
@@ -68,6 +69,7 @@ import { AVATAR_EXAMPLES } from "./examples/avatar";
 import { BADGE_EXAMPLES } from "./examples/badge";
 import { BANNER_EXAMPLES } from "./examples/banner";
 import { BILLING_PAGE_EXAMPLES } from "./examples/billing-page";
+import { BLOOM_BUTTON_EXAMPLES } from "./examples/bloom-button";
 import { BOTTOM_APP_BAR_EXAMPLES } from "./examples/bottom-app-bar";
 import { BOTTOM_SHEET_EXAMPLES } from "./examples/bottom-sheet";
 import { BOTTOM_SHEET_PICKER_EXAMPLES } from "./examples/bottom-sheet-picker";
@@ -217,6 +219,7 @@ export const EXAMPLES: Record<string, ExampleSpec[]> = {
   BottomSheet: BOTTOM_SHEET_EXAMPLES,
   ButtonGroup: BUTTON_GROUP_EXAMPLES,
   Button: BUTTON_EXAMPLES,
+  BloomButton: BLOOM_BUTTON_EXAMPLES,
   Calendar: CALENDAR_EXAMPLES,
   Card: CARD_EXAMPLES,
   Carousel: CAROUSEL_EXAMPLES,
@@ -346,6 +349,7 @@ export const CONFIGURATORS: Record<string, ConfiguratorSpec> = {
   Badge: BADGE_CONFIGURATOR,
   Banner: BANNER_CONFIGURATOR,
   Button: BUTTON_CONFIGURATOR,
+  BloomButton: BLOOM_BUTTON_CONFIGURATOR,
   Calendar: CALENDAR_CONFIGURATOR,
   Card: CARD_CONFIGURATOR,
   Carousel: CAROUSEL_CONFIGURATOR,

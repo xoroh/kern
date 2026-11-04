@@ -680,6 +680,17 @@ export const A11Y: Record<string, A11yPage> = {
       },
     },
   },
+  "web/bloom-button": {
+    page: "web/bloom-button",
+    measured: false,
+    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
+    demos: {
+      BloomButton: {
+        hasLiveDemo: false,
+        expectations: [],
+      },
+    },
+  },
   "web/boot-indicator": {
     page: "web/boot-indicator",
     measured: false,
@@ -6730,6 +6741,17 @@ export const A11Y: Record<string, A11yPage> = {
     note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
     demos: {
       BillingPage: {
+        hasLiveDemo: false,
+        expectations: [],
+      },
+    },
+  },
+  "mobile/bloom-button": {
+    page: "mobile/bloom-button",
+    measured: false,
+    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
+    demos: {
+      BloomButton: {
         hasLiveDemo: false,
         expectations: [],
       },
