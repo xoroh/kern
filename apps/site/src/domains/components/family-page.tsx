@@ -9,14 +9,10 @@
  */
 import { CatchNotFound, Link, notFound } from "@tanstack/react-router";
 import { Kicker } from "../../components/chrome/kicker";
-import {
-  ComponentPage as ComponentDocPage,
-  familyTier,
-} from "../../components/docs/component-page";
-import { docForExport, getDoc, type Platform } from "../../content";
+import { ComponentPage as ComponentDocPage } from "../../components/docs/component-page";
+import { getDoc, type Platform } from "../../content";
 import { COMPONENTS } from "../../generated/manifest";
 import { siblingNavTier } from "../../systems/component-nav";
-import { familyHref } from "../../systems/tier-nav";
 import { PageCard } from "../shared/chrome/page-card";
 import { SiteLayout } from "../shared/chrome/site-layout";
 import {
@@ -30,7 +26,6 @@ import {
 export function FamilyPage({
   slug,
   requestedTab,
-  door,
   familyBase,
   siblingBase,
   siblingSlugs,
@@ -38,8 +33,6 @@ export function FamilyPage({
 }: {
   slug: string;
   requestedTab: Platform | undefined;
-  /** Nav door this page belongs to (Components or Core). */
-  door: { label: string; href: string };
   /** URL base for tab links ("components/m3" or "core"). */
   familyBase: string;
   /** URL base for prev/next links (same vocabulary as familyBase). */
@@ -54,7 +47,6 @@ export function FamilyPage({
       <FamilyBody
         slug={slug}
         requestedTab={requestedTab}
-        door={door}
         familyBase={familyBase}
         siblingBase={siblingBase}
         siblingSlugs={siblingSlugs}
@@ -67,7 +59,6 @@ export function FamilyPage({
 function FamilyBody({
   slug,
   requestedTab,
-  door,
   familyBase,
   siblingBase,
   siblingSlugs,
@@ -75,7 +66,6 @@ function FamilyBody({
 }: {
   slug: string;
   requestedTab: Platform | undefined;
-  door: { label: string; href: string };
   familyBase: string;
   siblingBase: string;
   siblingSlugs: string[];
@@ -120,22 +110,6 @@ function FamilyBody({
     throw notFound();
   }
 
-  // Same component under another name on the other renderer (web `link`
-  // vs native `LinkButton`): the tabs cannot reach it, so the page names it
-  // instead of stranding the reader. The link goes to the peer's canonical
-  // tier home (D1003: one family, one URL).
-  const peerPlatform: Platform = active === "web" ? "mobile" : "web";
-  const crossPeer = doc.meta.nativePeer
-    ? docForExport(peerPlatform, doc.meta.nativePeer)
-    : undefined;
-  const peerNote =
-    crossPeer && crossPeer.slug !== slug
-      ? {
-          label: `${crossPeer.name} (${peerPlatform === "web" ? "Web" : "React Native"})`,
-          href: familyHref(crossPeer.slug),
-        }
-      : undefined;
-
   const titleFor = (s: string) =>
     getDoc("web", s)?.name ?? getDoc("mobile", s)?.name ?? s;
   const { prev, next } = siblingNavTier(
@@ -154,12 +128,6 @@ function FamilyBody({
           familySlug={slug}
           systemLabel={systemLabel}
           tabs={available}
-          peerNote={peerNote}
-          tiers={{
-            web: webDoc ? familyTier(webDoc.parts, "web") : null,
-            mobile: mobileDoc ? familyTier(mobileDoc.parts, "mobile") : null,
-          }}
-          door={door}
           familyBase={familyBase}
           prev={prev}
           next={next}

@@ -102,7 +102,6 @@ function ButtonFamilyMemberRoute() {
     <FamilyPage
       slug={component}
       requestedTab={tab}
-      door={{ label: BUTTONS_FAMILY.title, href: BUTTONS_FAMILY.href }}
       familyBase="components/buttons"
       siblingBase={BUTTONS_FAMILY.href}
       siblingSlugs={familyMemberSlugs(BUTTONS_FAMILY)}

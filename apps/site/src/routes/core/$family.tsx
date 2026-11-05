@@ -104,7 +104,6 @@ function CoreFamilyPage() {
     <FamilyPage
       slug={family}
       requestedTab={tab}
-      door={{ label: "Core", href: "/core" }}
       familyBase="core"
       siblingBase="/core"
       siblingSlugs={coreFamilySlugs(FAMILIES)}

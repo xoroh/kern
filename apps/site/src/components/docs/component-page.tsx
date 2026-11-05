@@ -29,6 +29,7 @@
  * a silent absence.
  */
 
+import { Link } from "@tanstack/react-router";
 import { cn } from "@xoroh/kern";
 import { STATE_LAYER_OPACITIES } from "@xoroh/kern-tokens";
 import { useState } from "react";
@@ -41,28 +42,29 @@ import type {
 } from "../../content/types";
 import { useDemoRegistries, useShowcaseRegistry } from "../../demos/lazy";
 import {
-  Breadcrumbs,
-  type Crumb,
   PlatformTabs,
   savePlatformChoice,
 } from "../../domains/shared/chrome/docs-shell-parts";
-import { FOCUS_RING, PILL_ACTIVE, STATE_LAYERS, TRANSITION } from "../../domains/shared/systems/ui";
-import { componentFamilyForSlug } from "../../systems/component-families";
+import {
+  FOCUS_RING,
+  PILL_ACTIVE,
+  STATE_LAYERS,
+  TRANSITION,
+} from "../../domains/shared/systems/ui";
 import type { A11yPage } from "../../generated/a11y";
 import { A11Y } from "../../generated/a11y";
 import { COMPONENTS } from "../../generated/manifest";
 import { PROPS_TABLE } from "../../generated/props-table";
 import { Configurator } from "../../showcase/configurator";
-import { CopyButton } from "../../showcase/copy-button";
+import { COPY_BUTTON_CLASS, CopyButton } from "../../showcase/copy-button";
 import { ExampleList } from "../../showcase/example";
+import { componentFamilyForSlug } from "../../systems/component-families";
 import { hasCustomization, hasLimitations } from "../../systems/grammar";
-import { maturityForExports } from "../../systems/maturity";
 import {
   registrySearchHref,
   THEME_CONFIGURATOR_HREF,
 } from "../../systems/playground-links";
 import { familyHref } from "../../systems/tier-nav";
-import { CopyMarkdownButton } from "../chrome/copy-markdown-button";
 import { HighlightedCode } from "./highlight";
 import { InstallTabs } from "./install-tabs";
 
@@ -105,8 +107,6 @@ const SMALL = ts("body-small");
 const TINY = ts("label-small");
 /** Field names and small definitions. */
 const LABEL = ts("label-medium");
-/** The lede under the page title. */
-const LEDE = ts("title-medium");
 /** Literal code and token ids. Mono is deliberate; the SIZE is on-scale. */
 const CODE = `font-mono ${ts("body-small")}`;
 /** Keyboard keys. Mono, label weight — they read as pressable literals. */
@@ -238,134 +238,6 @@ export function familyTier(
     builtFrom: union(rows.map((r) => r.builtFrom)).map(linkFor),
     usedBy: union(rows.map((r) => r.usedBy)).map(linkFor),
   };
-}
-
-const TIER_BADGE: Record<FamilyTier["tier"], string> = {
-  core: "Core · M3 primitive",
-  component: "Component · composite",
-};
-
-function TierStrip({
-  tiers,
-  active,
-}: {
-  tiers: { web: FamilyTier | null; mobile: FamilyTier | null };
-  active: Platform;
-}) {
-  const mine = active === "web" ? tiers.web : tiers.mobile;
-  if (!mine) return null;
-  const other = active === "web" ? tiers.mobile : tiers.web;
-  const otherLabel = active === "web" ? "Native" : "Web";
-  const showLinks = (links: TierLink[], cap = 8) => {
-    const shown = links.slice(0, cap);
-    const rest = links.length - shown.length;
-    return (
-      <>
-        {shown.map((l, i) => (
-          <span key={l.label}>
-            {i > 0 ? ", " : null}
-            {l.href ? (
-              <a
-                href={l.href}
-                className="text-(--sys-color-secondary) no-underline hover:underline"
-              >
-                <code className="font-mono">{l.label}</code>
-              </a>
-            ) : (
-              <code className="font-mono">{l.label}</code>
-            )}
-          </span>
-        ))}
-        {rest > 0 ? <span> (+{rest} more)</span> : null}
-      </>
-    );
-  };
-  return (
-    <div className={`flex flex-col gap-1.5 ${SMALL}`}>
-      <p className={`m-0 flex flex-wrap items-center gap-2 ${INK_SOFT}`}>
-        <a
-          href={`/reference?tier=${mine.tier}`}
-          className="rounded-full bg-(--sys-color-tertiary-container) px-3 py-1 font-mono text-(--sys-color-on-tertiary-container) no-underline"
-        >
-          {TIER_BADGE[mine.tier]}
-        </a>
-        {other && other.tier !== mine.tier ? (
-          <span>
-            ({otherLabel}: {other.tier === "core" ? "Core" : "Component"})
-          </span>
-        ) : null}
-      </p>
-      {mine.builtFrom.length > 0 ? (
-        <p className={`m-0 ${INK_SOFT}`}>
-          Built from {showLinks(mine.builtFrom)}
-        </p>
-      ) : null}
-      {mine.usedBy.length > 0 ? (
-        <p className={`m-0 ${INK_SOFT}`}>Used by {showLinks(mine.usedBy)}</p>
-      ) : null}
-    </div>
-  );
-}
-
-/**
- * Section 1 — Header + metadata strip. Facts before prose: this is what makes
- * a page read as a reference rather than a blog post.
- */
-/**
- * M3-style header links row. One line: state · package · elevation, then
- * reference links (spec ↗ · source ↗ · bundle ↗ · a11y ↗), then copy actions.
- * Replaces the 10-chip description list — facts stay, chrome shrinks to a
- * single wrapping row like MUI's header links.
- */
-function HeaderLinks({
-  doc,
-  platform,
-}: {
-  doc: ComponentDoc;
-  platform: Platform;
-}) {
-  const { meta } = doc;
-  const elev = elevationLabel(meta.elevation, meta.elevationBacked !== false);
-  const maturity = maturityForExports(
-    doc.parts,
-    platform === "web" ? "web" : "native",
-  );
-  const state = meta.state ?? maturity?.state;
-  const version = meta.version ?? maturity?.version;
-  const facts = [state, version, meta.package, `elevation ${elev.text}`].filter(
-    Boolean,
-  );
-  const links: { label: string; href?: string }[] = [
-    {
-      label: "M3 spec",
-      href:
-        typeof meta.specUrl === "string" && meta.specUrl !== "none"
-          ? meta.specUrl
-          : undefined,
-    },
-    { label: "Source", href: meta.sourceUrl },
-    { label: "Bundle", href: meta.bundleUrl },
-    { label: "WAI-ARIA", href: meta.apgUrl },
-  ];
-  return (
-    <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${SMALL}`}>
-      <span className={`${INK_SOFT}`}>{facts.join(" · ")}</span>
-      {links.map((l) =>
-        l.href ? (
-          <a
-            key={l.label}
-            href={l.href}
-            rel="noreferrer"
-            target="_blank"
-            className="text-(--sys-color-secondary) no-underline hover:underline"
-          >
-            {l.label} <span aria-hidden="true">↗</span>
-          </a>
-        ) : null,
-      )}
-      <CopyMarkdownButton platform={platform} />
-    </div>
-  );
 }
 
 /* ------------------------------------------------- grammar: demo */
@@ -1519,18 +1391,14 @@ function Footer({
  * `?tab=` links — the switch works without JavaScript and crawlers see
  * both renderers — and picking one remembers the choice for the next visit.
  * A family documented on one renderer only renders no tabs (a tab that
- * goes nowhere is a lie); a `peerNote` then points at the same component
- * under its other-renderer name where one exists.
+ * goes nowhere is a lie).
  */
 export function ComponentPage({
   doc,
   platform,
+  tabs,
   familySlug,
   systemLabel,
-  tabs,
-  peerNote,
-  tiers,
-  door,
   familyBase,
   prev,
   next,
@@ -1543,33 +1411,14 @@ export function ComponentPage({
   systemLabel: string;
   /** The renderers this family is documented on (one or both). */
   tabs: Platform[];
-  /** Same component under another name on the other renderer, if any. */
-  peerNote?: { label: string; href: string };
-  /** IA tiers for both renderers (null where the family is undocumented). */
-  tiers: { web: FamilyTier | null; mobile: FamilyTier | null };
-  /**
-   * Tier door chrome (D1003): the nav door this page belongs to and the URL
-   * base its tab links use. Components pages pass Components + components/m3;
-   * core pages pass Core + core. Required — a family page must know its door.
-   */
-  door: { label: string; href: string };
   familyBase: string;
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
 }) {
-  const [sectionTab, setSectionTab] = useState<"overview" | "specs" | "a11y">("overview");
+  const [sectionTab, setSectionTab] = useState<"overview" | "specs" | "a11y">(
+    "overview",
+  );
   const parentFamily = componentFamilyForSlug(familySlug);
-  const crumbs: Crumb[] =
-    door.href !== "/components" && door.href !== "/core"
-      ? [
-          { label: "Components", href: "/components" },
-          { label: door.label, href: door.href },
-          { label: doc.name },
-        ]
-      : [
-          { label: door.label, href: door.href },
-          { label: doc.name },
-        ];
   const platformTabs = tabs.map((id) => ({
     id,
     label: id === "web" ? "Web" : "React Native",
@@ -1578,7 +1427,6 @@ export function ComponentPage({
   return (
     <article className="flex min-w-0 flex-col gap-16" data-copy-md-root>
       <header className="flex flex-col gap-4">
-        <Breadcrumbs items={crumbs} />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <h1 className={H1}>{doc.name}</h1>
@@ -1592,66 +1440,45 @@ export function ComponentPage({
             />
           ) : null}
         </div>
-        {peerNote ? (
-          <p className={`m-0 ${SMALL} ${INK_SOFT}`}>
-            Also documented for the other renderer:{" "}
-            <a
-              href={peerNote.href}
-              className="text-(--sys-color-secondary) no-underline hover:underline"
-            >
-              {peerNote.label}
-            </a>
-          </p>
-        ) : null}
-        <p className={`m-0 max-w-[65ch] ${LEDE} ${INK}`}>{doc.oneLiner}</p>
-        {/*
-          The one guidance line. The teaching half of this page — features,
-          the Do/Don't, the token table, the FAQ, the departures, the anatomy
-          — lives in `docs/m3-guidance/<family>.md`, one file per family, and
-          this is the ONLY pointer to it on the page: a page that repeated
-          the teaching would let the two copies drift, and the guidance file
-          is the copy that is checked.
-        */}
-        <p className={`m-0 ${SMALL} ${INK_SOFT}`}>
-          M3 guidance →{" "}
+        {typeof doc.meta.specUrl === "string" && doc.meta.specUrl !== "none" ? (
           <a
-            href={`${GITHUB}/blob/${REPO_BRANCH}/docs/m3-guidance/${doc.slug}.md`}
+            href={doc.meta.specUrl}
             rel="noreferrer"
             target="_blank"
-            className="text-(--sys-color-secondary) no-underline hover:underline"
+            className={`${COPY_BUTTON_CLASS} w-fit no-underline`}
           >
-            read the M3 guidance for {doc.name}
+            M3 spec <span aria-hidden="true">↗</span>
           </a>
-        </p>
-        <HeaderLinks doc={doc} platform={platform} />
-        <TierStrip tiers={tiers} active={platform} />
+        ) : null}
         {parentFamily ? (
           <nav
             aria-label={`${parentFamily.title} family members`}
-            className="flex flex-wrap items-center gap-1.5 pt-1"
+            className="flex flex-wrap items-center gap-2 pt-1"
           >
-            <a
-              href={parentFamily.href}
-              className={`inline-flex min-h-8 items-center rounded-full bg-(--sys-color-surface-container-high) px-3 py-1 no-underline ${SMALL} ${INK} hover:bg-(--sys-color-secondary-container) ${TRANSITION} ${FOCUS_RING}`}
+            <Link
+              to={parentFamily.href}
+              className={`inline-flex min-h-11 items-center rounded-full bg-(--sys-color-surface-container-high) px-5 py-1.5 no-underline ${LABEL} ${INK} hover:bg-(--sys-color-secondary-container) ${TRANSITION} ${FOCUS_RING}`}
             >
               All {parentFamily.title}
-            </a>
+            </Link>
             {parentFamily.members.map((m) => {
               const activeMember = m.slug === familySlug;
               return (
-                <a
+                <Link
                   key={m.slug}
-                  href={`${parentFamily.href}/${m.slug}${platform === "mobile" ? "?tab=mobile" : ""}`}
+                  to="/components/buttons/$component"
+                  params={{ component: m.slug }}
+                  search={platform === "mobile" ? { tab: "mobile" } : undefined}
                   aria-current={activeMember ? "page" : undefined}
                   className={cn(
-                    `inline-flex min-h-8 items-center rounded-full px-3 py-1 no-underline ${SMALL} ${TRANSITION} ${FOCUS_RING}`,
+                    `inline-flex min-h-11 items-center rounded-full px-5 py-1.5 no-underline ${LABEL} ${TRANSITION} ${FOCUS_RING}`,
                     activeMember
                       ? PILL_ACTIVE
                       : `bg-(--sys-color-surface-container-low) ${INK_SOFT} hover:bg-(--sys-color-secondary-container) hover:text-(--sys-color-on-secondary-container)`,
                   )}
                 >
                   {m.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -1677,7 +1504,7 @@ export function ComponentPage({
                 aria-selected={active}
                 onClick={() => setSectionTab(t.id)}
                 className={cn(
-                  `inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-(--sys-shape-corner-full) border-0 px-4 ${SMALL} ${TRANSITION} ${FOCUS_RING}`,
+                  `inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-(--sys-shape-corner-full) border-0 px-6 ${LABEL} ${TRANSITION} ${FOCUS_RING}`,
                   active
                     ? PILL_ACTIVE
                     : `bg-transparent ${INK_SOFT} ${STATE_LAYERS} hover:text-(--sys-color-on-surface)`,

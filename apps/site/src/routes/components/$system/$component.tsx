@@ -119,7 +119,6 @@ function ComponentPage() {
     <FamilyPage
       slug={component}
       requestedTab={tab}
-      door={{ label: "Components", href: "/components" }}
       familyBase="components/m3"
       siblingBase={`/components/${system}`}
       siblingSlugs={FAMILIES}
