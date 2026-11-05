@@ -29,8 +29,8 @@
  * a silent absence.
  */
 
-import { Link } from "@tanstack/react-router";
-import { cn } from "@xoroh/kern";
+import { useLocation, useNavigate } from "@tanstack/react-router";
+import { cn, SplitButton } from "@xoroh/kern";
 import { STATE_LAYER_OPACITIES } from "@xoroh/kern-tokens";
 import { useState } from "react";
 import type { Platform } from "../../content/index";
@@ -56,15 +56,16 @@ import { A11Y } from "../../generated/a11y";
 import { COMPONENTS } from "../../generated/manifest";
 import { PROPS_TABLE } from "../../generated/props-table";
 import { Configurator } from "../../showcase/configurator";
-import { COPY_BUTTON_CLASS, CopyButton } from "../../showcase/copy-button";
+import { CopyButton } from "../../showcase/copy-button";
 import { ExampleList } from "../../showcase/example";
-import { componentFamilyForSlug } from "../../systems/component-families";
+import { domToMarkdown } from "../../systems/dom-to-markdown";
 import { hasCustomization, hasLimitations } from "../../systems/grammar";
 import {
   registrySearchHref,
   THEME_CONFIGURATOR_HREF,
 } from "../../systems/playground-links";
 import { familyHref } from "../../systems/tier-nav";
+import { mdHrefForPathname } from "../chrome/copy-markdown-button";
 import { HighlightedCode } from "./highlight";
 import { InstallTabs } from "./install-tabs";
 
@@ -434,6 +435,91 @@ function PlaygroundLinks({
         </a>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Header split button: primary half opens the family in the playground,
+ * overflow holds the page actions (copy page markdown, view .md).
+ */
+function HeaderSplitButton({
+  doc,
+  platform,
+}: {
+  doc: ComponentDoc;
+  platform: Platform;
+}) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [copied, setCopied] = useState(false);
+  const mdHref = mdHrefForPathname(pathname, platform);
+
+  const goPlayground = () => {
+    // TanStack Router does not parse a query string embedded in `to`,
+    // so split it off like the search palette does.
+    const href = registrySearchHref(doc.parts[0]);
+    const at = href.indexOf("?");
+    if (at < 0) {
+      navigate({ to: href });
+      return;
+    }
+    const search: Record<string, string> = {};
+    for (const pair of href.slice(at + 1).split("&")) {
+      if (!pair) continue;
+      const [k, v = ""] = pair.split("=");
+      if (k) search[decodeURIComponent(k)] = decodeURIComponent(v);
+    }
+    navigate({ to: href.slice(0, at), search });
+  };
+
+  const copyPage = async () => {
+    const root = document.querySelector("[data-copy-md-root]");
+    if (!root) return;
+    const md = domToMarkdown(root);
+    if (!md.trim()) return;
+    try {
+      await navigator.clipboard.writeText(md);
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = md;
+        document.body.appendChild(area);
+        area.select();
+        if (!document.execCommand("copy")) return;
+        area.remove();
+      } catch {
+        return;
+      }
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <SplitButton
+      label="Playground"
+      size="sm"
+      variant="tonal"
+      menuLabel="Page actions"
+      onClick={goPlayground}
+      actions={[
+        {
+          key: "copy",
+          label: copied ? "Copied" : "Copy page",
+          onSelect: copyPage,
+        },
+        ...(mdHref
+          ? [
+              {
+                key: "md",
+                label: "View in markdown",
+                onSelect: () =>
+                  window.open(mdHref, "_blank", "noopener,noreferrer"),
+              },
+            ]
+          : []),
+      ]}
+    />
   );
 }
 
@@ -1398,7 +1484,6 @@ export function ComponentPage({
   platform,
   tabs,
   familySlug,
-  systemLabel,
   familyBase,
   prev,
   next,
@@ -1407,8 +1492,6 @@ export function ComponentPage({
   platform: Platform;
   /** The family slug — the page address, shared by both tabs. */
   familySlug: string;
-  /** System label for the header chip (e.g. "M3") — the page's owner. */
-  systemLabel: string;
   /** The renderers this family is documented on (one or both). */
   tabs: Platform[];
   familyBase: string;
@@ -1418,7 +1501,6 @@ export function ComponentPage({
   const [sectionTab, setSectionTab] = useState<"overview" | "specs" | "a11y">(
     "overview",
   );
-  const parentFamily = componentFamilyForSlug(familySlug);
   const platformTabs = tabs.map((id) => ({
     id,
     label: id === "web" ? "Web" : "React Native",
@@ -1430,58 +1512,27 @@ export function ComponentPage({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <h1 className={H1}>{doc.name}</h1>
-            <p className={`m-0 ${SMALL} ${INK_SOFT}`}>{systemLabel}</p>
           </div>
-          {platformTabs.length > 1 ? (
-            <PlatformTabs
-              tabs={platformTabs}
-              active={platform}
-              onPick={savePlatformChoice}
-            />
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            {platformTabs.length > 1 ? (
+              <PlatformTabs
+                tabs={platformTabs}
+                active={platform}
+                onPick={savePlatformChoice}
+              />
+            ) : null}
+            <HeaderSplitButton doc={doc} platform={platform} />
+          </div>
         </div>
         {typeof doc.meta.specUrl === "string" && doc.meta.specUrl !== "none" ? (
           <a
             href={doc.meta.specUrl}
             rel="noreferrer"
             target="_blank"
-            className={`${COPY_BUTTON_CLASS} w-fit no-underline`}
+            className={`inline-flex min-h-7 w-fit items-center gap-1 rounded-(--sys-shape-corner-full) bg-(--sys-color-surface-container-high) px-3 no-underline ${TINY} text-(--sys-color-on-surface-variant) ${TRANSITION} ${FOCUS_RING}`}
           >
             M3 spec <span aria-hidden="true">↗</span>
           </a>
-        ) : null}
-        {parentFamily ? (
-          <nav
-            aria-label={`${parentFamily.title} family members`}
-            className="flex flex-wrap items-center gap-2 pt-1"
-          >
-            <Link
-              to={parentFamily.href}
-              className={`inline-flex min-h-11 items-center rounded-full bg-(--sys-color-surface-container-high) px-5 py-1.5 no-underline ${LABEL} ${INK} hover:bg-(--sys-color-secondary-container) ${TRANSITION} ${FOCUS_RING}`}
-            >
-              All {parentFamily.title}
-            </Link>
-            {parentFamily.members.map((m) => {
-              const activeMember = m.slug === familySlug;
-              return (
-                <Link
-                  key={m.slug}
-                  to="/components/buttons/$component"
-                  params={{ component: m.slug }}
-                  search={platform === "mobile" ? { tab: "mobile" } : undefined}
-                  aria-current={activeMember ? "page" : undefined}
-                  className={cn(
-                    `inline-flex min-h-11 items-center rounded-full px-5 py-1.5 no-underline ${LABEL} ${TRANSITION} ${FOCUS_RING}`,
-                    activeMember
-                      ? PILL_ACTIVE
-                      : `bg-(--sys-color-surface-container-low) ${INK_SOFT} hover:bg-(--sys-color-secondary-container) hover:text-(--sys-color-on-secondary-container)`,
-                  )}
-                >
-                  {m.label}
-                </Link>
-              );
-            })}
-          </nav>
         ) : null}
         <div
           role="tablist"
