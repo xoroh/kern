@@ -57,13 +57,10 @@ import { COMPONENTS } from "../../generated/manifest";
 import { PROPS_TABLE } from "../../generated/props-table";
 import { Configurator } from "../../showcase/configurator";
 import { CopyButton } from "../../showcase/copy-button";
-import { ExampleList } from "../../showcase/example";
+import { Example as ExampleCard, ExampleList } from "../../showcase/example";
 import { domToMarkdown } from "../../systems/dom-to-markdown";
 import { hasCustomization, hasLimitations } from "../../systems/grammar";
-import {
-  registrySearchHref,
-  THEME_CONFIGURATOR_HREF,
-} from "../../systems/playground-links";
+import { registrySearchHref } from "../../systems/playground-links";
 import { familyHref } from "../../systems/tier-nav";
 import { mdHrefForPathname } from "../chrome/copy-markdown-button";
 import { HighlightedCode } from "./highlight";
@@ -256,26 +253,29 @@ export function familyTier(
  * their own slot (`example`) — a reader looking for "how do I write this"
  * must find them in the page's skeleton, not nested under a demo.
  */
-function DemoContent({
+/**
+ * The live demo as the lead Example card — one showcase language everywhere.
+ *
+ * Demo registries arrive async (see `demos/lazy`): the web registry pulls
+ * every web demo and the mobile registry pulls `@xoroh/kern-native`, so
+ * neither belongs in this route chunk. Only the ACTIVE tab's side loads.
+ * SSR and prerender emit the fixed-height skeleton below; the client swaps
+ * in the lead card (or the honest gap text) when the chunk lands.
+ */
+function LeadDemoCard({
   doc,
   platform,
 }: {
   doc: ComponentDoc;
   platform: Platform;
 }) {
-  // Demo registries arrive async (see `demos/lazy`): the web registry pulls
-  // every web demo and the mobile registry pulls `@xoroh/kern-native`, so
-  // neither belongs in this route chunk. Only the ACTIVE tab's side loads —
-  // a web-tab page never downloads the native renderer. SSR and prerender
-  // emit the fixed-height skeleton below; the client swaps in the live demo
-  // (or the honest gap text) when the chunk lands.
   const mods = useDemoRegistries(platform);
   const demoMap =
     platform === "web" ? mods.web?.WEB_DEMOS : mods.mobile?.MOBILE_DEMOS;
   if (!demoMap) {
     return (
       <div
-        className="flex min-h-64 flex-col items-center justify-center gap-2"
+        className="flex min-h-40 flex-col items-center justify-center gap-2"
         aria-hidden="true"
       >
         <div className="h-8 w-2/3 rounded-(--sys-shape-corner-small) bg-(--sys-color-surface-container-high)" />
@@ -284,27 +284,24 @@ function DemoContent({
     );
   }
   const live = demoMap[doc.parts[0]];
-  return live ? (
-    live()
-  ) : (
-    <p className={PROSE}>
-      No live demo is registered for <code>{doc.parts[0]}</code>. That is a gap
-      in the site, not in the package — it is tracked rather than hidden here.
-    </p>
-  );
-}
-
-function Demo({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
+  if (!live) {
+    return (
+      <p className={PROSE}>
+        No live demo is registered for <code>{doc.parts[0]}</code>. That is a
+        gap in the site, not in the package — it is tracked rather than hidden
+        here.
+      </p>
+    );
+  }
   return (
-    <section className="flex flex-col gap-5" aria-label="Demo">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Heading id="demo">Demo</Heading>
-        <PlaygroundLinks doc={doc} platform={platform} />
-      </div>
-      <DemoContent doc={doc} platform={platform} />
-      <StatesStrip doc={doc} />
-      <InstallationBlock doc={doc} platform={platform} />
-    </section>
+    <ExampleCard
+      spec={{
+        id: `${doc.slug}-live`,
+        title: "Live demo",
+        description: doc.oneLiner,
+        render: live,
+      }}
+    />
   );
 }
 
@@ -324,8 +321,8 @@ function Demo({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
  * that table moved to the guidance file, and it is carried on the doc as
  * `states` so the strip keeps naming the states the family actually has.
  *
- * An h3 inside Demo (not a grammar slot): the strip is a lens on the live
- * demo above it, and the grammar's h2 slots stay the page's skeleton.
+ * An h2 section of its own: the strip is a lens on the live demo card
+ * above it, and the grammar's h2 slots stay the page's skeleton.
  */
 function StatesStrip({ doc }: { doc: ComponentDoc }) {
   const registered = [
@@ -341,9 +338,7 @@ function StatesStrip({ doc }: { doc: ComponentDoc }) {
   return (
     <div className={`${CARD} flex flex-col gap-3 p-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <Heading id="states" level={3}>
-          States
-        </Heading>
+        <Heading id="states">States</Heading>
         <a
           className={`${SMALL} text-(--sys-color-secondary) no-underline hover:underline`}
           href="/foundations/m3/states"
@@ -398,41 +393,6 @@ function StatesStrip({ doc }: { doc: ComponentDoc }) {
             </span>
           ))}
         </p>
-      ) : null}
-    </div>
-  );
-}
-
-/**
- * Registry → playground wiring, rendered. Every registry entry opens in the
- * playground: the search route is keyed by export name, so it resolves this
- * family's root export to this page. The theme configurator link renders on
- * web pages only — the configurator repaints the web token layer, and a link
- * from a native page would promise a native repaint it cannot keep.
- */
-function PlaygroundLinks({
-  doc,
-  platform,
-}: {
-  doc: ComponentDoc;
-  platform: Platform;
-}) {
-  const exportName = doc.parts[0];
-  return (
-    <div className={`flex flex-wrap items-center gap-2 ${SMALL}`}>
-      <a
-        className={`inline-flex items-center gap-1 rounded-full bg-(--sys-color-secondary-container) px-3.5 py-1.5 text-(--sys-color-on-secondary-container) no-underline ${TRANSITION}`}
-        href={registrySearchHref(exportName)}
-      >
-        Open in playground <span aria-hidden="true">↗</span>
-      </a>
-      {platform === "web" ? (
-        <a
-          className={`inline-flex items-center gap-1 rounded-full bg-(--sys-color-surface-container) px-3.5 py-1.5 text-(--sys-color-secondary) no-underline hover:bg-(--sys-color-surface-container-high) ${TRANSITION}`}
-          href={THEME_CONFIGURATOR_HREF}
-        >
-          Theme configurator <span aria-hidden="true">↗</span>
-        </a>
       ) : null}
     </div>
   );
@@ -532,7 +492,7 @@ function HeaderSplitButton({
 /* ------------------------------------------------- installation (in demo) */
 
 /**
- * Installation, as an h3 inside Demo. The "60-second bar": the fastest path
+ * Installation, as an h2 section of its own. The "60-second bar": the fastest path
  * from landing here to running the thing. Derived entirely from the metadata
  * strip, so it can never drift from what the page already claims.
  */
@@ -616,9 +576,7 @@ function InstallationBlock({
   // arrival; a details here made the fastest path on the page the slowest.
   return (
     <div className="flex flex-col gap-2">
-      <Heading id="installation" level={3}>
-        Installation
-      </Heading>
+      <Heading id="installation">Installation</Heading>
       <p className={PROSE}>
         Every export on this page ships in <code>{target}</code> and is imported
         from <code>{pkg}</code>. There is no per-component install.
@@ -690,6 +648,7 @@ function Example({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
   return (
     <section className="flex flex-col gap-4">
       <Heading id="example">Example</Heading>
+      <LeadDemoCard doc={doc} platform={platform} />
       {configurator ? <Configurator spec={configurator} /> : null}
       {!configurator && examples.length > 0 ? (
         <p className={SMALL}>
@@ -1574,8 +1533,9 @@ export function ComponentPage({
           sectionTab === "overview" ? "flex flex-col gap-16" : "hidden"
         }
       >
-        <Demo doc={doc} platform={platform} />
         <Example doc={doc} platform={platform} />
+        <StatesStrip doc={doc} />
+        <InstallationBlock doc={doc} platform={platform} />
       </div>
       <div
         className={sectionTab === "specs" ? "flex flex-col gap-16" : "hidden"}
