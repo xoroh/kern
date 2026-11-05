@@ -8,6 +8,7 @@ import {
   Avatar,
   Badge,
   Banner,
+  BloomButton,
   BootIndicator,
   Button,
   ButtonGroup,
@@ -263,6 +264,45 @@ export function PulseButtonDemo() {
           <PulseButton color="danger" variant="filled">
             Delete
           </PulseButton>
+        </Row>
+      </Preview>
+    </PreviewStack>
+  );
+}
+
+export function BloomButtonDemo() {
+  return (
+    <PreviewStack>
+      <Preview
+        label="BloomButton — shape-stable press bloom (filled · tonal · outlined · elevated · text)"
+        span={3}
+      >
+        <Row>
+          <BloomButton variant="filled" icon={<Plus />}>
+            Confirm order
+          </BloomButton>
+          <BloomButton variant="tonal">Save draft</BloomButton>
+          <BloomButton variant="outlined" shape="square">
+            Square locked
+          </BloomButton>
+          <BloomButton variant="elevated">Elevated bloom</BloomButton>
+          <BloomButton variant="text">Learn more</BloomButton>
+        </Row>
+      </Preview>
+      <Preview
+        label="determinate loading & toggle — silhouette never morphs"
+        span={3}
+      >
+        <Row>
+          <BloomButton variant="filled" loading loadingValue={0.5}>
+            Uploading
+          </BloomButton>
+          <BloomButton toggle defaultPressed variant="tonal" shape="square">
+            Filter active
+          </BloomButton>
+          <BloomButton color="danger" variant="filled">
+            Delete
+          </BloomButton>
         </Row>
       </Preview>
     </PreviewStack>
