@@ -1,6 +1,6 @@
 {
   "version": "0.0.0",
-  "releaseSet": "kern@0.0.0+498.fd002cd2772bce21",
+  "releaseSet": "kern@0.0.0+500.47dc4fc967925a58",
   "rows": [
     {
       "name": "accordion-root",
@@ -354,6 +354,18 @@
       "usedBy": []
     },
     {
+      "name": "bloom-button",
+      "export": "BloomButton",
+      "platform": "web",
+      "system": "kern-m3",
+      "entrypoint": ".",
+      "path": "src/components/bloom-button.tsx",
+      "status": "real",
+      "tier": "component",
+      "builtFrom": ["CircularProgress"],
+      "usedBy": []
+    },
+    {
       "name": "boot-indicator",
       "export": "BootIndicator",
       "platform": "web",
@@ -404,6 +416,7 @@
         "EmptySearch",
         "FilterBar",
         "LinkButton",
+        "LoadingButton",
         "OnboardingServiceStep",
         "OnboardingWizard"
       ]
@@ -561,10 +574,10 @@
       "tier": "core",
       "builtFrom": [],
       "usedBy": [
+        "BloomButton",
         "BootIndicator",
         "Button",
         "IconButton",
-        "LoadingButton",
         "PageLoader"
       ]
     },
@@ -1993,7 +2006,7 @@
       "path": "src/components/loading-button.tsx",
       "status": "real",
       "tier": "component",
-      "builtFrom": ["CircularProgress"],
+      "builtFrom": ["Button"],
       "usedBy": []
     },
     {
@@ -4374,6 +4387,18 @@
       "status": "real",
       "tier": "component",
       "builtFrom": ["Card", "DataTable", "EmptyState", "KernLoading"],
+      "usedBy": []
+    },
+    {
+      "name": "bloom-button",
+      "export": "BloomButton",
+      "platform": "native",
+      "system": "kern-m3",
+      "entrypoint": ".",
+      "path": "src/components/bloom-button.tsx",
+      "status": "real",
+      "tier": "core",
+      "builtFrom": [],
       "usedBy": []
     },
     {

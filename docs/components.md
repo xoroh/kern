@@ -41,6 +41,7 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `banner` | `Banner` | real |
 | `banner-action` | `BannerAction` | real |
 | `billing-page` | `BillingPage` | real |
+| `bloom-button` | `BloomButton` | real |
 | `boot-indicator` | `BootIndicator` | real |
 | `bottom-app-bar` | `BottomAppBar` | real |
 | `bottom-sheet` | `BottomSheet` | real |
@@ -360,6 +361,7 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `badge` | `Badge` | real |
 | `banner` | `Banner` | real |
 | `billing-page` | `BillingPage` | real |
+| `bloom-button` | `BloomButton` | real |
 | `boot-splash` | `BootSplash` | real |
 | `bottom-app-bar` | `BottomAppBar` | real |
 | `bottom-sheet` | `BottomSheet` | real |

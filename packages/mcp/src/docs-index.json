@@ -5,7 +5,7 @@
     "map": "/llms.txt",
     "mdPattern": "per-page markdown at /md/{web|mobile}/<slug>.md and /md/foundations/<slug>.md"
   },
-  "count": 171,
+  "count": 172,
   "pages": [
     {
       "kind": "family",
@@ -167,6 +167,22 @@
     },
     {
       "kind": "family",
+      "slug": "bloom-button",
+      "platforms": [
+        "web",
+        "mobile"
+      ],
+      "title": "Bloom button",
+      "oneLiner": "Bloom buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, kinetic icon nudge, and determinate loading via `loadingValue`.",
+      "page": "/components/buttons/bloom-button",
+      "tier": "component",
+      "md": [
+        "/md/web/bloom-button.md",
+        "/md/mobile/bloom-button.md"
+      ]
+    },
+    {
+      "kind": "family",
       "slug": "boot-indicator",
       "platforms": [
         "web"
@@ -250,7 +266,7 @@
       ],
       "title": "Button",
       "oneLiner": "Buttons let people carry out an action with a single tap, click or key press.",
-      "page": "/components/m3/button",
+      "page": "/components/buttons/button",
       "tier": "component",
       "md": [
         "/md/web/button.md",
@@ -266,8 +282,8 @@
       ],
       "title": "Button group",
       "oneLiner": "Button groups join buttons into one segmented control.",
-      "page": "/core/button-group",
-      "tier": "core",
+      "page": "/components/buttons/button-group",
+      "tier": "component",
       "md": [
         "/md/web/button-group.md",
         "/md/mobile/button-group.md"
@@ -790,8 +806,8 @@
       ],
       "title": "Extended FAB",
       "oneLiner": "Extended FABs are the labelled floating action button — the one primary action, with its name beside its icon.",
-      "page": "/core/extended-fab",
-      "tier": "core",
+      "page": "/components/buttons/extended-fab",
+      "tier": "component",
       "md": [
         "/md/web/extended-fab.md",
         "/md/mobile/extended-fab.md"
@@ -806,8 +822,8 @@
       ],
       "title": "Floating action button",
       "oneLiner": "The floating action button is the single most important action on a screen.",
-      "page": "/core/fab",
-      "tier": "core",
+      "page": "/components/buttons/fab",
+      "tier": "component",
       "md": [
         "/md/web/fab.md",
         "/md/mobile/fab.md"
@@ -822,8 +838,8 @@
       ],
       "title": "FAB menu",
       "oneLiner": "FAB menus hold several related actions behind one floating button, opened on tap.",
-      "page": "/core/fab-menu",
-      "tier": "core",
+      "page": "/components/buttons/fab-menu",
+      "tier": "component",
       "md": [
         "/md/web/fab-menu.md",
         "/md/mobile/fab-menu.md"
@@ -962,7 +978,7 @@
       ],
       "title": "Icon button",
       "oneLiner": "Icon buttons are buttons whose content is a single glyph.",
-      "page": "/components/m3/icon-button",
+      "page": "/components/buttons/icon-button",
       "tier": "component",
       "md": [
         "/md/web/icon-button.md",
@@ -1368,7 +1384,7 @@
       ],
       "title": "Loading button",
       "oneLiner": "Loading buttons show that the action they trigger is still running, without changing size.",
-      "page": "/components/m3/loading-button",
+      "page": "/components/buttons/loading-button",
       "tier": "component",
       "md": [
         "/md/web/loading-button.md",
@@ -1816,8 +1832,8 @@
       ],
       "title": "Pulse button",
       "oneLiner": "Pulse buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, and kinetic icon nudge.",
-      "page": "/core/pulse-button",
-      "tier": "core",
+      "page": "/components/buttons/pulse-button",
+      "tier": "component",
       "md": [
         "/md/web/pulse-button.md",
         "/md/mobile/pulse-button.md"
@@ -1958,8 +1974,8 @@
       ],
       "title": "Segmented button",
       "oneLiner": "Segmented buttons show a small set of options side by side, with the chosen one visibly selected.",
-      "page": "/core/segmented-button",
-      "tier": "core",
+      "page": "/components/buttons/segmented-button",
+      "tier": "component",
       "md": [
         "/md/web/segmented-button.md",
         "/md/mobile/segmented-button.md"
@@ -2244,8 +2260,8 @@
       ],
       "title": "Split button",
       "oneLiner": "Split buttons pair one primary action with a menu of related alternatives.",
-      "page": "/core/split-button",
-      "tier": "core",
+      "page": "/components/buttons/split-button",
+      "tier": "component",
       "md": [
         "/md/web/split-button.md",
         "/md/mobile/split-button.md"

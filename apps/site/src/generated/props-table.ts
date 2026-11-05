@@ -885,6 +885,96 @@ export const PROPS_TABLE: Record<
     ],
     curated: [],
   },
+  BloomButton: {
+    rows: [
+      {
+        name: "toggle",
+        type: "boolean | undefined",
+        required: false,
+        default: "false",
+      },
+      {
+        name: "pressed",
+        type: "boolean | undefined",
+        required: false,
+      },
+      {
+        name: "defaultPressed",
+        type: "boolean | undefined",
+        required: false,
+      },
+      {
+        name: "onPressedChange",
+        type: "((pressed: boolean) => void) | undefined",
+        required: false,
+      },
+      {
+        name: "softDisabled",
+        type: "boolean | undefined",
+        required: false,
+      },
+      {
+        name: "flipIcon",
+        type: "boolean | undefined",
+        required: false,
+      },
+      {
+        name: "loading",
+        type: "boolean | undefined",
+        required: false,
+      },
+      {
+        name: "loadingValue",
+        type: "number | undefined",
+        required: false,
+      },
+      {
+        name: "loaderStyle",
+        type: '"spinner" | "dots" | "bar" | "shapes" | "conveyor" | "contained" | "orbit" | "morph" | "assembly" | undefined',
+        required: false,
+      },
+      {
+        name: "icon",
+        type: "ReactNode",
+        required: false,
+      },
+      {
+        name: "iconPosition",
+        type: "BloomButtonIconPosition | undefined",
+        required: false,
+      },
+      {
+        name: "onHaptic",
+        type: '((phase: "pressIn" | "pressOut") => void) | undefined',
+        required: false,
+      },
+      {
+        name: "testID",
+        type: "string | undefined",
+        required: false,
+      },
+      {
+        name: "href",
+        type: "undefined",
+        required: false,
+      },
+      {
+        name: "disabled",
+        type: "boolean | undefined",
+        required: false,
+      },
+    ],
+    curated: [
+      "variant",
+      "color",
+      "size",
+      "shape",
+      "block",
+      "className",
+      "ref",
+      "type",
+    ],
+  },
   BootIndicator: {
     rows: [
       {
@@ -914,7 +1004,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -1600,7 +1690,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -4148,7 +4238,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "size",
-        type: '"sm" | "default" | "lg" | "md" | "2xl" | "3xl" | "xs" | "xl" | null | undefined',
+        type: '"sm" | "default" | "lg" | "2xl" | "3xl" | "xs" | "md" | "xl" | null | undefined',
         required: false,
         default: '"default"',
       },
@@ -4160,13 +4250,13 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "variant",
-        type: '"standard" | "filled" | "tonal" | "outlined" | null | undefined',
+        type: '"filled" | "tonal" | "outlined" | "standard" | null | undefined',
         required: false,
         default: '"standard"',
       },
       {
         name: "shape",
-        type: '"square" | "pill" | null | undefined',
+        type: '"pill" | "square" | null | undefined',
         required: false,
         default: '"pill"',
       },
@@ -7789,7 +7879,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -8734,7 +8824,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "size",
-        type: '"sm" | "lg" | "md" | "xs" | "xl" | undefined',
+        type: '"sm" | "lg" | "xs" | "md" | "xl" | undefined',
         required: false,
       },
     ],
