@@ -43,7 +43,7 @@ export function mdHrefForPathname(
   pathname: string,
   platform?: string,
 ): string | null {
-  const family = pathname.match(/^\/components\/m3\/([^/]+)\/?$/);
+  const family = pathname.match(/^\/components\/(?:m3|buttons)\/([^/]+)\/?$/);
   if (family && (platform === "web" || platform === "mobile")) {
     return `/md/${platform}/${family[1]}.md`;
   }

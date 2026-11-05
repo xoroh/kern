@@ -29,7 +29,9 @@
  * a silent absence.
  */
 
+import { cn } from "@xoroh/kern";
 import { STATE_LAYER_OPACITIES } from "@xoroh/kern-tokens";
+import { useState } from "react";
 import type { Platform } from "../../content/index";
 import { docForExport } from "../../content/index";
 import type {
@@ -44,7 +46,8 @@ import {
   PlatformTabs,
   savePlatformChoice,
 } from "../../domains/shared/chrome/docs-shell-parts";
-import { TRANSITION } from "../../domains/shared/systems/ui";
+import { FOCUS_RING, PILL_ACTIVE, STATE_LAYERS, TRANSITION } from "../../domains/shared/systems/ui";
+import { componentFamilyForSlug } from "../../systems/component-families";
 import type { A11yPage } from "../../generated/a11y";
 import { A11Y } from "../../generated/a11y";
 import { COMPONENTS } from "../../generated/manifest";
@@ -1554,10 +1557,19 @@ export function ComponentPage({
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
 }) {
-  const crumbs: Crumb[] = [
-    { label: door.label, href: door.href },
-    { label: doc.name },
-  ];
+  const [sectionTab, setSectionTab] = useState<"overview" | "specs" | "a11y">("overview");
+  const parentFamily = componentFamilyForSlug(familySlug);
+  const crumbs: Crumb[] =
+    door.href !== "/components" && door.href !== "/core"
+      ? [
+          { label: "Components", href: "/components" },
+          { label: door.label, href: door.href },
+          { label: doc.name },
+        ]
+      : [
+          { label: door.label, href: door.href },
+          { label: doc.name },
+        ];
   const platformTabs = tabs.map((id) => ({
     id,
     label: id === "web" ? "Web" : "React Native",
@@ -1613,16 +1625,97 @@ export function ComponentPage({
         </p>
         <HeaderLinks doc={doc} platform={platform} />
         <TierStrip tiers={tiers} active={platform} />
+        {parentFamily ? (
+          <nav
+            aria-label={`${parentFamily.title} family members`}
+            className="flex flex-wrap items-center gap-1.5 pt-1"
+          >
+            <a
+              href={parentFamily.href}
+              className={`inline-flex min-h-8 items-center rounded-full bg-(--sys-color-surface-container-high) px-3 py-1 no-underline ${SMALL} ${INK} hover:bg-(--sys-color-secondary-container) ${TRANSITION} ${FOCUS_RING}`}
+            >
+              All {parentFamily.title}
+            </a>
+            {parentFamily.members.map((m) => {
+              const activeMember = m.slug === familySlug;
+              return (
+                <a
+                  key={m.slug}
+                  href={`${parentFamily.href}/${m.slug}${platform === "mobile" ? "?tab=mobile" : ""}`}
+                  aria-current={activeMember ? "page" : undefined}
+                  className={cn(
+                    `inline-flex min-h-8 items-center rounded-full px-3 py-1 no-underline ${SMALL} ${TRANSITION} ${FOCUS_RING}`,
+                    activeMember
+                      ? PILL_ACTIVE
+                      : `bg-(--sys-color-surface-container-low) ${INK_SOFT} hover:bg-(--sys-color-secondary-container) hover:text-(--sys-color-on-secondary-container)`,
+                  )}
+                >
+                  {m.label}
+                </a>
+              );
+            })}
+          </nav>
+        ) : null}
+        <div
+          role="tablist"
+          aria-label="Component page sections"
+          className="flex w-fit flex-wrap items-center gap-1 rounded-full border border-(--sys-color-outline-variant) p-1"
+        >
+          {(
+            [
+              { id: "overview", label: "Overview & Playground" },
+              { id: "specs", label: "Specs & Tokens" },
+              { id: "a11y", label: "Accessibility" },
+            ] as const
+          ).map((t) => {
+            const active = sectionTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSectionTab(t.id)}
+                className={cn(
+                  `inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-(--sys-shape-corner-full) border-0 px-4 ${SMALL} ${TRANSITION} ${FOCUS_RING}`,
+                  active
+                    ? PILL_ACTIVE
+                    : `bg-transparent ${INK_SOFT} ${STATE_LAYERS} hover:text-(--sys-color-on-surface)`,
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
       {/* lede above; then the one standard, in order */}
-      <Demo doc={doc} platform={platform} />
-      <Example doc={doc} platform={platform} />
-      <ApiReference doc={doc} />
-      <Accessibility doc={doc} platform={platform} />
-      {hasLimitations(doc) ? <Limitations doc={doc} /> : null}
-      <Conformance doc={doc} />
-      {hasCustomization(doc) ? <Customization doc={doc} /> : null}
+      <div
+        className={
+          sectionTab === "overview" ? "flex flex-col gap-16" : "hidden"
+        }
+      >
+        <Demo doc={doc} platform={platform} />
+        <Example doc={doc} platform={platform} />
+      </div>
+      <div
+        className={sectionTab === "specs" ? "flex flex-col gap-16" : "hidden"}
+      >
+        <ApiReference doc={doc} />
+      </div>
+      <div
+        className={sectionTab === "a11y" ? "flex flex-col gap-16" : "hidden"}
+      >
+        <Accessibility doc={doc} platform={platform} />
+        {hasLimitations(doc) ? <Limitations doc={doc} /> : null}
+      </div>
+      <div
+        className={sectionTab === "specs" ? "flex flex-col gap-16" : "hidden"}
+      >
+        <Conformance doc={doc} />
+        {hasCustomization(doc) ? <Customization doc={doc} /> : null}
+      </div>
 
       <Footer doc={doc} platform={platform} prev={prev} next={next} />
     </article>

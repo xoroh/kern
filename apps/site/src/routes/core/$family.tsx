@@ -6,6 +6,7 @@
  * prev/next scoped to pure-core families. Canonical-tier enforcement is
  * symmetric with the components route:
  *
+ *   - a button-family slug 301s to `/components/buttons/<slug>`;
  *   - a composite family slug 301s to `/components/m3/<slug>`;
  *   - a compound part (e.g. `dialog-title`) 301s to its family's canonical
  *     tier home (core parts resolve straight here, no double hop);
@@ -16,6 +17,7 @@ import { docForExport, getDoc, type Platform } from "../../content";
 import { FamilyPage } from "../../domains/components/family-page";
 import { routeHead } from "../../domains/shared/systems/seo";
 import { COMPONENTS, FAMILIES } from "../../generated/manifest";
+import { isButtonFamilySlug } from "../../systems/component-families";
 import { systemById } from "../../systems/design-systems";
 import { coreFamilySlugs, isCoreFamily } from "../../systems/tier-nav";
 
@@ -29,6 +31,13 @@ export const Route = createFileRoute("/core/$family")({
   beforeLoad: ({ params }): undefined => {
     const slug = params.family;
     if (getDoc("web", slug) ?? getDoc("mobile", slug)) {
+      if (isButtonFamilySlug(slug)) {
+        throw redirect({
+          to: "/components/buttons/$component",
+          params: { component: slug },
+          statusCode: 301,
+        });
+      }
       // Canonical tier home (D1003): composite families live at /components.
       if (!isCoreFamily(slug)) {
         throw redirect({
@@ -47,6 +56,13 @@ export const Route = createFileRoute("/core/$family")({
       )) {
         const doc = docForExport(platform, row.export);
         if (doc && doc.slug !== slug) {
+          if (isButtonFamilySlug(doc.slug)) {
+            throw redirect({
+              to: "/components/buttons/$component",
+              params: { component: doc.slug },
+              statusCode: 301,
+            });
+          }
           if (isCoreFamily(doc.slug)) {
             throw redirect({
               to: "/core/$family",

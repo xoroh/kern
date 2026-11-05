@@ -1,22 +1,23 @@
 /**
  * Tier-aware family navigation (D1003/D1004).
  *
- * Canonical home rule: a pure-core family (every manifest row for the slug
- * is tier "core" on every platform) lives at `/core/<slug>`; everything
- * else lives at `/components/m3/<slug>`. Divergent families (e.g. Search:
- * composite on web, self-contained on native) live at the higher tier's
- * URL — one family, one page, never two URLs for the same content.
+ * Canonical home rule:
+ *   - Members of a grouped component family (such as the Buttons family)
+ *     live at `/components/<family>/<slug>` (e.g. `/components/buttons/button`).
+ *   - Other pure-core families live at `/core/<slug>`;
+ *   - Composite families live at `/components/m3/<slug>`.
  *
  * All cross-links to family pages go through `familyHref` so the tier
- * split cannot drift: a hardcoded `/components/m3/<core-slug>` link is a
- * defect this module exists to prevent.
+ * and family split cannot drift.
  */
 import { COMPONENTS } from "../generated/manifest";
+import { componentFamilyForSlug } from "./component-families";
 
 export type FamilyTierName = "core" | "component";
 
 /** Max tier over every manifest row for the slug (both platforms). */
 export function familyTierOfSlug(slug: string): FamilyTierName | null {
+  if (componentFamilyForSlug(slug)) return "component";
   const rows = COMPONENTS.filter((c) => c.name === slug);
   if (rows.length === 0) return null;
   return rows.some((r) => r.tier === "component") ? "component" : "core";
@@ -24,11 +25,14 @@ export function familyTierOfSlug(slug: string): FamilyTierName | null {
 
 /** True when the family's canonical home is /core/<slug>. */
 export function isCoreFamily(slug: string): boolean {
+  if (componentFamilyForSlug(slug)) return false;
   return familyTierOfSlug(slug) === "core";
 }
 
 /** Canonical URL for a family slug. */
 export function familyHref(slug: string): string {
+  const grouped = componentFamilyForSlug(slug);
+  if (grouped) return `${grouped.href}/${slug}`;
   return isCoreFamily(slug) ? `/core/${slug}` : `/components/m3/${slug}`;
 }
 

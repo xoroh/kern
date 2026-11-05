@@ -2,18 +2,8 @@
  * Components-domain sidebar — the catalog tree.
  *
  * Generated from `FAMILY_GROUPS` (the same taxonomy `ComponentGallery`
- * groups by), not hand-listed: a family regrouped in the taxonomy moves here
- * with it. Group links point at the gallery anchors (`/components#family-*`)
- * the gallery itself emits, so the sidebar and the gallery cannot disagree
- * about where a family lives. Per-component leaves are deliberately absent —
- * 192 leaves is an index, not a sidebar; `/reference` is the index.
- *
- * v2: rows are 48dp pills with M3 state layers; catalog rows carry the
- * selected pair when active. Family anchors are same-page jumps (no route
- * state), so they render as rest pills — the gallery scrolls them into view.
- *
- * Platform filtering is view state on the gallery itself (`?platform=`,
- * 018) — one gallery URL, so the sidebar lists no platform rows.
+ * groups by) plus `COMPONENT_FAMILIES` (canonical family hubs such as
+ * `/components/buttons`), not hand-listed.
  */
 import { useLocation } from "@tanstack/react-router";
 import { cn } from "@xoroh/kern";
@@ -36,9 +26,12 @@ import {
   PILL_REST,
   TRANSITION,
 } from "../../domains/shared/systems/ui";
+import { BUTTONS_FAMILY } from "../../systems/component-families";
+import { familyHref } from "../../systems/tier-nav";
 
 const CATALOG: { label: string; href: string; icon: IconNameInput }[] = [
   { label: "All components", href: "/components", icon: "widgets" },
+  { label: "Buttons family", href: "/components/buttons", icon: "add" },
   { label: "Reference index", href: "/reference", icon: "dns" },
 ];
 
@@ -76,10 +69,14 @@ export function ComponentsSidebar() {
   const { pathname } = useLocation();
   const activeComponentSlug = pathname.startsWith("/components/m3/")
     ? pathname.replace("/components/m3/", "").split("/")[0]
-    : null;
+    : pathname.startsWith("/components/buttons/")
+      ? pathname.replace("/components/buttons/", "").split("/")[0]
+      : null;
   const activeGroup = activeComponentSlug
     ? familyFor(activeComponentSlug)
-    : null;
+    : pathname === "/components/buttons"
+      ? "action"
+      : null;
 
   return (
     <nav aria-label="Component catalog" className="flex flex-col gap-5">
@@ -91,12 +88,16 @@ export function ComponentsSidebar() {
         </p>
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {CATALOG.map((leaf) => {
-            const active = pathname === leaf.href;
+            const active =
+              leaf.href === "/components/buttons"
+                ? pathname === "/components/buttons" ||
+                  pathname.startsWith("/components/buttons/")
+                : pathname === leaf.href;
             return (
               <li key={leaf.href} className="m-0 p-0">
                 <a
                   href={leaf.href}
-                  aria-current={active ? "page" : undefined}
+                  aria-current={pathname === leaf.href ? "page" : undefined}
                   className={rowClass(active)}
                 >
                   <Icon name={leaf.icon} size={18} filled={active} />
@@ -106,6 +107,12 @@ export function ComponentsSidebar() {
                       className={`rounded-full bg-(--sys-color-surface-container-high) px-2 py-0.5 ${T_LABEL} text-(--sys-color-on-surface-variant)`}
                     >
                       {ALL_FAMILIES.length}
+                    </span>
+                  ) : leaf.href === "/components/buttons" ? (
+                    <span
+                      className={`rounded-full bg-(--sys-color-surface-container-high) px-2 py-0.5 ${T_LABEL} text-(--sys-color-on-surface-variant)`}
+                    >
+                      {BUTTONS_FAMILY.members.length}
                     </span>
                   ) : null}
                 </a>
@@ -127,12 +134,11 @@ export function ComponentsSidebar() {
             );
             const isGroupActive = activeGroup === g.id;
             return (
-              <li key={g.id} className="m-0 flex flex-col gap-0.5 p-0">
-                {/* Same-page family anchors as the gallery's own family nav
-                    (`#family-${g.id}` ↔ `id={`family-${g.id}`}`): this sidebar
-                    renders only on /components pages, which is where the
-                    gallery emits those ids. */}
-                <a href={`#family-${g.id}`} className={rowClass(isGroupActive)}>
+              <li key={g.id} className="m-0 flex flex-col p-0">
+                <a
+                  href={`#family-${g.id}`}
+                  className={rowClass(isGroupActive)}
+                >
                   <Icon
                     name={GROUP_ICONS[g.id]}
                     size={18}
@@ -157,7 +163,7 @@ export function ComponentsSidebar() {
                       return (
                         <li key={item.slug} className="m-0 p-0">
                           <a
-                            href={`/components/m3/${item.slug}`}
+                            href={familyHref(item.slug)}
                             aria-current={isItemActive ? "page" : undefined}
                             className={cn(
                               `flex min-h-9 items-center rounded-(--sys-shape-corner-full) px-3 no-underline ${T_BODY_SM} ${TRANSITION} ${FOCUS_RING}`,

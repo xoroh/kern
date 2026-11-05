@@ -201,9 +201,9 @@ export const COMPONENTS_NAV: NavSection[] = [
         group: "Pages",
       },
       {
-        label: "Buttons showcase",
-        href: "/core/buttons",
-        hint: "Flagship M3 Expressive buttons & PulseButton interactive showcase",
+        label: "Buttons family",
+        href: "/components/buttons",
+        hint: "All M3 Expressive buttons in one family — Button, PulseButton, IconButton, SplitButton, ButtonGroup, SegmentedButton, and FABs",
         group: "Pages",
       },
       {
