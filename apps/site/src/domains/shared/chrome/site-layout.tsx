@@ -3,9 +3,9 @@ import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
 import { ComponentsSidebar } from "../../../components/chrome/components-sidebar";
 import { DocsSidebar } from "../../../components/chrome/docs-sidebar";
 import { Footer } from "../../../components/chrome/footer";
-import { PreviewBanner } from "../../../components/chrome/preview-banner";
 import { OPEN_SEARCH_EVENT } from "../../../components/chrome/search-opener";
 import { SiteHeader } from "../../../components/chrome/site-header";
+import { preloadWebRegistries } from "../../../demos/lazy";
 import {
   isSlashSearchKey,
   isToggleSearchKey,
@@ -279,6 +279,25 @@ export function SiteLayout({
   const isComponents =
     !fullScreen &&
     (pathname.startsWith("/components") || pathname.startsWith("/core"));
+
+  useEffect(() => {
+    if (!isComponents || typeof window === "undefined") return;
+    if ("requestIdleCallback" in window) {
+      const id = (
+        window as unknown as {
+          requestIdleCallback: (cb: () => void) => number;
+        }
+      ).requestIdleCallback(() => preloadWebRegistries());
+      return () => {
+        (
+          window as unknown as { cancelIdleCallback?: (id: number) => void }
+        ).cancelIdleCallback?.(id);
+      };
+    }
+    const timer = globalThis.setTimeout(() => preloadWebRegistries(), 150);
+    return () => globalThis.clearTimeout(timer);
+  }, [isComponents]);
+
   return (
     <>
       <a
@@ -295,7 +314,6 @@ export function SiteLayout({
         data-chrome="content"
       >
         <div className="flex min-w-0 flex-1 flex-col">
-          {!fullScreen ? <PreviewBanner /> : null}
           {!fullScreen ? (
             <div
               className={`site-chrome shrink-0 ${isFullHeight ? "" : "sticky top-0 z-30"}`}
