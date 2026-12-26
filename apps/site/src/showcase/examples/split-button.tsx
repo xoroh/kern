@@ -12,9 +12,9 @@ import type { ExampleSpec } from "../example";
 export const SPLIT_BUTTON_EXAMPLES: ExampleSpec[] = [
   {
     id: "split-button-primary-and-overflow",
-    title: "One action, and a menu of its siblings",
+    title: "Primary action with secondary menu",
     description:
-      "The primary half is the action people mean most of the time, and the overflow half opens a menu of the alternatives. An empty `actions` list renders no overflow half at all, so a split button with nothing to split degrades to a plain button rather than a dead second half.",
+      "Pairs an immediate primary button with an attached menu trigger that rotates its chevron 180° and morphs to a pill while open.",
     render: () => (
       <SplitButton
         label="Save"

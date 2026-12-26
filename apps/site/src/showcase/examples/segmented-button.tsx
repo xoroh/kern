@@ -15,9 +15,9 @@ import type { ExampleSpec } from "../example";
 export const SEGMENTED_BUTTON_EXAMPLES: ExampleSpec[] = [
   {
     id: "segmented-button-one-choice",
-    title: "One choice, and the bar shows which",
+    title: "Single-select segmented bar",
     description:
-      "Exactly one segment is pressed, and the pressed one carries the M3 selection check. The group owns the exclusivity, so the segments are one control rather than three — and the bar takes a label of its own, because a question with no name is not a question.",
+      "Displays 2–5 mutually exclusive view or filter choices in a single outlined pill with the M3 selection check mark.",
     render: () => (
       <SegmentedButton.Root defaultValue={["day"]} aria-label="Range">
         <SegmentedButton.Item value="day">Day</SegmentedButton.Item>

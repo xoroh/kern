@@ -1,10 +1,12 @@
 import {
   Button,
   ButtonGroup,
-  type ButtonGroupVariant,
+  type ButtonGroupProps,
   type ButtonVariant,
 } from "@xoroh/kern";
 import type { ConfiguratorSpec, ConfigValues } from "../configurator";
+
+type ButtonGroupVariant = NonNullable<ButtonGroupProps["variant"]>;
 
 const GROUP_VARIANTS = ["connected", "standard"] as const;
 const ITEM_VARIANTS = ["filled", "tonal", "outlined"] as const;

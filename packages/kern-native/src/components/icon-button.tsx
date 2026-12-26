@@ -28,52 +28,47 @@ export type IconButtonVariant = "standard" | "filled" | "tonal" | "outlined";
 
 /**
  * M3 Expressive icon-button size ladder:
- * XS 32dp · S 40dp (default) · M 56dp · lg 96dp · xl 136dp · 2xl 96dp · 3xl 136dp.
+ * XS 32dp · S 40dp (default) · M 56dp · L 96dp · XL 136dp.
  */
-export type NativeIconButtonSize =
-  | "xs"
-  | "sm"
-  | "default"
-  | "md"
-  | "lg"
-  | "xl"
-  | "2xl"
-  | "3xl";
+export type NativeIconButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type NativeIconButtonShape = "pill" | "square";
 export type NativeIconButtonWidth = "default" | "narrow" | "wide";
 
 const ICON_BUTTON_BOX: Record<NativeIconButtonSize, number> = {
-  xs: 28,
-  sm: 32,
-  default: 40,
-  md: 44,
-  lg: 48,
-  xl: 56,
-  "2xl": 96,
-  "3xl": 136,
+  xs: 32,
+  sm: 40,
+  md: 56,
+  lg: 96,
+  xl: 136,
+};
+
+/** M3 Expressive icon button widths per size × width (narrow / default / wide). */
+const ICON_BUTTON_WIDTHS: Record<
+  NativeIconButtonSize,
+  Record<NativeIconButtonWidth, number>
+> = {
+  xs: { narrow: 28, default: 32, wide: 40 },
+  sm: { narrow: 32, default: 40, wide: 52 },
+  md: { narrow: 48, default: 56, wide: 72 },
+  lg: { narrow: 64, default: 96, wide: 128 },
+  xl: { narrow: 104, default: 136, wide: 184 },
 };
 
 const ICON_BUTTON_SQUARE_RADIUS: Record<NativeIconButtonSize, number> = {
-  xs: 8,
-  sm: 8,
-  default: 12,
-  md: 12,
-  lg: 16,
-  xl: 16,
-  "2xl": 28,
-  "3xl": 28,
+  xs: 12,
+  sm: 12,
+  md: 16,
+  lg: 28,
+  xl: 28,
 };
 
 const ICON_BUTTON_PRESSED_RADIUS: Record<NativeIconButtonSize, number> = {
   xs: 8,
   sm: 8,
-  default: 8,
   md: 12,
-  lg: 12,
+  lg: 16,
   xl: 16,
-  "2xl": 28,
-  "3xl": 28,
 };
 
 export type NativeIconButtonStyleOptions = {
@@ -81,6 +76,7 @@ export type NativeIconButtonStyleOptions = {
   width?: NativeIconButtonWidth;
   toggle?: boolean;
   activePress?: boolean;
+  morphCorners?: boolean;
 };
 
 export function iconButtonStyles(
@@ -88,7 +84,7 @@ export function iconButtonStyles(
   pressed: boolean,
   disabled: boolean,
   scheme: ResolvedTheme = defaultScheme(),
-  size: NativeIconButtonSize = "default",
+  size: NativeIconButtonSize = "sm",
   options: NativeIconButtonStyleOptions = {},
 ): ViewStyle {
   const {
@@ -96,9 +92,10 @@ export function iconButtonStyles(
     width = "default",
     toggle = true,
     activePress = false,
+    morphCorners = true,
   } = options;
   const box = ICON_BUTTON_BOX[size];
-  const widthFactor = width === "narrow" ? 0.75 : width === "wide" ? 4 / 3 : 1;
+  const resolvedWidth = ICON_BUTTON_WIDTHS[size][width];
   const pillRadius = Number.parseFloat(scheme.shape.full);
   const squareRadius = ICON_BUTTON_SQUARE_RADIUS[size];
   const pressedRadius = ICON_BUTTON_PRESSED_RADIUS[size];
@@ -106,16 +103,17 @@ export function iconButtonStyles(
   const isSelected = toggle && pressed;
   const restingRadius =
     shape === "square"
-      ? isSelected
+      ? morphCorners && isSelected
         ? pillRadius
         : squareRadius
-      : isSelected
+      : morphCorners && isSelected
         ? squareRadius
         : pillRadius;
-  const borderRadius = activePress && !disabled ? pressedRadius : restingRadius;
+  const borderRadius =
+    morphCorners && activePress && !disabled ? pressedRadius : restingRadius;
 
   const base: ViewStyle = {
-    width: Math.round(box * widthFactor),
+    width: resolvedWidth,
     height: box,
     alignItems: "center",
     justifyContent: "center",
@@ -234,6 +232,8 @@ export type NativeIconButtonProps = Omit<
   shape?: NativeIconButtonShape;
   /** Horizontal proportion: narrow (3/4), default (square), wide (4/3). */
   width?: NativeIconButtonWidth;
+  /** M3 Expressive corner morph on press and toggle (defaults to `true`). */
+  morph?: boolean;
   /** Icon content (alias for children, matching Web IconButton). */
   icon?: ReactNode;
   /** Alternate icon rendered when toggle is selected. */
@@ -262,9 +262,10 @@ export function IconButton({
   label,
   selectedLabel,
   variant = "standard",
-  size = "default",
+  size = "sm",
   shape = "pill",
   width = "default",
+  morph = true,
   icon,
   selectedIcon,
   children,
@@ -305,6 +306,7 @@ export function IconButton({
     shape,
     width,
     toggle: isToggle,
+    morphCorners: morph,
   });
   const ink = iconButtonIconColor(variant, isPressed, scheme, isToggle);
   const rawGlyph =
@@ -357,6 +359,7 @@ export function IconButton({
               width,
               toggle: isToggle,
               activePress: true,
+              morphCorners: morph,
             })
           : styles,
         typeof style === "function" ? style({ pressed: pressedNow }) : style,

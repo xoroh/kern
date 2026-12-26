@@ -29,7 +29,6 @@ export function FamilyPage({
   familyBase,
   siblingBase,
   siblingSlugs,
-  systemLabel,
 }: {
   slug: string;
   requestedTab: Platform | undefined;
@@ -39,8 +38,6 @@ export function FamilyPage({
   siblingBase: string;
   /** Slug order prev/next walks (full FAMILIES or the core subset). */
   siblingSlugs: string[];
-  /** System label for the header chip (e.g. "M3"). */
-  systemLabel: string;
 }) {
   return (
     <CatchNotFound fallback={() => <UnknownComponent slug={slug} />}>
@@ -50,7 +47,6 @@ export function FamilyPage({
         familyBase={familyBase}
         siblingBase={siblingBase}
         siblingSlugs={siblingSlugs}
-        systemLabel={systemLabel}
       />
     </CatchNotFound>
   );
@@ -62,14 +58,12 @@ function FamilyBody({
   familyBase,
   siblingBase,
   siblingSlugs,
-  systemLabel,
 }: {
   slug: string;
   requestedTab: Platform | undefined;
   familyBase: string;
   siblingBase: string;
   siblingSlugs: string[];
-  systemLabel: string;
 }) {
   const webDoc = getDoc("web", slug);
   const mobileDoc = getDoc("mobile", slug);
@@ -126,7 +120,6 @@ function FamilyBody({
           doc={doc}
           platform={active}
           familySlug={slug}
-          systemLabel={systemLabel}
           tabs={available}
           familyBase={familyBase}
           prev={prev}

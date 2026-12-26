@@ -64,6 +64,11 @@ export function Toggle({
       {...props}
       testID={testID ?? "kern-toggle"}
       role="button"
+      accessibilityRole="button"
+      accessibilityState={{
+        selected: active,
+        disabled: Boolean(disabled),
+      }}
       aria-pressed={active}
       aria-disabled={disabled ?? undefined}
       disabled={disabled ?? undefined}

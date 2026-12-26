@@ -18,8 +18,8 @@ export const button: ComponentDoc = {
     variants: [
       "variant: elevated · filled · tonal · outlined · text",
       "color: primary · danger",
-      "size: xs · sm · default · md · xl · lg · 2xl · 3xl · icon",
-      "shape: pill · rounded · square",
+      "size: xs · sm · md · lg · xl",
+      "shape: pill · square",
     ],
     // M3 tabulates two rows: `button (elevated)` at level 1 and `buttons
     // (filled, tonal, outlined)` at level 0. The family claims 0 — the base
@@ -72,15 +72,21 @@ export const button: ComponentDoc = {
     },
     {
       name: "size",
-      type: 'NativeButtonSize ("xs" | "default" | "sm" | "xl" | "icon")',
-      default: '"default"',
-      note: "The box axis. `icon` makes the button square; smaller sizes widen the hit slop so the touch target holds (`xs` 10, `sm` 8, default 4, `xl` 0 past its 48 height).",
+      type: 'NativeButtonSize ("xs" | "sm" | "md" | "lg" | "xl")',
+      default: '"sm"',
+      note: "The five M3 Expressive button sizes (`xs`, `sm` default, `md`, `lg`, `xl`). Smaller sizes widen `hitSlop` so the minimum touch target holds.",
     },
     {
       name: "shape",
-      type: 'NativeButtonShape ("pill" | "rounded" | "square")',
+      type: 'NativeButtonShape ("pill" | "square")',
       default: '"pill"',
-      note: "The corner role: the M3 full pill, the stepped-down large corner, or none. The theme still owns the radii.",
+      note: "The corner role: the M3 full pill or per-size M3 square corner radius.",
+    },
+    {
+      name: "morph",
+      type: "boolean",
+      default: "true",
+      note: "Enables M3 Expressive corner morphing on press and toggle selection. Set `morph={false}` to lock the corner radius.",
     },
     {
       name: "block",

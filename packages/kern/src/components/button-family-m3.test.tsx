@@ -88,18 +88,25 @@ describe("Button — five variants, M3 colors", () => {
     });
   }
 
-  it("elevated rests at level1 and lifts to level2 on hover", () => {
+  it("elevated rests at level1, lifts to level2 on hover, and drops back to level1 on active press", () => {
     const cls = buttonVariants({ variant: "elevated" });
     expect(cls).toContain("shadow-(--sys-elevation-level1)");
     expect(cls).toContain("hover:shadow-(--sys-elevation-level2)");
+    expect(cls).toContain("active:shadow-(--sys-elevation-level1)");
   });
 
-  it("filled and tonal lift to level1 on hover", () => {
+  it("filled and tonal rest at level0, lift to level1 on hover, and drop back to level0 on active press", () => {
     expect(buttonVariants({ variant: "filled" })).toContain(
       "hover:shadow-(--sys-elevation-level1)",
     );
+    expect(buttonVariants({ variant: "filled" })).toContain(
+      "active:shadow-none",
+    );
     expect(buttonVariants({ variant: "tonal" })).toContain(
       "hover:shadow-(--sys-elevation-level1)",
+    );
+    expect(buttonVariants({ variant: "tonal" })).toContain(
+      "active:shadow-none",
     );
   });
 
@@ -144,9 +151,7 @@ describe("Button — five variants, M3 colors", () => {
   });
 
   it("text uses tighter text-button padding", () => {
-    expect(buttonVariants({ variant: "text", size: "default" })).toContain(
-      "px-3",
-    );
+    expect(buttonVariants({ variant: "text", size: "sm" })).toContain("px-3");
   });
 
   it("danger re-paints but disabled always wins back to on-surface", () => {
@@ -158,19 +163,18 @@ describe("Button — five variants, M3 colors", () => {
 
 describe("Button — sizes", () => {
   it.each([
-    ["xs", "h-7"],
-    ["default", "h-10"],
-    ["sm", "h-8"],
-    ["xl", "h-12"],
-    ["icon", "h-10 w-10"],
+    ["xs", "h-8"],
+    ["sm", "h-10"],
+    ["md", "h-14"],
+    ["lg", "h-24"],
+    ["xl", "h-34"],
   ] as const)("size %s renders %s height", (size, height) => {
     expect(buttonVariants({ size })).toContain(height);
   });
 
   it("keeps 48dp touch targets via after: insets", () => {
-    expect(buttonVariants({ size: "xs" })).toContain("after:-inset-2.5");
-    expect(buttonVariants({ size: "default" })).toContain("after:-inset-1");
-    expect(buttonVariants({ size: "sm" })).toContain("after:-inset-2");
+    expect(buttonVariants({ size: "xs" })).toContain("after:-inset-2");
+    expect(buttonVariants({ size: "sm" })).toContain("after:-inset-1");
   });
 });
 
@@ -228,7 +232,7 @@ describe("Fab — four colors, M3 sizes and shapes", () => {
     );
   });
 
-  it("sizes carry M3 shapes: sm 12px, default 16px, md/large 28px", () => {
+  it("sizes carry M3 shapes: sm 12px, default 16px, md 20px, large 28px", () => {
     expect(fabVariants({ size: "sm" })).toContain(
       "rounded-(--sys-shape-corner-medium)",
     );
@@ -236,14 +240,22 @@ describe("Fab — four colors, M3 sizes and shapes", () => {
       "rounded-(--sys-shape-corner-large)",
     );
     expect(fabVariants({ size: "md" })).toContain(
+      "rounded-(--sys-shape-corner-large-increased)",
+    );
+    expect(fabVariants({ size: "large" })).toContain(
       "rounded-(--sys-shape-corner-extra-large)",
     );
   });
 
-  it("rests at level3 and lifts to level4 on hover", () => {
+  it("rests at level3, lifts to level4 on hover, and drops back to level3 on active press", () => {
     const cls = fabVariants({});
     expect(cls).toContain("shadow-(--sys-elevation-level3)");
     expect(cls).toContain("hover:shadow-(--sys-elevation-level4)");
+    expect(cls).toContain("active:shadow-(--sys-elevation-level3)");
+  });
+
+  it("renders large at 96dp (h-24 w-24) per M3", () => {
+    expect(fabVariants({ size: "large" })).toContain("h-24 w-24");
   });
 
   it("renders all sizes without crashing", () => {
@@ -429,12 +441,12 @@ describe("M3 Expressive — toggle, sizes, morph, 20px icons", () => {
     const { Button } = await import("./button");
     render(<Button size="md">Medium</Button>);
     expect(screen.getByRole("button", { name: "Medium" }).className).toContain(
-      "h-11",
+      "h-14",
     );
     const { unmount } = render(<Button size="lg">Large</Button>);
     void unmount;
     expect(screen.getByRole("button", { name: "Large" }).className).toContain(
-      "h-14",
+      "h-24",
     );
   });
 

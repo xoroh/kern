@@ -184,7 +184,10 @@ for (const [file, rel] of [
   ["theme reference page", "src/routes/foundations/m3/theme.tsx"],
 ]) {
   const text = readFileSync(join(APP, rel), "utf8");
-  if (!text.includes("CopyMarkdownButton")) {
+  if (
+    !text.includes("CopyMarkdownButton") &&
+    !text.includes("HeaderSplitButton")
+  ) {
     bad(
       `${file} (${rel}) do not render CopyMarkdownButton — the emission has no visible affordance`,
     );

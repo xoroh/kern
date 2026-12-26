@@ -99,46 +99,152 @@ export type WebThemeOptions = {
   motion?: MotionAlgorithmId;
 };
 
+let sharedPreference: ColorPreference = "system";
+let sharedSystem: Mode = "light";
+let hasInlineThemeVars = false;
+const themeListeners = new Set<() => void>();
+
+function notifyThemeListeners(): void {
+  for (const listener of themeListeners) {
+    listener();
+  }
+}
+
+function readStoredPreference(): ColorPreference {
+  if (typeof window === "undefined") return "system";
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    // Storage may be unavailable (private browsing).
+  }
+  return "system";
+}
+
+function readSystemMode(): Mode {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return "light";
+  }
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function persistPreference(pref: ColorPreference): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (pref === "system") window.localStorage.removeItem(STORAGE_KEY);
+    else window.localStorage.setItem(STORAGE_KEY, pref);
+  } catch {
+    // ignore persistence failures
+  }
+}
+
+function syncDocumentRootTheme(
+  mode: Mode,
+  contrast: Contrast,
+  variant: ThemeSelection,
+  motion: MotionAlgorithmId,
+): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  const isDefaultPreset =
+    variant === "material-3" &&
+    contrast === "standard" &&
+    motion === "standard";
+
+  if (isDefaultPreset) {
+    if (hasInlineThemeVars) {
+      clearKernTheme(root);
+      hasInlineThemeVars = false;
+    }
+    root.classList.toggle("dark", mode === "dark");
+    root.dataset.kernTheme = "material-3";
+    root.dataset.kernContrast = "standard";
+    root.dataset.kernMotion = "standard";
+    root.style.colorScheme = mode;
+    return;
+  }
+
+  applyKernTheme(root, mode, contrast, variant, motion);
+  root.style.colorScheme = mode;
+  hasInlineThemeVars = true;
+}
+
 /** Theme state: persisted preference → OS default → resolved CSS variables. */
 export function useKernTheme(options: WebThemeOptions = {}) {
   const contrast = options.contrast ?? "standard";
   const variant = options.variant ?? "material-3";
   const motion = options.motion ?? "standard";
-  const [preference, setPreference] = useState<ColorPreference>("system");
-  const [preferenceLoaded, setPreferenceLoaded] = useState(false);
-  const [system, setSystem] = useState<Mode>("light");
-  const mode = preference === "system" ? system : preference;
+
+  const [state, setState] = useState<{
+    preference: ColorPreference;
+    system: Mode;
+  }>({
+    preference: "system",
+    system: "light",
+  });
+  const [hydrated, setHydrated] = useState(false);
+
+  const preference = state.preference;
+  const system = state.system;
+  const mode: Mode = preference === "system" ? system : preference;
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "light" || stored === "dark") setPreference(stored);
-    } catch {
-      // Storage may be unavailable (private browsing).
-    }
-    setPreferenceLoaded(true);
-  }, []);
+    const syncState = () => {
+      setState((prev) =>
+        prev.preference === sharedPreference && prev.system === sharedSystem
+          ? prev
+          : { preference: sharedPreference, system: sharedSystem },
+      );
+    };
+    themeListeners.add(syncState);
 
-  useEffect(() => {
+    const nextPreference = readStoredPreference();
+    const nextSystem = readSystemMode();
+    const changed =
+      sharedPreference !== nextPreference || sharedSystem !== nextSystem;
+    sharedPreference = nextPreference;
+    sharedSystem = nextSystem;
+    syncState();
+    setHydrated(true);
+    if (changed) notifyThemeListeners();
+
     if (
       typeof window === "undefined" ||
       typeof window.matchMedia !== "function"
     ) {
-      return;
+      return () => {
+        themeListeners.delete(syncState);
+      };
     }
+
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const update = (event: MediaQueryListEvent) => {
-      setSystem(event.matches ? "dark" : "light");
+      const nextSys: Mode = event.matches ? "dark" : "light";
+      if (sharedSystem !== nextSys) {
+        sharedSystem = nextSys;
+        notifyThemeListeners();
+      }
     };
-    setSystem(media.matches ? "dark" : "light");
     if (typeof media.addEventListener === "function") {
       media.addEventListener("change", update);
-      return () => media.removeEventListener("change", update);
+      return () => {
+        themeListeners.delete(syncState);
+        media.removeEventListener("change", update);
+      };
     }
-    // Pre-Safari-14 fallback: addListener has no removal handle here, so the
-    // listener lives with the page. OS tracking still works.
     media.addListener(update);
-    return undefined;
+    return () => {
+      themeListeners.delete(syncState);
+    };
   }, []);
 
   const scheme = useMemo(
@@ -147,30 +253,35 @@ export function useKernTheme(options: WebThemeOptions = {}) {
   );
 
   useEffect(() => {
-    if (!preferenceLoaded || typeof document === "undefined") return;
-    applyKernTheme(document.documentElement, mode, contrast, variant, motion);
-    // Mirror the root shell init script (apps/site __root THEME_INIT): the
-    // script sets class + colorScheme before first paint, and this effect
-    // re-asserts both on every mode change so toggling cannot leave a stale
-    // colorScheme behind. Native controls inherit it from the root.
-    document.documentElement.style.colorScheme = mode;
-    try {
-      if (preference === "system") window.localStorage.removeItem(STORAGE_KEY);
-      else window.localStorage.setItem(STORAGE_KEY, preference);
-    } catch {
-      // ignore persistence failures
-    }
-  }, [mode, preference, preferenceLoaded, contrast, variant, motion]);
+    if (!hydrated || typeof document === "undefined") return;
+    syncDocumentRootTheme(mode, contrast, variant, motion);
+    persistPreference(preference);
+  }, [mode, preference, hydrated, contrast, variant, motion]);
+
+  const setPreferenceAndSync = useCallback(
+    (next: ColorPreference) => {
+      sharedPreference = next;
+      const nextMode: Mode = next === "system" ? sharedSystem : next;
+      persistPreference(next);
+      syncDocumentRootTheme(nextMode, contrast, variant, motion);
+      notifyThemeListeners();
+    },
+    [contrast, variant, motion],
+  );
 
   const setMode = useCallback(
-    (next: ColorSchemeMode) => setPreference(next),
-    [],
+    (next: ColorSchemeMode) => setPreferenceAndSync(next),
+    [setPreferenceAndSync],
   );
-  const useSystem = useCallback(() => setPreference("system"), []);
-  const toggle = useCallback(
-    () => setPreference(mode === "dark" ? "light" : "dark"),
-    [mode],
+  const useSystem = useCallback(
+    () => setPreferenceAndSync("system"),
+    [setPreferenceAndSync],
   );
+  const toggle = useCallback(() => {
+    const currentMode: Mode =
+      sharedPreference === "system" ? sharedSystem : sharedPreference;
+    setPreferenceAndSync(currentMode === "dark" ? "light" : "dark");
+  }, [setPreferenceAndSync]);
 
   return {
     mode,

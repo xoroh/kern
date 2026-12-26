@@ -680,32 +680,6 @@ export const A11Y: Record<string, A11yPage> = {
       },
     },
   },
-  "web/bloom-button": {
-    page: "web/bloom-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      BloomButton: {
-        hasLiveDemo: true,
-        expectations: [
-          {
-            rule: "keyboard-operable",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "keyboard contract carries 2 row(s) in bloom-button.ts — every operable action has a documented key",
-          },
-          {
-            rule: "aria-contract",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "aria contract carries 3 line(s) in bloom-button.ts — roles, names and states are stated, not assumed",
-          },
-        ],
-      },
-    },
-  },
   "web/boot-indicator": {
     page: "web/boot-indicator",
     measured: false,
@@ -3144,32 +3118,6 @@ export const A11Y: Record<string, A11yPage> = {
       },
     },
   },
-  "web/loading-button": {
-    page: "web/loading-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      LoadingButton: {
-        hasLiveDemo: true,
-        expectations: [
-          {
-            rule: "keyboard-operable",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "keyboard contract carries 2 row(s) in loading-button.ts — every operable action has a documented key",
-          },
-          {
-            rule: "aria-contract",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "aria contract carries 3 line(s) in loading-button.ts — roles, names and states are stated, not assumed",
-          },
-        ],
-      },
-    },
-  },
   "web/loading-indicator": {
     page: "web/loading-indicator",
     measured: false,
@@ -4414,32 +4362,6 @@ export const A11Y: Record<string, A11yPage> = {
             provenance: "derived",
             basis:
               "aria contract carries 4 line(s) in progress.ts — roles, names and states are stated, not assumed",
-          },
-        ],
-      },
-    },
-  },
-  "web/pulse-button": {
-    page: "web/pulse-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      PulseButton: {
-        hasLiveDemo: true,
-        expectations: [
-          {
-            rule: "keyboard-operable",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "keyboard contract carries 2 row(s) in pulse-button.ts — every operable action has a documented key",
-          },
-          {
-            rule: "aria-contract",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "aria contract carries 3 line(s) in pulse-button.ts — roles, names and states are stated, not assumed",
           },
         ],
       },
@@ -6761,17 +6683,6 @@ export const A11Y: Record<string, A11yPage> = {
       },
     },
   },
-  "mobile/bloom-button": {
-    page: "mobile/bloom-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      BloomButton: {
-        hasLiveDemo: false,
-        expectations: [],
-      },
-    },
-  },
   "mobile/boot-splash": {
     page: "mobile/boot-splash",
     measured: false,
@@ -8159,32 +8070,6 @@ export const A11Y: Record<string, A11yPage> = {
       },
     },
   },
-  "mobile/loading-button": {
-    page: "mobile/loading-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      LoadingButton: {
-        hasLiveDemo: true,
-        expectations: [
-          {
-            rule: "keyboard-operable",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "keyboard contract carries 2 row(s) in loading-button.ts — every operable action has a documented key",
-          },
-          {
-            rule: "aria-contract",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "aria contract carries 3 line(s) in loading-button.ts — roles, names and states are stated, not assumed",
-          },
-        ],
-      },
-    },
-  },
   "mobile/loading-indicator": {
     page: "mobile/loading-indicator",
     measured: false,
@@ -8609,32 +8494,6 @@ export const A11Y: Record<string, A11yPage> = {
             provenance: "derived",
             basis:
               "aria contract carries 3 line(s) in progress.ts — roles, names and states are stated, not assumed",
-          },
-        ],
-      },
-    },
-  },
-  "mobile/pulse-button": {
-    page: "mobile/pulse-button",
-    measured: false,
-    note: "Expectations, not measurements: no axe runner exists in this repo, so nothing here was observed in a browser. derived = mechanical restatement of a claim the page already makes (basis names the source). authored = new human judgment from src/a11y-overrides/. Run axe against the live demo to measure.",
-    demos: {
-      PulseButton: {
-        hasLiveDemo: true,
-        expectations: [
-          {
-            rule: "keyboard-operable",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "keyboard contract carries 2 row(s) in pulse-button.ts — every operable action has a documented key",
-          },
-          {
-            rule: "aria-contract",
-            expect: "pass",
-            provenance: "derived",
-            basis:
-              "aria contract carries 2 line(s) in pulse-button.ts — roles, names and states are stated, not assumed",
           },
         ],
       },

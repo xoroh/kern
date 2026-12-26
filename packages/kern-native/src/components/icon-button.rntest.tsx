@@ -210,31 +210,47 @@ describe("iconButtonStyles", () => {
 });
 
 describe("iconButton M3 sizes + selected treatments", () => {
-  it("walks the M3 size ladder XS 28 to XL 136 (web parity)", async () => {
+  it("walks the M3 size ladder XS 32 to XL 136 (web parity)", async () => {
     expect(
       iconButtonStyles("standard", false, false, undefined, "xs").width,
-    ).toBe(28);
-    expect(
-      iconButtonStyles("standard", false, false, undefined, "sm").width,
     ).toBe(32);
     expect(
-      iconButtonStyles("standard", false, false, undefined, "default").width,
+      iconButtonStyles("standard", false, false, undefined, "sm").width,
     ).toBe(40);
     expect(
       iconButtonStyles("standard", false, false, undefined, "md").width,
-    ).toBe(44);
-    expect(
-      iconButtonStyles("standard", false, false, undefined, "lg").width,
-    ).toBe(48);
-    expect(
-      iconButtonStyles("standard", false, false, undefined, "xl").width,
     ).toBe(56);
     expect(
-      iconButtonStyles("standard", false, false, undefined, "2xl").width,
+      iconButtonStyles("standard", false, false, undefined, "lg").width,
     ).toBe(96);
     expect(
-      iconButtonStyles("standard", false, false, undefined, "3xl").width,
+      iconButtonStyles("standard", false, false, undefined, "xl").width,
     ).toBe(136);
+  });
+
+  it("applies M3 Expressive narrow, default, and wide widths across XS to XL", async () => {
+    const expected: Record<
+      "xs" | "sm" | "md" | "lg" | "xl",
+      { narrow: number; default: number; wide: number; height: number }
+    > = {
+      xs: { narrow: 28, default: 32, wide: 40, height: 32 },
+      sm: { narrow: 32, default: 40, wide: 52, height: 40 },
+      md: { narrow: 48, default: 56, wide: 72, height: 56 },
+      lg: { narrow: 64, default: 96, wide: 128, height: 96 },
+      xl: { narrow: 104, default: 136, wide: 184, height: 136 },
+    };
+    for (const [size, dims] of Object.entries(expected) as [
+      keyof typeof expected,
+      (typeof expected)["xs"],
+    ][]) {
+      for (const width of ["narrow", "default", "wide"] as const) {
+        const s = iconButtonStyles("filled", false, false, undefined, size, {
+          width,
+        });
+        expect(s.height).toBe(dims.height);
+        expect(s.width).toBe(dims[width]);
+      }
+    }
   });
 
   it("lands selected fills per variant (M3 toggle-selected)", async () => {
@@ -275,7 +291,7 @@ describe("iconButton M3 sizes + selected treatments", () => {
   it("non-toggle filled IconButton uses primary fill at rest and swaps selectedIcon in toggle mode", async () => {
     const scheme = defaultScheme();
     expect(
-      iconButtonStyles("filled", false, false, scheme, "default", {
+      iconButtonStyles("filled", false, false, scheme, "sm", {
         toggle: false,
       }).backgroundColor,
     ).toBe(scheme.color.primary);

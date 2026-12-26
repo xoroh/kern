@@ -45,8 +45,9 @@ describe("KernSize foundation (native mirror)", () => {
   it("Button codemod map covers only the automatic sizes", () => {
     expect(NATIVE_BUTTON_SIZE_TO_KERN_SIZE).toEqual({
       xs: "sm",
-      default: "md",
-      sm: "sm",
+      sm: "md",
+      md: "lg",
+      lg: "lg",
       xl: "lg",
     });
     expect("icon" in NATIVE_BUTTON_SIZE_TO_KERN_SIZE).toBe(false);
@@ -64,14 +65,14 @@ describe("Button variant names (native, 014)", () => {
     ];
     expect(variants).toHaveLength(5);
     for (const variant of variants)
-      expect(buttonStyles(variant, "default", false)).toBeTruthy();
+      expect(buttonStyles(variant, "sm", false)).toBeTruthy();
   });
 
   it("rejects the pre-014 Kern names", () => {
     // @ts-expect-error — "primary" was renamed to "filled" (014, hard cut per 020).
-    buttonStyles("primary", "default", false);
+    buttonStyles("primary", "sm", false);
     // @ts-expect-error — "ghost" was renamed to "text" (014, hard cut per 020).
-    buttonStyles("ghost", "default", false);
+    buttonStyles("ghost", "sm", false);
   });
 
   it("elevated exists as a style; destructive is not a variant axis", () => {

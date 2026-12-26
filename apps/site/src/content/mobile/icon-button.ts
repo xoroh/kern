@@ -53,6 +53,26 @@ export const iconButton: ComponentDoc = {
       note: "The container treatment.",
     },
     {
+      name: "size",
+      type: 'NativeIconButtonSize ("xs" | "sm" | "md" | "lg" | "xl")',
+      note: "M3 Expressive size ladder (`xs`, `sm` default, `md`, `lg`, `xl`).",
+    },
+    {
+      name: "shape",
+      type: 'NativeIconButtonShape ("pill" | "square")',
+      note: "Container shape: `pill` (default) or `square`.",
+    },
+    {
+      name: "width",
+      type: 'NativeIconButtonWidth ("default" | "narrow" | "wide")',
+      note: "Horizontal proportion: `narrow` (3/4), `default` (square), or `wide` (4/3).",
+    },
+    {
+      name: "morph",
+      type: "boolean",
+      note: "Enables M3 Expressive corner morphing on press and toggle selection (defaults to `true`).",
+    },
+    {
       name: "children",
       type: "ReactNode",
       note: "The icon element.",

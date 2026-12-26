@@ -5,7 +5,7 @@
     "map": "/llms.txt",
     "mdPattern": "per-page markdown at /md/{web|mobile}/<slug>.md and /md/foundations/<slug>.md"
   },
-  "count": 172,
+  "count": 169,
   "pages": [
     {
       "kind": "family",
@@ -163,22 +163,6 @@
       "md": [
         "/md/web/billing-page.md",
         "/md/mobile/billing-page.md"
-      ]
-    },
-    {
-      "kind": "family",
-      "slug": "bloom-button",
-      "platforms": [
-        "web",
-        "mobile"
-      ],
-      "title": "Bloom button",
-      "oneLiner": "Bloom buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, kinetic icon nudge, and determinate loading via `loadingValue`.",
-      "page": "/components/buttons/bloom-button",
-      "tier": "component",
-      "md": [
-        "/md/web/bloom-button.md",
-        "/md/mobile/bloom-button.md"
       ]
     },
     {
@@ -1377,22 +1361,6 @@
     },
     {
       "kind": "family",
-      "slug": "loading-button",
-      "platforms": [
-        "web",
-        "mobile"
-      ],
-      "title": "Loading button",
-      "oneLiner": "Loading buttons show that the action they trigger is still running, without changing size.",
-      "page": "/components/buttons/loading-button",
-      "tier": "component",
-      "md": [
-        "/md/web/loading-button.md",
-        "/md/mobile/loading-button.md"
-      ]
-    },
-    {
-      "kind": "family",
       "slug": "loading-indicator",
       "platforms": [
         "web",
@@ -1821,22 +1789,6 @@
       "md": [
         "/md/web/progress.md",
         "/md/mobile/progress.md"
-      ]
-    },
-    {
-      "kind": "family",
-      "slug": "pulse-button",
-      "platforms": [
-        "web",
-        "mobile"
-      ],
-      "title": "Pulse button",
-      "oneLiner": "Pulse buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, and kinetic icon nudge.",
-      "page": "/components/buttons/pulse-button",
-      "tier": "component",
-      "md": [
-        "/md/web/pulse-button.md",
-        "/md/mobile/pulse-button.md"
       ]
     },
     {

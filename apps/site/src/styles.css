@@ -69,6 +69,15 @@ button:focus-visible {
 .site-header {
   height: var(--site-header-h);
 }
+.site-kbd-other {
+  visibility: hidden;
+}
+html[data-os="other"] .site-kbd-mac {
+  visibility: hidden;
+}
+html[data-os="other"] .site-kbd-other {
+  visibility: visible;
+}
 .site-body {
   padding: 0 24px 32px;
   gap: 24px;

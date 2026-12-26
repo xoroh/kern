@@ -12,33 +12,29 @@ import type { ExampleSpec } from "../example";
 export const FAB_EXAMPLES: ExampleSpec[] = [
   {
     id: "fab-compose",
-    title: "One action, three sizes",
+    title: "FAB sizes & tonal palettes",
     description:
-      "Extended for a labelled action, icon-only where the action is obvious. The icon-only one is named, because emphasis without a name is noise.",
+      "Standard (56dp), medium (80dp), and large (96dp) floating action buttons at Elevation Level 3 across M3 container palettes.",
     render: () => (
       <>
-        <Fab size="sm">
+        <Fab size="icon" color="primary" aria-label="Create">
           <Icon name="add" />
-          Compose
         </Fab>
-        <Fab>
-          <Icon name="add" />
-          Compose
+        <Fab size="md" color="secondary" aria-label="Edit">
+          <Icon name="edit" />
         </Fab>
-        <Fab size="md" aria-label="Compose">
+        <Fab size="large" color="tertiary" aria-label="Compose">
           <Icon name="add" />
         </Fab>
       </>
     ),
-    code: `<Fab size="sm">
+    code: `<Fab size="icon" color="primary" aria-label="Create">
   <Icon name="add" />
-  Compose
 </Fab>
-<Fab>
-  <Icon name="add" />
-  Compose
+<Fab size="md" color="secondary" aria-label="Edit">
+  <Icon name="edit" />
 </Fab>
-<Fab size="md" aria-label="Compose">
+<Fab size="large" color="tertiary" aria-label="Compose">
   <Icon name="add" />
 </Fab>`,
   },

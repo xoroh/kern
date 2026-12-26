@@ -19,8 +19,8 @@ import { AUTOCOMPLETE_CONFIGURATOR } from "./configurators/autocomplete";
 import { AVATAR_CONFIGURATOR } from "./configurators/avatar";
 import { BADGE_CONFIGURATOR } from "./configurators/badge";
 import { BANNER_CONFIGURATOR } from "./configurators/banner";
-import { BLOOM_BUTTON_CONFIGURATOR } from "./configurators/bloom-button";
 import { BUTTON_CONFIGURATOR } from "./configurators/button";
+import { BUTTON_GROUP_CONFIGURATOR } from "./configurators/button-group";
 import { CALENDAR_CONFIGURATOR } from "./configurators/calendar";
 import { CARD_CONFIGURATOR } from "./configurators/card";
 import { CAROUSEL_CONFIGURATOR } from "./configurators/carousel";
@@ -32,7 +32,9 @@ import { CONTEXT_MENU_CONFIGURATOR } from "./configurators/context-menu";
 import { COUNTRY_SELECT_CONFIGURATOR } from "./configurators/country-select";
 import { DIALOG_CONFIGURATOR } from "./configurators/dialog";
 import { DRAWER_CONFIGURATOR } from "./configurators/drawer";
+import { EXTENDED_FAB_CONFIGURATOR } from "./configurators/extended-fab";
 import { FAB_CONFIGURATOR } from "./configurators/fab";
+import { FAB_MENU_CONFIGURATOR } from "./configurators/fab-menu";
 import { FIELD_CONFIGURATOR } from "./configurators/field";
 import { FORM_CONFIGURATOR } from "./configurators/form";
 import { ICON_BUTTON_CONFIGURATOR } from "./configurators/icon-button";
@@ -55,6 +57,7 @@ import { SEPARATOR_CONFIGURATOR } from "./configurators/separator";
 import { SHEET_CONFIGURATOR } from "./configurators/sheet";
 import { SLIDER_CONFIGURATOR } from "./configurators/slider";
 import { SNACKBAR_CONFIGURATOR } from "./configurators/snackbar";
+import { SPLIT_BUTTON_CONFIGURATOR } from "./configurators/split-button";
 import { SWITCH_CONFIGURATOR } from "./configurators/switch";
 import { TABS_CONFIGURATOR } from "./configurators/tabs";
 import { TOGGLE_CONFIGURATOR } from "./configurators/toggle";
@@ -69,7 +72,6 @@ import { AVATAR_EXAMPLES } from "./examples/avatar";
 import { BADGE_EXAMPLES } from "./examples/badge";
 import { BANNER_EXAMPLES } from "./examples/banner";
 import { BILLING_PAGE_EXAMPLES } from "./examples/billing-page";
-import { BLOOM_BUTTON_EXAMPLES } from "./examples/bloom-button";
 import { BOTTOM_APP_BAR_EXAMPLES } from "./examples/bottom-app-bar";
 import { BOTTOM_SHEET_EXAMPLES } from "./examples/bottom-sheet";
 import { BOTTOM_SHEET_PICKER_EXAMPLES } from "./examples/bottom-sheet-picker";
@@ -142,7 +144,6 @@ import { LIST_EXAMPLES } from "./examples/list";
 import { LIST_ITEM_EXAMPLES } from "./examples/list-item";
 import { LIST_WITH_SEARCH_AND_FILTERS_EXAMPLES } from "./examples/list-with-search-and-filters";
 import { LOADER_EXAMPLES } from "./examples/loader";
-import { LOADING_BUTTON_EXAMPLES } from "./examples/loading-button";
 import { LOADING_INDICATOR_EXAMPLES } from "./examples/loading-indicator";
 import { LOADING_REGION_EXAMPLES } from "./examples/loading-region";
 import { MAP_MARKER_EXAMPLES } from "./examples/map-marker";
@@ -171,7 +172,6 @@ import { PAGINATION_EXAMPLES } from "./examples/pagination";
 import { PANE_EXAMPLES } from "./examples/pane";
 import { POPOVER_EXAMPLES } from "./examples/popover";
 import { PROGRESS_EXAMPLES } from "./examples/progress";
-import { PULSE_BUTTON_EXAMPLES } from "./examples/pulse-button";
 import { RADIO_GROUP_EXAMPLES } from "./examples/radio-group";
 import { RICH_TOOLTIP_EXAMPLES } from "./examples/rich-tooltip";
 import { SCROLL_AREA_EXAMPLES } from "./examples/scroll-area";
@@ -219,7 +219,6 @@ export const EXAMPLES: Record<string, ExampleSpec[]> = {
   BottomSheet: BOTTOM_SHEET_EXAMPLES,
   ButtonGroup: BUTTON_GROUP_EXAMPLES,
   Button: BUTTON_EXAMPLES,
-  BloomButton: BLOOM_BUTTON_EXAMPLES,
   Calendar: CALENDAR_EXAMPLES,
   Card: CARD_EXAMPLES,
   Carousel: CAROUSEL_EXAMPLES,
@@ -281,7 +280,6 @@ export const EXAMPLES: Record<string, ExampleSpec[]> = {
   List: LIST_EXAMPLES,
   ListWithSearchAndFilters: LIST_WITH_SEARCH_AND_FILTERS_EXAMPLES,
   Loader: LOADER_EXAMPLES,
-  LoadingButton: LOADING_BUTTON_EXAMPLES,
   LoadingIndicator: LOADING_INDICATOR_EXAMPLES,
   LoadingRegion: LOADING_REGION_EXAMPLES,
   MapMarker: MAP_MARKER_EXAMPLES,
@@ -304,7 +302,6 @@ export const EXAMPLES: Record<string, ExampleSpec[]> = {
   Popover: POPOVER_EXAMPLES,
   PricingTable: PRICING_TABLE_EXAMPLES,
   Progress: PROGRESS_EXAMPLES,
-  PulseButton: PULSE_BUTTON_EXAMPLES,
   RadioGroup: RADIO_GROUP_EXAMPLES,
   RichTooltip: RICH_TOOLTIP_EXAMPLES,
   ScrollArea: SCROLL_AREA_EXAMPLES,
@@ -349,7 +346,7 @@ export const CONFIGURATORS: Record<string, ConfiguratorSpec> = {
   Badge: BADGE_CONFIGURATOR,
   Banner: BANNER_CONFIGURATOR,
   Button: BUTTON_CONFIGURATOR,
-  BloomButton: BLOOM_BUTTON_CONFIGURATOR,
+  ButtonGroup: BUTTON_GROUP_CONFIGURATOR,
   Calendar: CALENDAR_CONFIGURATOR,
   Card: CARD_CONFIGURATOR,
   Carousel: CAROUSEL_CONFIGURATOR,
@@ -370,8 +367,10 @@ export const CONFIGURATORS: Record<string, ConfiguratorSpec> = {
   Tooltip: TOOLTIP_CONFIGURATOR,
   Dialog: DIALOG_CONFIGURATOR,
   Drawer: DRAWER_CONFIGURATOR,
+  ExtendedFab: EXTENDED_FAB_CONFIGURATOR,
   Field: FIELD_CONFIGURATOR,
   Fab: FAB_CONFIGURATOR,
+  FabMenu: FAB_MENU_CONFIGURATOR,
   Form: FORM_CONFIGURATOR,
   IconButton: ICON_BUTTON_CONFIGURATOR,
   InputOTP: INPUT_OTP_CONFIGURATOR,
@@ -389,6 +388,7 @@ export const CONFIGURATORS: Record<string, ConfiguratorSpec> = {
   Slider: SLIDER_CONFIGURATOR,
   Snackbar: SNACKBAR_CONFIGURATOR,
   SegmentedButton: SEGMENTED_BUTTON_CONFIGURATOR,
+  SplitButton: SPLIT_BUTTON_CONFIGURATOR,
 };
 
 /** The configurator for an export, if one is registered. */

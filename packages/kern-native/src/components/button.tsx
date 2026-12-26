@@ -54,6 +54,8 @@ export type NativeButtonProps = Omit<PressableProps, "children"> & {
   color?: NativeButtonColor;
   size?: NativeButtonSize;
   shape?: NativeButtonShape;
+  /** M3 Expressive corner morph on press and toggle (defaults to `true`). */
+  morph?: boolean;
   block?: boolean;
   /** M3 Expressive toggle mode. No toggle text button — `text` renders unselected. */
   toggle?: boolean;
@@ -76,8 +78,6 @@ export type NativeButtonProps = Omit<PressableProps, "children"> & {
   loaderStyle?: LoadingIndicatorStyle;
   /**
    * Icon rendered beside the label, separated by the 8dp M3 spacing.
-   * For icon-only buttons, pass the icon as `children` with `size="icon"`
-   * and an `aria-label`.
    */
   icon?: ReactNode;
   iconPosition?: NativeButtonIconPosition;
@@ -88,8 +88,9 @@ export type NativeButtonProps = Omit<PressableProps, "children"> & {
 export function Button({
   variant = "filled",
   color = "primary",
-  size = "default",
+  size = "sm",
   shape = "pill",
+  morph = true,
   block = false,
   toggle = false,
   pressed,
@@ -130,6 +131,7 @@ export function Button({
     block,
     toggle,
     selected: isPressed,
+    morphCorners: morph,
   });
 
   const gestureEvent = useRef<GestureResponderEvent | null>(null);
@@ -159,18 +161,7 @@ export function Button({
       )
     : (icon ?? null);
 
-  const hitSlop =
-    size === "xs"
-      ? 10
-      : size === "sm"
-        ? 8
-        : size === "md" ||
-            size === "xl" ||
-            size === "lg" ||
-            size === "2xl" ||
-            size === "3xl"
-          ? 0
-          : 4;
+  const hitSlop = size === "xs" ? 8 : size === "sm" ? 4 : 0;
 
   return (
     <AxisButton
@@ -203,7 +194,7 @@ export function Button({
           hitSlop={hitSlop}
           android_ripple={{
             color: `${inkColor}20`,
-            borderless: size === "icon",
+            borderless: false,
           }}
           onPressIn={(event: GestureResponderEvent) => {
             gestureEvent.current = event;
@@ -214,18 +205,14 @@ export function Button({
             if (event) gestureEvent.current = event;
             if (!blockedRef.current) {
               press.onPress();
-              // RNTL fireEvent.press triggers Pressable.onPress directly without onPressIn
-              if (!press.pressed) {
-                if (toggle && variant !== "text" && pressed === undefined)
-                  setUncontrolledPressed(!isPressed);
-                if (toggle && variant !== "text")
-                  onPressedChangeRef.current?.(!isPressed);
-                onPressRef.current?.(
-                  event ??
-                    gestureEvent.current ??
-                    ({} as GestureResponderEvent),
-                );
-              }
+              press.onPressOut();
+              if (toggle && variant !== "text" && pressed === undefined)
+                setUncontrolledPressed(!isPressed);
+              if (toggle && variant !== "text")
+                onPressedChangeRef.current?.(!isPressed);
+              onPressRef.current?.(
+                event ?? gestureEvent.current ?? ({} as GestureResponderEvent),
+              );
             }
           }}
           style={({ pressed: pressedNow }) => {
@@ -238,6 +225,7 @@ export function Button({
                     toggle,
                     selected: isPressed,
                     pressed: true,
+                    morphCorners: morph,
                   })
                 : styles;
             return [
@@ -275,6 +263,7 @@ export function Button({
                     toggle,
                     selected: isPressed,
                     pressed: true,
+                    morphCorners: morph,
                   }).container
                 : styles.container
               ).borderRadius ?? Number.parseFloat(scheme.shape.full),

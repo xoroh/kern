@@ -1,10 +1,9 @@
-import {
-  SplitButton,
-  type SplitButtonSize,
-  type SplitButtonVariant,
-} from "@xoroh/kern";
+import { SplitButton, type SplitButtonProps } from "@xoroh/kern";
 import { Icon } from "@xoroh/kern-icons";
 import type { ConfiguratorSpec, ConfigValues } from "../configurator";
+
+type SplitButtonSize = NonNullable<SplitButtonProps["size"]>;
+type SplitButtonVariant = NonNullable<SplitButtonProps["variant"]>;
 
 const VARIANTS = ["filled", "tonal", "outlined"] as const;
 const SIZES = ["xs", "sm", "default", "md", "lg", "xl"] as const;

@@ -1,6 +1,8 @@
-import { ExtendedFab, type ExtendedFabSize } from "@xoroh/kern";
+import { ExtendedFab, type ExtendedFabProps } from "@xoroh/kern";
 import { Icon } from "@xoroh/kern-icons";
 import type { ConfiguratorSpec, ConfigValues } from "../configurator";
+
+type ExtendedFabSize = NonNullable<ExtendedFabProps["size"]>;
 
 const SIZES = ["small", "medium", "large"] as const;
 
@@ -18,7 +20,7 @@ export function __edge_extendedFabSizeOf(v: ConfigValues): ExtendedFabSize {
 function propsOf(v: ConfigValues): string {
   const out: string[] = [`label="Compose"`, `icon={<Icon name="edit" />}`];
   if (sizeOf(v) !== "small") out.push(`size="${sizeOf(v)}"`);
-  if (v.collapsed === true) out.push(`value="collapsed"`);
+  if (v.collapsed === true) out.push(`value={true}`);
   return ` ${out.join(" ")}`;
 }
 
@@ -48,7 +50,7 @@ export const EXTENDED_FAB_CONFIGURATOR: ConfiguratorSpec = {
       label="Compose"
       icon={<Icon name="edit" />}
       size={sizeOf(v)}
-      value={v.collapsed === true ? "collapsed" : "expanded"}
+      value={v.collapsed === true}
     />
   ),
   code: (v) => `<ExtendedFab${propsOf(v)} />`,

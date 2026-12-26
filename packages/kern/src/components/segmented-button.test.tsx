@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SegmentedButton } from "./segmented-button";
 
@@ -111,5 +111,12 @@ describe("SegmentedButton", () => {
       </SegmentedButton.Root>,
     );
     expect(segment()).toHaveClass("h-16");
+  });
+
+  it("spawns an M3 ripple wave on segment press", () => {
+    renderBar(["day"]);
+    const week = screen.getByRole("button", { name: "Week" });
+    fireEvent.pointerDown(week, { clientX: 12, clientY: 10 });
+    expect(week.querySelector('[data-slot="ripple-wave"]')).not.toBeNull();
   });
 });

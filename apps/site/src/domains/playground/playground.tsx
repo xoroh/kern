@@ -18,6 +18,7 @@ import {
   Chip,
   Dialog,
   ExtendedFab,
+  IconButton,
   LinearProgress,
   SegmentedButton,
   Switch,
@@ -1556,7 +1557,7 @@ export const playgroundTheme = defineThemePreset({
 
             <Button
               variant="filled"
-              size="sm"
+              size="xs"
               onClick={() => setExportOpen(true)}
               className="flex items-center gap-1.5"
             >
@@ -1611,12 +1612,13 @@ export const playgroundTheme = defineThemePreset({
                       <Icon name="check-circle" size={16} />{" "}
                       <span>Healthy</span>
                     </Chip>
-                    <Button variant="text" size="icon" aria-label="Settings">
-                      <Icon name="settings" size={20} />
-                    </Button>
+                    <IconButton
+                      label="Settings"
+                      icon={<Icon name="settings" size={20} />}
+                    />
                     <Button
                       variant="filled"
-                      size="sm"
+                      size="xs"
                       onClick={() => setTestDialogOpen(true)}
                     >
                       Configure Routing
@@ -1645,7 +1647,7 @@ export const playgroundTheme = defineThemePreset({
                     </div>
                     <Button
                       variant="filled"
-                      size="sm"
+                      size="xs"
                       className="self-start sm:self-auto shrink-0"
                     >
                       Rollout Canary
@@ -1798,7 +1800,7 @@ export const playgroundTheme = defineThemePreset({
                               <Badge variant="count">{row.status}</Badge>
                             </Table.Cell>
                             <Table.Cell className="text-right">
-                              <Button variant="text" size="sm" className="px-2">
+                              <Button variant="text" size="xs" className="px-2">
                                 Logs
                               </Button>
                             </Table.Cell>

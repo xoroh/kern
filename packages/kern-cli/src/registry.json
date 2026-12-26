@@ -1,6 +1,6 @@
 {
   "version": "0.0.0",
-  "releaseSet": "kern@0.0.0+500.47dc4fc967925a58",
+  "releaseSet": "kern@0.0.0+494.2658400e557f4716",
   "rows": [
     {
       "name": "accordion-root",
@@ -354,18 +354,6 @@
       "usedBy": []
     },
     {
-      "name": "bloom-button",
-      "export": "BloomButton",
-      "platform": "web",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/bloom-button.tsx",
-      "status": "real",
-      "tier": "component",
-      "builtFrom": ["CircularProgress"],
-      "usedBy": []
-    },
-    {
       "name": "boot-indicator",
       "export": "BootIndicator",
       "platform": "web",
@@ -416,7 +404,6 @@
         "EmptySearch",
         "FilterBar",
         "LinkButton",
-        "LoadingButton",
         "OnboardingServiceStep",
         "OnboardingWizard"
       ]
@@ -573,13 +560,7 @@
       "status": "real",
       "tier": "core",
       "builtFrom": [],
-      "usedBy": [
-        "BloomButton",
-        "BootIndicator",
-        "Button",
-        "IconButton",
-        "PageLoader"
-      ]
+      "usedBy": ["BootIndicator", "Button", "IconButton", "PageLoader"]
     },
     {
       "name": "collapsible-root",
@@ -1998,18 +1979,6 @@
       "usedBy": []
     },
     {
-      "name": "loading-button",
-      "export": "LoadingButton",
-      "platform": "web",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/loading-button.tsx",
-      "status": "real",
-      "tier": "component",
-      "builtFrom": ["Button"],
-      "usedBy": []
-    },
-    {
       "name": "loading-indicator",
       "export": "LoadingIndicator",
       "platform": "web",
@@ -2676,18 +2645,6 @@
       "system": "kern-m3",
       "entrypoint": ".",
       "path": "src/components/progress.tsx",
-      "status": "real",
-      "tier": "core",
-      "builtFrom": [],
-      "usedBy": []
-    },
-    {
-      "name": "pulse-button",
-      "export": "PulseButton",
-      "platform": "web",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/pulse-button.tsx",
       "status": "real",
       "tier": "core",
       "builtFrom": [],
@@ -4390,18 +4347,6 @@
       "usedBy": []
     },
     {
-      "name": "bloom-button",
-      "export": "BloomButton",
-      "platform": "native",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/bloom-button.tsx",
-      "status": "real",
-      "tier": "core",
-      "builtFrom": [],
-      "usedBy": []
-    },
-    {
       "name": "bottom-app-bar",
       "export": "BottomAppBar",
       "platform": "native",
@@ -4592,7 +4537,7 @@
       "status": "real",
       "tier": "component",
       "builtFrom": ["Shape"],
-      "usedBy": ["Button", "LoadingButton", "MilestoneTrio", "SuccessTransform"]
+      "usedBy": ["Button", "MilestoneTrio", "SuccessTransform"]
     },
     {
       "name": "collapsible",
@@ -5441,18 +5386,6 @@
       "usedBy": []
     },
     {
-      "name": "loading-button",
-      "export": "LoadingButton",
-      "platform": "native",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/loading-button.tsx",
-      "status": "real",
-      "tier": "component",
-      "builtFrom": ["CircularProgress"],
-      "usedBy": []
-    },
-    {
       "name": "loading-indicator",
       "export": "LoadingIndicator",
       "platform": "native",
@@ -5801,18 +5734,6 @@
       "system": "kern-m3",
       "entrypoint": ".",
       "path": "src/components/progress.tsx",
-      "status": "real",
-      "tier": "core",
-      "builtFrom": [],
-      "usedBy": []
-    },
-    {
-      "name": "pulse-button",
-      "export": "PulseButton",
-      "platform": "native",
-      "system": "kern-m3",
-      "entrypoint": ".",
-      "path": "src/components/pulse-button.tsx",
       "status": "real",
       "tier": "core",
       "builtFrom": [],

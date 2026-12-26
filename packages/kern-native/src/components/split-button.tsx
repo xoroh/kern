@@ -256,6 +256,12 @@ export function SplitButton({
           onRequestClose={() => setOpen(false)}
         >
           <View style={scrimStyle(scheme)}>
+            <Pressable
+              accessible={false}
+              importantForAccessibility="no"
+              style={StyleSheet.absoluteFill}
+              onPress={() => setOpen(false)}
+            />
             <View accessibilityRole="menu" style={card.card}>
               {actions.map((action, index) => (
                 <View key={action.key}>

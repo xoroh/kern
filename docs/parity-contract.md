@@ -52,13 +52,13 @@ again. Measured from the generated registry instead:
 
 | Measure | Value |
 |---|---|
-| Registry rows | **496** (web 335, native 161) |
-| **Shared** (already both sides) | **131** |
+| Registry rows | **494** (web 334, native 160) |
+| **Shared** (already both sides) | **130** |
 | **Native-only → needs a web version** | **13** in **10 files** |
 | **Web-only → needs a native version** | **35** in **18 files** |
 | Stub rows | **0** |
 
-<!-- gate:counts 131 13 35 0 -->
+<!-- gate:counts 130 13 35 0 -->
 
 Machine-readable line above: `check:parity` (`scripts/check-parity.mjs`) re-derives
 these from the registry and fails if they drift, so the prose above cannot quietly

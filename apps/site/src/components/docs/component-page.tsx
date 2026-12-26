@@ -30,8 +30,7 @@
  */
 
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { cn, SplitButton } from "@xoroh/kern";
-import { STATE_LAYER_OPACITIES } from "@xoroh/kern-tokens";
+import { SplitButton } from "@xoroh/kern";
 import { useState } from "react";
 import type { Platform } from "../../content/index";
 import { docForExport } from "../../content/index";
@@ -45,12 +44,7 @@ import {
   PlatformTabs,
   savePlatformChoice,
 } from "../../domains/shared/chrome/docs-shell-parts";
-import {
-  FOCUS_RING,
-  PILL_ACTIVE,
-  STATE_LAYERS,
-  TRANSITION,
-} from "../../domains/shared/systems/ui";
+import { FOCUS_RING, TRANSITION } from "../../domains/shared/systems/ui";
 import type { A11yPage } from "../../generated/a11y";
 import { A11Y } from "../../generated/a11y";
 import { COMPONENTS } from "../../generated/manifest";
@@ -306,99 +300,6 @@ function LeadDemoCard({
 }
 
 /**
- * States, taught — the M3 state-layer strip.
- *
- * Before this existed, "states" on a component page meant rows in the token
- * table: a reader could not SEE what hover or press does. This paints the
- * layer law itself (on-surface over the container at the M3 opacities —
- * hover 8%, focus 10%, press 10%, drag 16%, from `STATE_LAYER_OPACITIES` in
- * `@xoroh/kern-tokens`, never retyped here) as swatches next to the live
- * demo, then lists the states this family registers.
- * The opacities are painted, not asserted: the overlay divs use the theme's
- * `on-surface` role, so dark mode and contrast themes repaint them live.
- *
- * The state LIST is content, not reference: it came off the token table when
- * that table moved to the guidance file, and it is carried on the doc as
- * `states` so the strip keeps naming the states the family actually has.
- *
- * An h2 section of its own: the strip is a lens on the live demo card
- * above it, and the grammar's h2 slots stay the page's skeleton.
- */
-function StatesStrip({ doc }: { doc: ComponentDoc }) {
-  const registered = [
-    ...new Set((doc.states ?? []).map((s) => s.trim())),
-  ].filter((s) => s.length > 0 && s !== "resting");
-  const layers: { label: string; opacity: number }[] = [
-    { label: "Rest", opacity: 0 },
-    { label: "Hover", opacity: STATE_LAYER_OPACITIES.hover },
-    { label: "Focus", opacity: STATE_LAYER_OPACITIES.focus },
-    { label: "Press", opacity: STATE_LAYER_OPACITIES.press },
-    { label: "Drag", opacity: STATE_LAYER_OPACITIES.drag },
-  ];
-  return (
-    <div className={`${CARD} flex flex-col gap-3 p-5`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <Heading id="states">States</Heading>
-        <a
-          className={`${SMALL} text-(--sys-color-secondary) no-underline hover:underline`}
-          href="/foundations/m3/states"
-        >
-          M3 state layer specification →
-        </a>
-      </div>
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-        {layers.map((layer) => (
-          <div
-            key={layer.label}
-            className="flex flex-col items-center gap-1.5 rounded-(--sys-shape-corner-medium) bg-(--sys-color-surface-container) p-2.5"
-          >
-            <span
-              aria-hidden="true"
-              className="relative flex h-10 w-full items-center justify-center overflow-hidden rounded-(--sys-shape-corner-small) bg-(--sys-color-surface)"
-            >
-              <span
-                className="absolute inset-0"
-                style={{
-                  backgroundColor: "var(--sys-color-on-surface)",
-                  opacity: layer.opacity,
-                }}
-              />
-              <span className={`relative z-10 font-mono ${TINY} ${INK}`}>
-                {Math.round(layer.opacity * 100)}%
-              </span>
-            </span>
-            <span className={`${TINY} ${INK}`}>{layer.label}</span>
-          </div>
-        ))}
-      </div>
-      <p className={PROSE}>
-        State layers apply <code>on-surface</code> at 8% hover, 10% focus, 10%
-        press, and 16% drag over the container — never a manual color swap.{" "}
-        <a
-          className="text-(--sys-color-secondary) underline underline-offset-2"
-          href="/foundations/m3/states"
-        >
-          How states work
-        </a>
-        .
-      </p>
-      {registered.length > 0 ? (
-        <p
-          className={`m-0 flex flex-wrap items-center gap-1.5 ${SMALL} ${INK_SOFT}`}
-        >
-          <span>This family registers:</span>
-          {registered.map((state) => (
-            <span key={state} className={CHIP}>
-              {state}
-            </span>
-          ))}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-/**
  * Header split button: primary half opens the family in the playground,
  * overflow holds the page actions (copy page markdown, view .md).
  */
@@ -576,7 +477,9 @@ function InstallationBlock({
   // arrival; a details here made the fastest path on the page the slowest.
   return (
     <div className="flex flex-col gap-2">
-      <Heading id="installation">Installation</Heading>
+      <Heading id="installation" level={3}>
+        Installation
+      </Heading>
       <p className={PROSE}>
         Every export on this page ships in <code>{target}</code> and is imported
         from <code>{pkg}</code>. There is no per-component install.
@@ -596,29 +499,29 @@ function InstallationBlock({
   );
 }
 
+function Demo({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
+  const showcase = useShowcaseRegistry(platform);
+  const configurator =
+    showcase && "configuratorFor" in showcase
+      ? doc.parts
+          .map((part) => showcase.configuratorFor(part))
+          .find((c) => c !== undefined)
+      : undefined;
+  return (
+    <section className="flex flex-col gap-4">
+      <Heading id="demo">Playground</Heading>
+      {configurator ? (
+        <Configurator spec={configurator} />
+      ) : (
+        <LeadDemoCard doc={doc} platform={platform} />
+      )}
+    </section>
+  );
+}
+
 /* ------------------------------------------- grammar: example */
 
-/**
- * Grammar slot — Example. The family's CODED USAGE EXAMPLE: the thing a
- * reader copies. It was an h3 buried under the live demo, which made the
- * page's most-used answer — "how do I write this?" — the hardest to find;
- * now it is a slot of its own, right after the demo that proves the
- * component works.
- *
- * The fences come from the showcase registry, keyed by the family's parts
- * (`useShowcaseRegistry` — the registry is async, see `demos/lazy`). SSR and
- * prerender emit the heading plus a fixed-height skeleton; the client swaps
- * in the fences and the configurator when the chunk lands.
- *
- * A family with no registered example renders the GAP, never an empty
- * section: "no coded example yet" is a fact about the site, and saying so
- * is the honest state. A heading over nothing is noise; a heading over an
- * admission is a report.
- */
 function Example({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
-  // The platform's own registry: a web page must never download the native
-  // bundle (and through it the icon registry) just because the mobile tab
-  // exists — see `demos/lazy.ts`.
   const showcase = useShowcaseRegistry(platform);
   if (!showcase) {
     return (
@@ -634,33 +537,11 @@ function Example({ doc, platform }: { doc: ComponentDoc; platform: Platform }) {
       </section>
     );
   }
-  // Every part of the family gets a look: a compound family's example may be
-  // registered against the part, not the root.
   const examples = doc.parts.flatMap((part) => showcase.examplesFor(part));
-  // First registered configurator across the family's parts, if any —
-  // flagships only, so most pages see nothing here.
-  const configurator =
-    "configuratorFor" in showcase
-      ? doc.parts
-          .map((part) => showcase.configuratorFor(part))
-          .find((c) => c !== undefined)
-      : undefined;
   return (
     <section className="flex flex-col gap-4">
       <Heading id="example">Example</Heading>
-      <LeadDemoCard doc={doc} platform={platform} />
-      {configurator ? <Configurator spec={configurator} /> : null}
-      {!configurator && examples.length > 0 ? (
-        <p className={SMALL}>
-          Interactive knob panels ship for a flagship subset only (
-          {"CONFIGURATORS" in showcase
-            ? Object.keys(showcase.CONFIGURATORS).length
-            : 0}{" "}
-          components) — knobs are a teaching extra, not the contract. Every
-          component carries live demos and examples regardless.
-        </p>
-      ) : null}
-      {examples.length === 0 && !configurator ? (
+      {examples.length === 0 ? (
         <p className={PROSE}>
           No coded example is registered for {doc.name} yet. That is a gap in
           the site, not in the package — it is tracked rather than hidden here.
@@ -1004,6 +885,9 @@ function Limitations({ doc }: { doc: ComponentDoc }) {
  */
 function Conformance({ doc }: { doc: ComponentDoc }) {
   const specUrl = doc.meta.specUrl;
+  const registered = [
+    ...new Set((doc.states ?? []).map((s) => s.trim())),
+  ].filter((s) => s.length > 0 && s !== "resting");
   return (
     <section className="flex flex-col gap-3">
       <Heading id="spec">Spec</Heading>
@@ -1025,6 +909,18 @@ function Conformance({ doc }: { doc: ComponentDoc }) {
         </p>
       ) : null}
       <p className={CHIP}>{conformanceLine(doc)}</p>
+      {registered.length > 0 ? (
+        <p
+          className={`m-0 flex flex-wrap items-center gap-1.5 ${SMALL} ${INK_SOFT}`}
+        >
+          <span>Registered states:</span>
+          {registered.map((state) => (
+            <span key={state} className={CHIP}>
+              {state}
+            </span>
+          ))}
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -1457,9 +1353,6 @@ export function ComponentPage({
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
 }) {
-  const [sectionTab, setSectionTab] = useState<"overview" | "specs" | "a11y">(
-    "overview",
-  );
   const platformTabs = tabs.map((id) => ({
     id,
     label: id === "web" ? "Web" : "React Native",
@@ -1493,67 +1386,17 @@ export function ComponentPage({
             M3 spec <span aria-hidden="true">↗</span>
           </a>
         ) : null}
-        <div
-          role="tablist"
-          aria-label="Component page sections"
-          className="flex w-fit flex-wrap items-center gap-1 rounded-full border border-(--sys-color-outline-variant) p-1"
-        >
-          {(
-            [
-              { id: "overview", label: "Overview & Playground" },
-              { id: "specs", label: "Specs & Tokens" },
-              { id: "a11y", label: "Accessibility" },
-            ] as const
-          ).map((t) => {
-            const active = sectionTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSectionTab(t.id)}
-                className={cn(
-                  `inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-(--sys-shape-corner-full) border-0 px-6 ${LABEL} ${TRANSITION} ${FOCUS_RING}`,
-                  active
-                    ? PILL_ACTIVE
-                    : `bg-transparent ${INK_SOFT} ${STATE_LAYERS} hover:text-(--sys-color-on-surface)`,
-                )}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
       </header>
 
       {/* lede above; then the one standard, in order */}
-      <div
-        className={
-          sectionTab === "overview" ? "flex flex-col gap-16" : "hidden"
-        }
-      >
-        <Example doc={doc} platform={platform} />
-        <StatesStrip doc={doc} />
-        <InstallationBlock doc={doc} platform={platform} />
-      </div>
-      <div
-        className={sectionTab === "specs" ? "flex flex-col gap-16" : "hidden"}
-      >
-        <ApiReference doc={doc} />
-      </div>
-      <div
-        className={sectionTab === "a11y" ? "flex flex-col gap-16" : "hidden"}
-      >
-        <Accessibility doc={doc} platform={platform} />
-        {hasLimitations(doc) ? <Limitations doc={doc} /> : null}
-      </div>
-      <div
-        className={sectionTab === "specs" ? "flex flex-col gap-16" : "hidden"}
-      >
-        <Conformance doc={doc} />
-        {hasCustomization(doc) ? <Customization doc={doc} /> : null}
-      </div>
+      <Demo doc={doc} platform={platform} />
+      <InstallationBlock doc={doc} platform={platform} />
+      <Example doc={doc} platform={platform} />
+      <ApiReference doc={doc} />
+      <Accessibility doc={doc} platform={platform} />
+      {hasLimitations(doc) ? <Limitations doc={doc} /> : null}
+      <Conformance doc={doc} />
+      {hasCustomization(doc) ? <Customization doc={doc} /> : null}
 
       <Footer doc={doc} platform={platform} prev={prev} next={next} />
     </article>

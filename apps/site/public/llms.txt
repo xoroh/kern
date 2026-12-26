@@ -36,7 +36,7 @@ Prefer these machine surfaces over scraping HTML:
 ## Components
 
 - [Core primitives](/core): M3 primitives — buttons, fields, dialogs, navigation, the base layer
-- [Buttons family](/components/buttons): All M3 Expressive buttons in one family — Button, PulseButton, IconButton, SplitButton, ButtonGroup, SegmentedButton, and FABs
+- [Buttons family](/components/buttons): All M3 Expressive buttons in one family — Button, IconButton, SplitButton, ButtonGroup, SegmentedButton, and FABs
 - [All components](/components): Composite components built from the core primitives, filterable by platform in place
 - [API reference](/reference): Every export in the generated manifest
 
@@ -183,7 +183,6 @@ Prefer these machine surfaces over scraping HTML:
 
 - [Action sheet](/components/m3/action-sheet): The action sheet is a titled list of actions in a bottom sheet — the one surface for "what do you want to do with this?" Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/action-sheet.md, /md/mobile/action-sheet.md.
 - [Billing page](/components/m3/billing-page): Billing page renders plan and invoice display slots with no payment actions. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/billing-page.md, /md/mobile/billing-page.md.
-- [Bloom button](/components/buttons/bloom-button): Bloom buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, kinetic icon nudge, and determinate loading via `loadingValue`. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/bloom-button.md, /md/mobile/bloom-button.md.
 - [Boot indicator](/components/m3/boot-indicator): Boot indicators are the branded loading surface shown while the app itself starts. Tier: Component (composite). Renders: Web. Markdown: /md/web/boot-indicator.md.
 - [Boot splash](/components/m3/boot-splash): Boot splashes cover the first moment of an app, with your mark and optional milestone steps. Tier: Component (composite). Renders: Native. Markdown: /md/mobile/boot-splash.md.
 - [Bottom sheet](/components/m3/bottom-sheet): The bottom sheet is a modal surface anchored to the bottom edge: content, an optional heading and a visible way out. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/bottom-sheet.md, /md/mobile/bottom-sheet.md.
@@ -230,7 +229,6 @@ Prefer these machine surfaces over scraping HTML:
 - [Link button](/components/m3/link-button): Link buttons wear the button treatment on a navigation control — an anchor, not an action. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/link-button.md, /md/mobile/link-button.md.
 - [List](/components/m3/list): List renders rows as a list with ten layout presets over one row model. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/list.md, /md/mobile/list.md.
 - [List with search and filters](/components/m3/list-with-search-and-filters): List with search and filters is the block that owns query and filter state over rows. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/list-with-search-and-filters.md, /md/mobile/list-with-search-and-filters.md.
-- [Loading button](/components/buttons/loading-button): Loading buttons show that the action they trigger is still running, without changing size. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/loading-button.md, /md/mobile/loading-button.md.
 - [Map marker](/components/m3/map-marker): Map marker paints the positioned marker visual for the host engine. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/map-marker.md, /md/mobile/map-marker.md.
 - [Map panel](/components/m3/map-panel): Map panel is the anchored card surface for a selected map feature. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/map-panel.md, /md/mobile/map-panel.md.
 - [Marketing sections](/components/m3/marketing-sections): Marketing sections composes hero, features, pricing, testimonials and call-to-action slots. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/marketing-sections.md, /md/mobile/marketing-sections.md.
@@ -243,7 +241,6 @@ Prefer these machine surfaces over scraping HTML:
 - [Onboarding wizard](/components/m3/onboarding-wizard): Onboarding wizard walks steps inline or in a modal with canonical step state. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/onboarding-wizard.md, /md/mobile/onboarding-wizard.md.
 - [Page loader](/components/m3/page-loader): Page loaders are the centred loading surface for a region that is still coming. Tier: Component (composite). Renders: Web. Markdown: /md/web/page-loader.md.
 - [Pricing table](/components/m3/pricing-table): Pricing table compares plans with an outlined highlight and per-plan selection. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/pricing-table.md, /md/mobile/pricing-table.md.
-- [Pulse button](/components/buttons/pulse-button): Pulse buttons keep a locked corner silhouette across every interaction state, replacing M3 corner morphing with a spring-driven scale pulse, radial state-layer bloom, and kinetic icon nudge. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/pulse-button.md, /md/mobile/pulse-button.md.
 - [Reason picker](/components/m3/reason-picker): Reason picker is the generic reason selector over an injected data adapter. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/reason-picker.md, /md/mobile/reason-picker.md.
 - [Search](/components/m3/search): Search is a labelled field with submit and clear, for finding things by text. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/search.md, /md/mobile/search.md.
 - [Search view](/components/m3/search-view): Search view is the command-palette dialog over suggestions with an optional global hotkey. Tier: Component (composite). Renders: Web + Native. Markdown: /md/web/search-view.md, /md/mobile/search-view.md.

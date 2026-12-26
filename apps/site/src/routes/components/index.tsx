@@ -98,13 +98,14 @@ function ComponentsGallery() {
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {family.members.map((member) => (
-                  <a
+                  <Link
                     key={member.slug}
-                    href={`${family.href}/${member.slug}`}
+                    to="/components/buttons/$component"
+                    params={{ component: member.slug }}
                     className={`rounded-full bg-(--sys-color-surface) px-3 py-1 font-mono ${T_LABEL} ${INK} no-underline hover:bg-(--sys-color-secondary-container) hover:text-(--sys-color-on-secondary-container) ${TRANSITION} ${FOCUS_RING}`}
                   >
                     {member.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

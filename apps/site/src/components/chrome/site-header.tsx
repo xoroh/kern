@@ -19,7 +19,7 @@
  */
 import { useLocation } from "@tanstack/react-router";
 import { buttonVariants, cn, Kbd, useKernTheme } from "@xoroh/kern";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { T_LABEL_LG, T_SUB } from "../../domains/shared/systems/type-scale";
 import {
   FOCUS_RING,
@@ -44,17 +44,6 @@ export function SiteHeader() {
   const { mode, toggle } = useKernTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  // The hint shows the chord that works HERE: ⌘K on macOS, Ctrl K
-  // elsewhere (the review caught a bare ⌘K hint on Linux). Post-mount so
-  // SSR keeps one face and hydration never mismatches. The accessible name
-  // below stays exactly "Search (Command K)" — the e2e suite matches it
-  // exactly and lives outside this PR's paths.
-  const [mac, setMac] = useState(true);
-  useEffect(() => {
-    setMac(
-      /mac/i.test(navigator.platform ?? "") || /mac/i.test(navigator.userAgent),
-    );
-  }, []);
 
   return (
     <header className="site-header z-50 flex shrink-0 items-center gap-1 px-3 sm:px-6">
@@ -120,8 +109,13 @@ export function SiteHeader() {
         >
           <ChromeIcon name="search" size={20} />
           <span className={`hidden sm:inline ${T_LABEL_LG}`}>Search</span>
-          <span className="hidden sm:inline-flex">
-            <Kbd>{mac ? "⌘K" : "Ctrl K"}</Kbd>
+          <span className="hidden sm:inline-flex" aria-hidden="true">
+            <Kbd className="inline-grid grid-cols-1 grid-rows-1 place-items-center">
+              <span className="site-kbd-mac col-start-1 row-start-1">⌘K</span>
+              <span className="site-kbd-other col-start-1 row-start-1">
+                Ctrl K
+              </span>
+            </Kbd>
           </span>
         </button>
 

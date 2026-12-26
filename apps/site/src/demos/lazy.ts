@@ -29,6 +29,51 @@ export type DemoRegistries = {
 
 type DemoNeed = "web" | "mobile" | "both";
 
+let cachedWebDemos: WebDemoRegistry | undefined;
+let cachedMobileDemos: MobileDemoRegistry | undefined;
+let cachedWebShowcase: ShowcaseRegistry | undefined;
+let cachedNativeShowcase: NativeShowcaseRegistry | undefined;
+let clientHydrated = false;
+
+function loadWebDemos(): Promise<WebDemoRegistry> {
+  return import("../demos/web/registry").then((web) => {
+    cachedWebDemos = web;
+    return web;
+  });
+}
+
+function loadMobileDemos(): Promise<MobileDemoRegistry> {
+  return import("../demos/mobile/registry").then((mobile) => {
+    cachedMobileDemos = mobile;
+    return mobile;
+  });
+}
+
+function loadWebShowcase(): Promise<ShowcaseRegistry> {
+  return import("../showcase/registry").then((m) => {
+    cachedWebShowcase = m;
+    return m;
+  });
+}
+
+function loadNativeShowcase(): Promise<NativeShowcaseRegistry> {
+  return import("../showcase/registry.native").then((m) => {
+    cachedNativeShowcase = m;
+    return m;
+  });
+}
+
+/**
+ * Warm the web demo and showcase registries during idle time so client-side
+ * navigations into `/components` or `/components/buttons/$component` render
+ * live demos and configurators immediately on the first frame.
+ */
+export function preloadWebRegistries(): void {
+  if (typeof window === "undefined") return;
+  if (!cachedWebDemos) void loadWebDemos();
+  if (!cachedWebShowcase) void loadWebShowcase();
+}
+
 /**
  * The requested demo registries, or `{}` until the async chunks arrive.
  *
@@ -38,24 +83,41 @@ type DemoNeed = "web" | "mobile" | "both";
  * unfetched; switchingneed later loads the missing side on demand.
  */
 export function useDemoRegistries(need: DemoNeed = "both"): DemoRegistries {
-  const [mods, setMods] = useState<DemoRegistries>({});
+  const [mods, setMods] = useState<DemoRegistries>(() => {
+    if (!clientHydrated) return {};
+    const initial: DemoRegistries = {};
+    if (need !== "mobile" && cachedWebDemos) initial.web = cachedWebDemos;
+    if (need !== "web" && cachedMobileDemos) initial.mobile = cachedMobileDemos;
+    return initial;
+  });
   useEffect(() => {
+    clientHydrated = true;
     let live = true;
     const jobs: Promise<void>[] = [];
     if (need !== "mobile") {
-      jobs.push(
-        import("../demos/web/registry").then((web) => {
-          if (live) setMods((prev) => (prev.web ? prev : { ...prev, web }));
-        }),
-      );
+      if (cachedWebDemos) {
+        const web = cachedWebDemos;
+        setMods((prev) => (prev.web ? prev : { ...prev, web }));
+      } else {
+        jobs.push(
+          loadWebDemos().then((web) => {
+            if (live) setMods((prev) => (prev.web ? prev : { ...prev, web }));
+          }),
+        );
+      }
     }
     if (need !== "web") {
-      jobs.push(
-        import("../demos/mobile/registry").then((mobile) => {
-          if (live)
-            setMods((prev) => (prev.mobile ? prev : { ...prev, mobile }));
-        }),
-      );
+      if (cachedMobileDemos) {
+        const mobile = cachedMobileDemos;
+        setMods((prev) => (prev.mobile ? prev : { ...prev, mobile }));
+      } else {
+        jobs.push(
+          loadMobileDemos().then((mobile) => {
+            if (live)
+              setMods((prev) => (prev.mobile ? prev : { ...prev, mobile }));
+          }),
+        );
+      }
     }
     void Promise.all(jobs);
     return () => {
@@ -79,15 +141,29 @@ export function useDemoRegistries(need: DemoNeed = "both"): DemoRegistries {
 export function useShowcaseRegistry(
   platform: "web" | "mobile" = "web",
 ): ShowcaseRegistry | NativeShowcaseRegistry | null {
-  const [mod, setMod] = useState<ShowcaseRegistry | null>(null);
+  const [mod, setMod] = useState<
+    ShowcaseRegistry | NativeShowcaseRegistry | null
+  >(() => {
+    if (!clientHydrated) return null;
+    return platform === "mobile"
+      ? (cachedNativeShowcase ?? null)
+      : (cachedWebShowcase ?? null);
+  });
   useEffect(() => {
+    clientHydrated = true;
     let live = true;
+    if (platform === "mobile" && cachedNativeShowcase) {
+      setMod(cachedNativeShowcase);
+      return;
+    }
+    if (platform === "web" && cachedWebShowcase) {
+      setMod(cachedWebShowcase);
+      return;
+    }
     const load =
-      platform === "mobile"
-        ? import("../showcase/registry.native")
-        : import("../showcase/registry");
+      platform === "mobile" ? loadNativeShowcase() : loadWebShowcase();
     void load.then((m) => {
-      if (live) setMod(m as ShowcaseRegistry);
+      if (live) setMod(m);
     });
     return () => {
       live = false;

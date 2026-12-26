@@ -54,7 +54,7 @@ export function ThemeSwitcher() {
         {MODES.map((entry) => (
           <Button
             key={entry.id}
-            size="sm"
+            size="xs"
             variant={preference === entry.id ? "filled" : "tonal"}
             aria-pressed={preference === entry.id}
             onClick={() =>

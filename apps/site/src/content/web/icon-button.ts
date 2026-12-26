@@ -74,8 +74,8 @@ export const iconButton: ComponentDoc = {
     },
     {
       name: "size",
-      type: '"xs" | "sm" | "default" | "md" | "lg" | "xl" | "2xl" | "3xl" | null | undefined',
-      note: "Density size from `xs` to `3xl`; default is the standard control. `2xl` and `3xl` are the Expressive L and XL sizes — already past the minimum touch target, so they carry no extra target inset.",
+      type: '"xs" | "sm" | "md" | "lg" | "xl" | null | undefined',
+      note: "M3 Expressive size ladder (`xs`, `sm` default, `md`, `lg`, `xl`). Smaller sizes carry an extended hit target to preserve the minimum touch target.",
     },
     {
       name: "width",
@@ -86,6 +86,11 @@ export const iconButton: ComponentDoc = {
       name: "shape",
       type: '"square" | "pill" | null | undefined',
       note: "Container shape: `pill` (default) or `square`.",
+    },
+    {
+      name: "morph",
+      type: "boolean | null | undefined",
+      note: "Enables M3 Expressive corner radius morphing on press and toggle selection (defaults to `true`). Set `morph={false}` to lock the corner silhouette.",
     },
     {
       name: "selected",

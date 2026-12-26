@@ -1,11 +1,13 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithRef } from "react";
 import { Children, isValidElement } from "react";
+import { assignRef } from "../utils/assignRef";
 import { cn } from "../utils/cn";
+import { attachRipple } from "../utils/ripple";
 import { FOCUS_RING_CLASS } from "./focus-ring";
 
 const fabVariants = cva(
-  `kern-fab relative inline-flex shrink-0 items-center justify-center gap-2 text-sm leading-5 font-medium tracking-[0.1px] shadow-(--sys-elevation-level3) hover:shadow-(--sys-elevation-level4) transition-[color,background-color,border-color,box-shadow] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none ${FOCUS_RING_CLASS} disabled:pointer-events-none disabled:opacity-38 aria-disabled:pointer-events-none aria-disabled:opacity-38 after:absolute after:-inset-2 after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:shrink-0`,
+  `kern-fab relative inline-flex shrink-0 items-center justify-center gap-2 text-sm leading-5 font-medium tracking-[0.1px] shadow-(--sys-elevation-level3) hover:shadow-(--sys-elevation-level4) active:shadow-(--sys-elevation-level3) transition-[color,background-color,border-color,box-shadow] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none ${FOCUS_RING_CLASS} disabled:pointer-events-none disabled:opacity-38 aria-disabled:pointer-events-none aria-disabled:opacity-38 after:absolute after:-inset-2 after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] data-[rippling]:active:before:opacity-0 disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:shrink-0`,
   {
     variants: {
       // M3 FAB color styles (expressive, May 2025): the three containers
@@ -33,16 +35,14 @@ const fabVariants = cva(
           "bg-(--sys-color-tertiary) text-(--sys-color-on-tertiary) before:bg-(--sys-color-on-tertiary) [&_svg]:size-6",
       },
       // M3 FAB sizes: small 40dp (compact only), regular 56dp
-      // (corner-large 16px, icon 24px), medium 80dp (expressive), large 96dp
-      // (corner-extra-large 28px, icon 36px). Kern's `md` is M3's medium;
-      // `large` (128px) is an extension past the spec. One size, one name:
-      // the pre-expressive `medium` (96px under the old name) is gone —
-      // no-compat rule, use `md` (80px) or `large` (128px).
+      // (corner-large 16px, icon 24px), medium 80dp (expressive,
+      // corner-large-increased 20px, icon 28px), large 96dp+
+      // (corner-extra-large 28px, icon 36px).
       size: {
         default: "h-14 px-5 rounded-(--sys-shape-corner-large) [&_svg]:size-6",
-        md: "h-20 w-20 px-0 rounded-(--sys-shape-corner-extra-large) [&_svg]:size-8",
+        md: "h-20 w-20 px-0 rounded-(--sys-shape-corner-large-increased) [&_svg]:size-7",
         large:
-          "h-32 w-32 px-0 rounded-(--sys-shape-corner-extra-large) [&_svg]:size-9",
+          "h-24 w-24 px-0 rounded-(--sys-shape-corner-extra-large) [&_svg]:size-9",
         sm: "h-10 px-4 rounded-(--sys-shape-corner-medium) [&_svg]:size-6",
         icon: "h-14 w-14 px-0 rounded-(--sys-shape-corner-large) [&_svg]:size-6",
       },
@@ -72,6 +72,7 @@ export function Fab({
   type = "button",
   className,
   children,
+  ref,
   ...props
 }: FabProps) {
   // M3 geometry is content-driven: the FAB is square, the EXTENDED fab (with
@@ -96,10 +97,14 @@ export function Fab({
   return (
     <button
       data-slot="fab"
+      ref={(node) => {
+        attachRipple(node);
+        assignRef(ref, node);
+      }}
       className={cn(
         fabVariants({ size: resolvedSize, color }),
         lowered &&
-          "bg-(--sys-color-surface-container-low) shadow-(--sys-elevation-level1) hover:shadow-(--sys-elevation-level2)",
+          "bg-(--sys-color-surface-container-low) shadow-(--sys-elevation-level1) hover:shadow-(--sys-elevation-level2) active:shadow-(--sys-elevation-level1)",
         className,
       )}
       type={type}

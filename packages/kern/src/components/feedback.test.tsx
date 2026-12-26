@@ -8,7 +8,6 @@ import { markAppReady, useAppReady } from "./app-ready";
 import { BootIndicator } from "./boot-indicator";
 import { CircularProgress } from "./circular-progress";
 import { LinearProgress } from "./linear-progress";
-import { LoadingButton } from "./loading-button";
 import { PageLoader } from "./page-loader";
 
 vi.mock("./button", () => ({
@@ -158,30 +157,6 @@ describe("LinearProgress", () => {
       "[data-slot='linear-progress-indicator']",
     ) as HTMLElement;
     expect(fill.style.width).toBe("100%");
-  });
-});
-
-describe("LoadingButton", () => {
-  it("keeps its label and blocks interaction while loading", () => {
-    const { rerender } = render(<LoadingButton>Send</LoadingButton>);
-    const idle = screen.getByTestId("loading-button");
-    expect(idle).toHaveTextContent("Send");
-    expect(idle).not.toHaveAttribute("data-loading");
-    expect(idle).not.toBeDisabled();
-
-    rerender(
-      <LoadingButton loading value={0.5}>
-        Send
-      </LoadingButton>,
-    );
-    const busy = screen.getByTestId("loading-button");
-    expect(busy).toHaveAttribute("data-loading", "");
-    expect(busy).toHaveAttribute("aria-busy", "true");
-    expect(busy).toBeDisabled();
-    expect(busy).toHaveTextContent("Send");
-    expect(
-      busy.querySelector("[data-testid='circular-progress']"),
-    ).not.toBeNull();
   });
 });
 

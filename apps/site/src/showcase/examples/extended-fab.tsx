@@ -16,10 +16,21 @@ import type { ExampleSpec } from "../example";
 export const EXTENDED_FAB_EXAMPLES: ExampleSpec[] = [
   {
     id: "extended-fab-labelled-action",
-    title: "The one primary action, with its name",
+    title: "Labelled & collapsed states",
     description:
-      "`label` is the visible name AND the accessible name, so collapsing the bar to its icon never leaves the button anonymous. The collapse is driven by an imperative handle rather than a gesture kern would have to invent, because the component cannot see the host's scroll position.",
-    render: () => <ExtendedFab label="Compose" icon={<Icon name="add" />} />,
-    code: `<ExtendedFab label="Compose" icon={<Icon name="add" />} />`,
+      "Displays an icon and visible text label for the primary screen action, and collapses smoothly to a 56dp icon-only FAB on scroll while preserving its accessible name.",
+    render: () => (
+      <>
+        <ExtendedFab label="Compose" icon={<Icon name="edit" />} />
+        <ExtendedFab
+          label="Compose"
+          icon={<Icon name="edit" />}
+          color="secondary"
+          value={false}
+        />
+      </>
+    ),
+    code: `<ExtendedFab label="Compose" icon={<Icon name="edit" />} />
+<ExtendedFab label="Compose" icon={<Icon name="edit" />} color="secondary" value={false} />`,
   },
 ];

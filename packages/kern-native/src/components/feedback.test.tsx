@@ -105,7 +105,6 @@ import {
   ringStyles,
 } from "./circular-progress";
 import { LinearProgress, linearProgressStyles } from "./linear-progress";
-import { LoadingButton } from "./loading-button";
 import { Shape, shapeStyles } from "./shape";
 
 type TestNode = {
@@ -391,41 +390,5 @@ describe("LinearProgress", () => {
     });
     const bare = await render(<LinearProgress value={0.4} label="Sync" />);
     expect(hostsByTestID(bare, "kern-linear-progress-stop").length).toBe(0);
-  });
-});
-
-describe("LoadingButton", () => {
-  it("keeps its label and blocks interaction while loading", async () => {
-    const idle = await render(<LoadingButton>Send</LoadingButton>);
-    const idleRoot = hostsByTestID(idle, "kern-loading-button")[0];
-    expect(idleRoot.props.accessibilityRole).toBe("button");
-    expect(idleRoot.props["aria-disabled"]).toBeUndefined();
-    expect(idleRoot.props["aria-busy"]).toBeUndefined();
-    expect(idleRoot.props.disabled).toBe(false);
-    expect(
-      idle.root.findAll(
-        (node) => node.type === "Text" && node.props.children === "Send",
-      ).length,
-    ).toBe(1);
-    expect(hostsByTestID(idle, "kern-circular-progress").length).toBe(0);
-
-    const busy = await render(
-      <LoadingButton loading value={0.5}>
-        Send
-      </LoadingButton>,
-    );
-    const busyRoot = hostsByTestID(busy, "kern-loading-button")[0];
-    expect(busyRoot.props["aria-disabled"]).toBe(true);
-    expect(busyRoot.props["aria-busy"]).toBe(true);
-    expect(busyRoot.props.disabled).toBe(true);
-    expect(
-      busy.root.findAll(
-        (node) => node.type === "Text" && node.props.children === "Send",
-      ).length,
-    ).toBe(1);
-    expect(hostsByTestID(busy, "kern-circular-progress").length).toBe(1);
-    expect(
-      ringStyles("sm", themes["material-3"].color.light.onPrimary).box.width,
-    ).toBe(FEEDBACK_SIZE_DP.sm.container);
   });
 });

@@ -41,7 +41,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `banner` | `Banner` | real |
 | `banner-action` | `BannerAction` | real |
 | `billing-page` | `BillingPage` | real |
-| `bloom-button` | `BloomButton` | real |
 | `boot-indicator` | `BootIndicator` | real |
 | `bottom-app-bar` | `BottomAppBar` | real |
 | `bottom-sheet` | `BottomSheet` | real |
@@ -174,7 +173,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `list-item` | `ListItem` | real |
 | `list-with-search-and-filters` | `ListWithSearchAndFilters` | real |
 | `loader` | `Loader` | real |
-| `loading-button` | `LoadingButton` | real |
 | `loading-indicator` | `LoadingIndicator` | real |
 | `loading-region` | `LoadingRegion` | real |
 | `map-marker` | `MapMarker` | real |
@@ -237,7 +235,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `progress-label` | `ProgressLabel` | real |
 | `progress-root` | `ProgressRoot` | real |
 | `progress-value` | `ProgressValue` | real |
-| `pulse-button` | `PulseButton` | real |
 | `radio-group` | `RadioGroup` | real |
 | `radio-group-item` | `RadioGroupItem` | real |
 | `reason-picker` | `ReasonPicker` | real |
@@ -361,7 +358,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `badge` | `Badge` | real |
 | `banner` | `Banner` | real |
 | `billing-page` | `BillingPage` | real |
-| `bloom-button` | `BloomButton` | real |
 | `boot-splash` | `BootSplash` | real |
 | `bottom-app-bar` | `BottomAppBar` | real |
 | `bottom-sheet` | `BottomSheet` | real |
@@ -442,7 +438,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `list-item` | `ListItem` | real |
 | `list-with-search-and-filters` | `ListWithSearchAndFilters` | real |
 | `loader` | `Loader` | real |
-| `loading-button` | `LoadingButton` | real |
 | `loading-indicator` | `LoadingIndicator` | real |
 | `map-marker` | `MapMarker` | real |
 | `map-panel` | `MapPanel` | real |
@@ -468,7 +463,6 @@ Real = implemented and exported from the platform entry. Tests may live beside a
 | `popover` | `Popover` | real |
 | `pricing-table` | `PricingTable` | real |
 | `progress` | `Progress` | real |
-| `pulse-button` | `PulseButton` | real |
 | `radio-group` | `RadioGroup` | real |
 | `radio-group-item` | `RadioGroupItem` | real |
 | `reason-picker` | `ReasonPicker` | real |

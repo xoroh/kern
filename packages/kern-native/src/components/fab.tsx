@@ -1,6 +1,13 @@
+import { mergeSlotProps, type SlotProps } from "@xoroh/axis";
 import type { ResolvedTheme } from "@xoroh/kern-tokens";
-import type { ReactNode } from "react";
-import { Pressable, type PressableProps, type ViewStyle } from "react-native";
+import { cloneElement, isValidElement, type ReactNode } from "react";
+import {
+  Pressable,
+  type PressableProps,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from "react-native";
 import { defaultScheme, useKernScheme } from "../theme";
 import { DISABLED_CONTENT_OPACITY, StateLayer } from "./state-layer";
 import { Text } from "./text";
@@ -87,7 +94,7 @@ export function fabStyles(
     size === "small"
       ? Number.parseFloat(scheme.shape.medium)
       : size === "medium"
-        ? 20
+        ? Number.parseFloat(scheme.shape["large-increased"] ?? "20px")
         : size === "large"
           ? Number.parseFloat(scheme.shape["extra-large"])
           : Number.parseFloat(scheme.shape.large);
@@ -193,16 +200,28 @@ export function Fab({
     >
       {({ pressed: isPressed }) => (
         <>
-          <Text variant="label" style={{ color: roles.ink }}>
-            {children}
-          </Text>
+          {typeof children === "string" || typeof children === "number" ? (
+            <Text variant="label" style={{ color: roles.ink }}>
+              {children}
+            </Text>
+          ) : isValidElement<{ style?: StyleProp<TextStyle> }>(children) ? (
+            cloneElement(
+              children,
+              mergeSlotProps<SlotProps>(
+                { style: { color: roles.ink } },
+                children.props,
+              ),
+            )
+          ) : (
+            children
+          )}
           <StateLayer
             ink={roles.ink}
             radius={
               size === "small"
                 ? Number.parseFloat(scheme.shape.medium)
                 : size === "medium"
-                  ? 20
+                  ? Number.parseFloat(scheme.shape["large-increased"] ?? "20px")
                   : size === "large"
                     ? Number.parseFloat(scheme.shape["extra-large"])
                     : Number.parseFloat(scheme.shape.large)

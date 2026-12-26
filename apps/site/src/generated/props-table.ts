@@ -885,96 +885,6 @@ export const PROPS_TABLE: Record<
     ],
     curated: [],
   },
-  BloomButton: {
-    rows: [
-      {
-        name: "toggle",
-        type: "boolean | undefined",
-        required: false,
-        default: "false",
-      },
-      {
-        name: "pressed",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "defaultPressed",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "onPressedChange",
-        type: "((pressed: boolean) => void) | undefined",
-        required: false,
-      },
-      {
-        name: "softDisabled",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "flipIcon",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "loading",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "loadingValue",
-        type: "number | undefined",
-        required: false,
-      },
-      {
-        name: "loaderStyle",
-        type: '"spinner" | "dots" | "bar" | "shapes" | "conveyor" | "contained" | "orbit" | "morph" | "assembly" | undefined',
-        required: false,
-      },
-      {
-        name: "icon",
-        type: "ReactNode",
-        required: false,
-      },
-      {
-        name: "iconPosition",
-        type: "BloomButtonIconPosition | undefined",
-        required: false,
-      },
-      {
-        name: "onHaptic",
-        type: '((phase: "pressIn" | "pressOut") => void) | undefined',
-        required: false,
-      },
-      {
-        name: "testID",
-        type: "string | undefined",
-        required: false,
-      },
-      {
-        name: "href",
-        type: "undefined",
-        required: false,
-      },
-      {
-        name: "disabled",
-        type: "boolean | undefined",
-        required: false,
-      },
-    ],
-    curated: [
-      "variant",
-      "color",
-      "size",
-      "shape",
-      "block",
-      "className",
-      "ref",
-      "type",
-    ],
-  },
   BootIndicator: {
     rows: [
       {
@@ -1004,7 +914,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -1077,7 +987,7 @@ export const PROPS_TABLE: Record<
         name: "size",
         type: "ButtonSize | undefined",
         required: false,
-        default: '"default"',
+        default: '"sm"',
       },
       {
         name: "color",
@@ -1090,6 +1000,12 @@ export const PROPS_TABLE: Record<
         type: "ButtonShape | undefined",
         required: false,
         default: '"pill"',
+      },
+      {
+        name: "morph",
+        type: "boolean | undefined",
+        required: false,
+        default: "true",
       },
       {
         name: "block",
@@ -1690,7 +1606,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -4238,9 +4154,9 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "size",
-        type: '"sm" | "default" | "lg" | "2xl" | "3xl" | "xs" | "md" | "xl" | null | undefined',
+        type: '"sm" | "lg" | "md" | "xs" | "xl" | null | undefined',
         required: false,
-        default: '"default"',
+        default: '"sm"',
       },
       {
         name: "width",
@@ -4250,13 +4166,19 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "variant",
-        type: '"filled" | "tonal" | "outlined" | "standard" | null | undefined',
+        type: '"standard" | "filled" | "tonal" | "outlined" | null | undefined',
         required: false,
         default: '"standard"',
       },
       {
+        name: "morph",
+        type: "boolean | null | undefined",
+        required: false,
+        default: "true",
+      },
+      {
         name: "shape",
-        type: '"pill" | "square" | null | undefined',
+        type: '"square" | "pill" | null | undefined',
         required: false,
         default: '"pill"',
       },
@@ -6363,26 +6285,6 @@ export const PROPS_TABLE: Record<
     ],
     curated: ["className", "aria-hidden"],
   },
-  LoadingButton: {
-    rows: [
-      {
-        name: "loading",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "value",
-        type: "number | undefined",
-        required: false,
-      },
-      {
-        name: "loaderStyle",
-        type: '"spinner" | "dots" | "bar" | "shapes" | "conveyor" | "contained" | "orbit" | "morph" | "assembly" | undefined',
-        required: false,
-      },
-    ],
-    curated: ["variant", "className"],
-  },
   LoadingIndicator: {
     rows: [
       {
@@ -7879,7 +7781,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "shapes",
-        type: 'readonly ("circle" | "pill" | "square" | "triangle" | "diamond" | "arch")[] | undefined',
+        type: 'readonly ("circle" | "triangle" | "square" | "pill" | "diamond" | "arch")[] | undefined',
         required: false,
       },
       {
@@ -8309,86 +8211,6 @@ export const PROPS_TABLE: Record<
       },
     ],
     curated: ["children"],
-  },
-  PulseButton: {
-    rows: [
-      {
-        name: "toggle",
-        type: "boolean | undefined",
-        required: false,
-        default: "false",
-      },
-      {
-        name: "pressed",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "defaultPressed",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "onPressedChange",
-        type: "((pressed: boolean) => void) | undefined",
-        required: false,
-      },
-      {
-        name: "softDisabled",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "flipIcon",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "loading",
-        type: "boolean | undefined",
-        required: false,
-      },
-      {
-        name: "icon",
-        type: "ReactNode",
-        required: false,
-      },
-      {
-        name: "iconPosition",
-        type: "PulseButtonIconPosition | undefined",
-        required: false,
-      },
-      {
-        name: "onHaptic",
-        type: '((phase: "pressIn" | "pressOut") => void) | undefined',
-        required: false,
-      },
-      {
-        name: "testID",
-        type: "string | undefined",
-        required: false,
-      },
-      {
-        name: "href",
-        type: "undefined",
-        required: false,
-      },
-      {
-        name: "disabled",
-        type: "boolean | undefined",
-        required: false,
-      },
-    ],
-    curated: [
-      "variant",
-      "color",
-      "size",
-      "shape",
-      "block",
-      "className",
-      "ref",
-      "type",
-    ],
   },
   RadioGroup: {
     rows: [
@@ -8824,7 +8646,7 @@ export const PROPS_TABLE: Record<
       },
       {
         name: "size",
-        type: '"sm" | "lg" | "xs" | "md" | "xl" | undefined',
+        type: '"sm" | "lg" | "md" | "xs" | "xl" | undefined',
         required: false,
       },
     ],

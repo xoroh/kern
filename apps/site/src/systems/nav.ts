@@ -203,7 +203,7 @@ export const COMPONENTS_NAV: NavSection[] = [
       {
         label: "Buttons family",
         href: "/components/buttons",
-        hint: "All M3 Expressive buttons in one family — Button, PulseButton, IconButton, SplitButton, ButtonGroup, SegmentedButton, and FABs",
+        hint: "All M3 Expressive buttons in one family — Button, IconButton, SplitButton, ButtonGroup, SegmentedButton, and FABs",
         group: "Pages",
       },
       {

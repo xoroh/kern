@@ -114,7 +114,6 @@ export const Route = createFileRoute("/components/$system/$component")({
 function ComponentPage() {
   const { system, component } = Route.useParams();
   const { tab } = Route.useSearch();
-  const label = systemById(system)?.short ?? system;
   return (
     <FamilyPage
       slug={component}
@@ -122,7 +121,6 @@ function ComponentPage() {
       familyBase="components/m3"
       siblingBase={`/components/${system}`}
       siblingSlugs={FAMILIES}
-      systemLabel={label}
     />
   );
 }

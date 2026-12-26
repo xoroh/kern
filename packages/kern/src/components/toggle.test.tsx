@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Toggle } from "./toggle";
@@ -39,6 +39,13 @@ describe("Toggle", () => {
       "data-pressed:bg-(--sys-color-secondary-container)",
     );
   });
+
+  it("spawns an M3 ripple wave on Toggle press", () => {
+    render(<Toggle aria-label="Bold">B</Toggle>);
+    const btn = screen.getByRole("button", { name: "Bold" });
+    fireEvent.pointerDown(btn, { clientX: 10, clientY: 10 });
+    expect(btn.querySelector('[data-slot="ripple-wave"]')).not.toBeNull();
+  });
 });
 
 describe("ToggleGroup", () => {
@@ -74,5 +81,16 @@ describe("ToggleGroup", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  it("spawns an M3 ripple wave on ToggleGroup.Item press", () => {
+    render(
+      <ToggleGroup.Root>
+        <ToggleGroup.Item value="day">Day</ToggleGroup.Item>
+      </ToggleGroup.Root>,
+    );
+    const item = screen.getByRole("button", { name: "Day" });
+    fireEvent.pointerDown(item, { clientX: 8, clientY: 8 });
+    expect(item.querySelector('[data-slot="ripple-wave"]')).not.toBeNull();
   });
 });

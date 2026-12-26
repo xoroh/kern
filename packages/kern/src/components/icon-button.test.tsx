@@ -229,14 +229,49 @@ describe("IconButton", () => {
   });
 
   it.each([
-    ["sm", "size-8"],
-    ["default", "size-10"],
-    ["lg", "size-12"],
-    ["2xl", "size-24"],
+    ["xs", "size-8"],
+    ["sm", "size-10"],
+    ["md", "size-14"],
+    ["lg", "size-24"],
+    ["xl", "size-34"],
   ] as const)("applies the %s size", (size, expected) => {
     render(<IconButton icon={<svg />} label="Add" size={size} />);
     expect(screen.getByRole("button")).toHaveClass(expected);
   });
+
+  it.each([
+    ["xs", "narrow", "h-8", "w-7"],
+    ["sm", "narrow", "h-10", "w-8"],
+    ["md", "narrow", "h-14", "w-12"],
+    ["lg", "narrow", "h-24", "w-16"],
+    ["xl", "narrow", "h-34", "w-26"],
+    ["xs", "wide", "h-8", "w-10"],
+    ["sm", "wide", "h-10", "w-13"],
+    ["md", "wide", "h-14", "w-18"],
+    ["lg", "wide", "h-24", "w-32"],
+    ["xl", "wide", "h-34", "w-46"],
+  ] as const)(
+    "applies M3 Expressive %s %s width (%s %s) without square size-* override",
+    (size, width, expectedH, expectedW) => {
+      render(
+        <IconButton icon={<svg />} label="Add" size={size} width={width} />,
+      );
+      const btn = screen.getByRole("button");
+      expect(btn).toHaveClass(expectedH, expectedW);
+      expect(btn.className.split(/\s+/)).not.toEqual(
+        expect.arrayContaining([
+          "size-8",
+          "size-10",
+          "size-14",
+          "size-24",
+          "size-34",
+        ]),
+      );
+      for (const sq of ["size-8", "size-10", "size-14", "size-24", "size-34"]) {
+        expect(btn.className.split(/\s+/)).not.toContain(sq);
+      }
+    },
+  );
 
   it("defaults type to button so it cannot submit a form by accident", () => {
     render(<IconButton icon={<svg />} label="Add" />);
@@ -250,7 +285,7 @@ describe("IconButton", () => {
     expect(ref.current).toHaveAccessibleName("Add booking");
   });
 
-  it("swaps to selectedIcon when toggle is pressed and supports 3xl size + xs/sm press morph", () => {
+  it("swaps to selectedIcon when toggle is pressed and supports xl size + xs/sm press morph", () => {
     const { rerender } = render(
       <IconButton
         icon={<svg data-testid="unselected-ic" />}
@@ -274,7 +309,7 @@ describe("IconButton", () => {
         label="Bookmark"
         toggle
         pressed
-        size="3xl"
+        size="xl"
       />,
     );
     expect(screen.getByTestId("selected-ic")).toBeInTheDocument();

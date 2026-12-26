@@ -16,36 +16,27 @@ export type NativeButtonVariant =
   | "outlined"
   | "text";
 
-export type NativeButtonSize =
-  | "xs"
-  | "sm"
-  | "default"
-  | "md"
-  | "xl"
-  | "lg"
-  | "2xl"
-  | "3xl"
-  | "icon";
+export type NativeButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** The color axis, mirroring web: M3 emphasis or the error treatment. */
 export type NativeButtonColor = "primary" | "danger";
 
-/** The shape axis, mirroring web: M3 pill, stepped-down corner, or square. */
-export type NativeButtonShape = "pill" | "rounded" | "square";
+/** The shape axis, mirroring web: M3 pill or square. */
+export type NativeButtonShape = "pill" | "square";
 
 /** Which side of the label the `icon` slot renders on. */
 export type NativeButtonIconPosition = "start" | "end";
 
 /**
  * R2 size foundation, re-homed (T1): Button sizes onto `KernSize`.
- * `default` renders at md metrics, `sm` is `sm`; `xs` compacts inside the
- * `sm` band and `xl` steps into `lg`. `icon` is shape, not scale, and is
- * intentionally absent — same rule as the platform source.
+ * `xs` compacts inside the `sm` band, `sm` is the M3 40dp default (`md`),
+ * and `md`/`lg`/`xl` step into `lg`.
  */
 export const NATIVE_BUTTON_SIZE_TO_KERN_SIZE = {
   xs: "sm",
-  default: "md",
-  sm: "sm",
+  sm: "md",
+  md: "lg",
+  lg: "lg",
   xl: "lg",
 } as const;
 
@@ -57,44 +48,40 @@ export const NATIVE_BUTTON_EXPRESSIVE_SIZE_LADDER = {
     heightDp: 32,
     squareCornerDp: 12,
     pressedCornerDp: 8,
-    kernSizes: ["xs", "sm"] as const,
+    kernSizes: ["xs"] as const,
   },
   S: {
     heightDp: 40,
     squareCornerDp: 12,
     pressedCornerDp: 8,
-    kernSizes: ["default"] as const,
+    kernSizes: ["sm"] as const,
   },
   M: {
     heightDp: 56,
     squareCornerDp: 16,
     pressedCornerDp: 12,
-    kernSizes: ["md", "xl"] as const,
+    kernSizes: ["md"] as const,
   },
   L: {
     heightDp: 96,
     squareCornerDp: 28,
     pressedCornerDp: 16,
-    kernSizes: ["lg", "2xl"] as const,
+    kernSizes: ["lg"] as const,
   },
   XL: {
     heightDp: 136,
     squareCornerDp: 28,
     pressedCornerDp: 16,
-    kernSizes: ["3xl"] as const,
+    kernSizes: ["xl"] as const,
   },
 } as const;
 
 export const NATIVE_BUTTON_HEIGHTS: Record<NativeButtonSize, number> = {
-  xs: 28,
-  sm: 32,
-  default: 40,
-  md: 44,
-  xl: 48,
-  lg: 56,
-  "2xl": 96,
-  "3xl": 136,
-  icon: 40,
+  xs: 32,
+  sm: 40,
+  md: 56,
+  lg: 96,
+  xl: 136,
 };
 
 export const NATIVE_BUTTON_PADDING_HORIZONTAL: Record<
@@ -103,54 +90,38 @@ export const NATIVE_BUTTON_PADDING_HORIZONTAL: Record<
 > = {
   xs: 12,
   sm: 16,
-  default: 16,
-  md: 20,
-  xl: 24,
-  lg: 28,
-  "2xl": 48,
-  "3xl": 64,
-  icon: 0,
+  md: 24,
+  lg: 48,
+  xl: 64,
 };
 
 export const NATIVE_BUTTON_LABEL_FONT_SIZE: Record<NativeButtonSize, number> = {
-  xs: 12,
-  sm: 13,
-  default: 14,
+  xs: 14,
+  sm: 14,
   md: 16,
-  xl: 16,
-  lg: 18,
-  "2xl": 24,
-  "3xl": 32,
-  icon: 14,
+  lg: 24,
+  xl: 32,
 };
 
 export const NATIVE_BUTTON_SQUARE_RADIUS: Record<NativeButtonSize, number> = {
   xs: 12,
   sm: 12,
-  default: 12,
   md: 16,
-  xl: 16,
-  lg: 16,
-  "2xl": 28,
-  "3xl": 28,
-  icon: 12,
+  lg: 28,
+  xl: 28,
 };
 
 export const NATIVE_BUTTON_PRESSED_RADIUS: Record<NativeButtonSize, number> = {
   xs: 8,
   sm: 8,
-  default: 8,
   md: 12,
-  xl: 12,
-  lg: 12,
-  "2xl": 16,
-  "3xl": 16,
-  icon: 8,
+  lg: 16,
+  xl: 16,
 };
 
 /**
  * Shared spring token reader from `@xoroh/kern-tokens` (D1024 C4).
- * Both `Button` and `PulseButton` read their spring physics from here.
+ * `Button` reads its spring physics from here.
  */
 export { BUTTON_SPRING_TOKENS, buttonSpringConfig };
 
@@ -161,7 +132,7 @@ export type NativeButtonStyleOptions = {
   block?: boolean;
   /** Whether the button is actively pressed right now (for M3 Expressive press corner morph). */
   pressed?: boolean;
-  /** When false (e.g. PulseButton), corner radius stays locked on press and toggle. */
+  /** When false, corner radius stays locked on press and toggle. */
   morphCorners?: boolean;
 };
 
@@ -221,20 +192,18 @@ export function buttonStyles(
       ? morphCorners && toggled
         ? squareRadius
         : pillRadius
-      : shape === "rounded"
-        ? Number.parseFloat(theme.shape.large)
-        : morphCorners && toggled
-          ? pillRadius
-          : squareRadius;
+      : morphCorners && toggled
+        ? pillRadius
+        : squareRadius;
 
   const activeRadius =
     morphCorners && pressed && !disabled ? pressedRadius : restingRadius;
 
-  const gap = size === "2xl" ? 12 : size === "3xl" ? 16 : 8;
+  const gap = size === "lg" ? 12 : size === "xl" ? 16 : 8;
 
   const container: ViewStyle = {
     height: NATIVE_BUTTON_HEIGHTS[size],
-    minWidth: size === "icon" ? NATIVE_BUTTON_HEIGHTS[size] : 64,
+    minWidth: 64,
     borderRadius: activeRadius,
     flexDirection: "row",
     alignItems: "center",

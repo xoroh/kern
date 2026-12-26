@@ -67,13 +67,38 @@ describe("useKernTheme", () => {
   });
 
   it("toggles mode and the dark class", async () => {
-    const { result } = renderHook(() => useKernTheme());
+    const { result, unmount } = renderHook(() => useKernTheme());
     expect(result.current.mode).toBe("light");
     await act(async () => {
       result.current.toggle();
     });
     expect(result.current.mode).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
+    unmount();
+    localStorage.removeItem("kern-tokens-mode");
+  });
+
+  it("synchronizes state across multiple independent useKernTheme callers", async () => {
+    localStorage.removeItem("kern-tokens-mode");
+    const first = renderHook(() => useKernTheme());
+    const second = renderHook(() => useKernTheme());
+    expect(first.result.current.mode).toBe("light");
+    expect(second.result.current.mode).toBe("light");
+
+    await act(async () => {
+      first.result.current.toggle();
+    });
+
+    expect(first.result.current.mode).toBe("dark");
+    expect(second.result.current.mode).toBe("dark");
+    expect(document.documentElement.dataset.kernTheme).toBe("material-3");
+    expect(
+      document.documentElement.style.getPropertyValue("--sys-color-primary"),
+    ).toBe("");
+
+    first.unmount();
+    second.unmount();
+    localStorage.removeItem("kern-tokens-mode");
   });
 });
 

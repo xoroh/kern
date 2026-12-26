@@ -37,7 +37,7 @@ import appCss from "../styles.css?url";
  * per document load, covering every mode-branched render (all pages, the
  * 404) while client-side navigations keep the already-resolved class.
  */
-const THEME_INIT = `(function(){try{var s=localStorage.getItem("kern-tokens-mode");var m=s==="light"||s==="dark"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;r.classList.toggle("dark",m==="dark");r.style.colorScheme=m;}catch(e){}})();`;
+const THEME_INIT = `(function(){try{var s=localStorage.getItem("kern-tokens-mode");var m=s==="light"||s==="dark"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;r.classList.toggle("dark",m==="dark");r.style.colorScheme=m;r.dataset.kernTheme=r.dataset.kernTheme||"material-3";r.dataset.kernContrast=r.dataset.kernContrast||"standard";r.dataset.kernMotion=r.dataset.kernMotion||"standard";r.dataset.os=/mac|iphone|ipad|ipod/i.test(navigator.platform||navigator.userAgent||"")?"mac":"other";}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -103,7 +103,13 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-kern-theme="material-3"
+      data-kern-contrast="standard"
+      data-kern-motion="standard"
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
         {/* Blocking, before paint and before the bundle: see THEME_INIT. */}

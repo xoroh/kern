@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  BUTTON_MOTION_CSS,
   BUTTON_SPRING_TOKENS,
   buttonSpringConfig,
   motionCssVars,
@@ -65,9 +64,6 @@ describe("springConfig & buttonSpringConfig", () => {
     );
     expect(buttonSpringConfig("bloom")).toEqual(
       tokens.motion.spring["effects-default"],
-    );
-    expect(BUTTON_MOTION_CSS.pressInEasing).toBe(
-      "var(--sys-motion-spring-spatial-fast)",
     );
   });
 

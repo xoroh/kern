@@ -15,24 +15,26 @@ import type { ExampleSpec } from "../example";
 export const BUTTON_GROUP_EXAMPLES: ExampleSpec[] = [
   {
     id: "button-group-joined-row",
-    title: "Two ways to sit side by side",
+    title: "Connected & standard button groups",
     description:
-      "`connected` joins the buttons into one control — the expressive successor to the segmented button. `standard` spaces them as individuals. Either way the children keep their own `variant`, so the group decides the join and the buttons decide the emphasis.",
+      '`variant="connected"` joins adjacent buttons with a 2dp inner gap and shared outer pill corners; `variant="standard"` spaces related actions evenly.',
     render: () => (
-      <div className="flex flex-col items-start gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-6">
         <ButtonGroup variant="connected" aria-label="Text style">
-          <Button variant="outlined">Bold</Button>
-          <Button variant="outlined">Italic</Button>
+          <Button variant="tonal">Bold</Button>
+          <Button variant="filled">Italic</Button>
+          <Button variant="tonal">Underline</Button>
         </ButtonGroup>
-        <ButtonGroup variant="standard" aria-label="Text style">
-          <Button variant="outlined">Bold</Button>
-          <Button variant="outlined">Italic</Button>
+        <ButtonGroup variant="standard" aria-label="Alignment">
+          <Button variant="outlined">Left</Button>
+          <Button variant="outlined">Center</Button>
         </ButtonGroup>
       </div>
     ),
     code: `<ButtonGroup variant="connected" aria-label="Text style">
-  <Button variant="outlined">Bold</Button>
-  <Button variant="outlined">Italic</Button>
+  <Button variant="tonal">Bold</Button>
+  <Button variant="filled">Italic</Button>
+  <Button variant="tonal">Underline</Button>
 </ButtonGroup>`,
   },
 ];

@@ -68,4 +68,20 @@ describe("native Button render", () => {
     fireEvent.press(btn);
     expect(onPress).not.toHaveBeenCalled();
   });
+
+  it("fires onPress and toggles aria-pressed after pressIn (browser/RNW sequence)", async () => {
+    const onPress = jest.fn();
+    const onPressedChange = jest.fn();
+    await render(
+      <Button toggle onPress={onPress} onPressedChange={onPressedChange}>
+        Pin
+      </Button>,
+    );
+    const btn = screen.getByRole("button", { name: "Pin" });
+    fireEvent(btn, "pressIn");
+    await new Promise<void>((r) => setTimeout(r, 0));
+    fireEvent.press(btn);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onPressedChange).toHaveBeenCalledWith(true);
+  });
 });

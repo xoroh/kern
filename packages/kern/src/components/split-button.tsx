@@ -1,6 +1,7 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { type ReactNode, useState } from "react";
 import { cn } from "../utils/cn";
+import { attachRipple } from "../utils/ripple";
 import {
   menuItemClass,
   menuPopupClass,
@@ -136,12 +137,13 @@ export function SplitButton({
       >
         <button
           type="button"
+          ref={attachRipple}
           data-slot="split-button-primary"
           aria-label={label}
           disabled={disabled}
           onClick={onClick}
           className={cn(
-            "kern-split-button-primary relative inline-flex items-center gap-2 rounded-s-(--sys-shape-corner-full) leading-5 font-medium tracking-[0.1px] transition-[color,background-color] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none focus-visible:ring-[3px] focus-visible:ring-(--sys-color-secondary) focus-visible:ring-inset disabled:pointer-events-none disabled:bg-(--sys-color-on-surface)/12 disabled:text-(--sys-color-on-surface)/38 before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] disabled:before:opacity-0 [&_svg]:shrink-0",
+            "kern-split-button-primary relative inline-flex items-center gap-2 rounded-s-(--sys-shape-corner-full) leading-5 font-medium tracking-[0.1px] transition-[color,background-color] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none focus-visible:ring-[3px] focus-visible:ring-(--sys-color-secondary) focus-visible:ring-inset disabled:pointer-events-none disabled:bg-(--sys-color-on-surface)/12 disabled:text-(--sys-color-on-surface)/38 before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] data-[rippling]:active:before:opacity-0 disabled:before:opacity-0 [&_svg]:shrink-0",
             variantCls.primary,
             sizeCls.primary,
           )}
@@ -157,12 +159,13 @@ export function SplitButton({
         {actions.length > 0 ? (
           <MenuPrimitive.Trigger
             type="button"
+            ref={attachRipple}
             data-slot="split-button-trigger"
             data-open={open || undefined}
             aria-label={overflowName}
             disabled={disabled}
             className={cn(
-              "kern-split-button-trigger group relative inline-flex items-center justify-center rounded-e-(--sys-shape-corner-full) transition-[color,background-color] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none focus-visible:ring-[3px] focus-visible:ring-(--sys-color-secondary) focus-visible:ring-inset disabled:pointer-events-none disabled:bg-(--sys-color-on-surface)/12 disabled:text-(--sys-color-on-surface)/38 before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] disabled:before:opacity-0 data-[open]:before:opacity-[var(--sys-state-press)] [&_svg]:shrink-0",
+              "kern-split-button-trigger group relative inline-flex items-center justify-center rounded-e-(--sys-shape-corner-full) transition-[color,background-color] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none focus-visible:ring-[3px] focus-visible:ring-(--sys-color-secondary) focus-visible:ring-inset disabled:pointer-events-none disabled:bg-(--sys-color-on-surface)/12 disabled:text-(--sys-color-on-surface)/38 before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] data-[rippling]:active:before:opacity-0 disabled:before:opacity-0 data-[open]:before:opacity-[var(--sys-state-press)] [&_svg]:shrink-0",
               variantCls.trigger,
               sizeCls.trigger,
             )}

@@ -54,7 +54,6 @@ import {
   ListDetail,
   ListItem,
   Loader,
-  LoadingButton,
   LoadingIndicator,
   Menu,
   Meter,
@@ -66,7 +65,6 @@ import {
   Pane,
   Popover,
   Progress,
-  PulseButton,
   RadioGroup,
   RadioGroupItem,
   RichTooltip,
@@ -150,17 +148,28 @@ export function NativeButtonDemo() {
           <Button variant="text">Text</Button>
         </PhoneRow>
       </PhonePreview>
-      <PhonePreview label="size: xs · default · sm · xl · icon">
+      <PhonePreview label="toggle & shape — tap to toggle and morph">
+        <PhoneRow>
+          <Button toggle defaultPressed>
+            Pinned
+          </Button>
+          <Button variant="tonal" toggle>
+            Bookmark
+          </Button>
+          <Button variant="outlined" toggle shape="square">
+            Filter
+          </Button>
+        </PhoneRow>
+      </PhonePreview>
+      <PhonePreview label="size: xs · sm · md · lg · xl">
         <PhoneRow>
           <Button size="xs">XS</Button>
-          <Button size="default">Default</Button>
           <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
         </PhoneRow>
         <PhoneRow>
+          <Button size="lg">Large</Button>
           <Button size="xl">XL</Button>
-          <Button size="icon" accessibilityLabel="Search">
-            <Text>+</Text>
-          </Button>
         </PhoneRow>
       </PhonePreview>
       <PhonePreview label="color: danger">
@@ -185,10 +194,17 @@ export function NativeButtonDemo() {
 
 export function NativeButtonGroupDemo() {
   return (
-    <PhonePreview label="ButtonGroup">
+    <PhonePreview label="ButtonGroup — tap to toggle">
       <ButtonGroup>
-        <Button variant="tonal">Left</Button>
-        <Button variant="tonal">Right</Button>
+        <Button variant="tonal" toggle defaultPressed>
+          Day
+        </Button>
+        <Button variant="tonal" toggle>
+          Week
+        </Button>
+        <Button variant="tonal" toggle>
+          Month
+        </Button>
       </ButtonGroup>
     </PhonePreview>
   );
@@ -483,34 +499,37 @@ export function NativeEmptyStateDemo() {
 
 export function NativeFabDemo() {
   return (
-    <>
-      <PhonePreview label="Fab — size: default · small · medium · large">
+    <PhoneStack>
+      <PhonePreview label="Fab — size: default (56dp) · medium (80dp) · large (96dp)">
         <PhoneRow>
           <Fab label="Compose" size="default">
-            <Text>Compose</Text>
+            <Icon name="edit" size={24} />
           </Fab>
           <Fab label="Compose" size="medium">
-            <Text>Compose</Text>
+            <Icon name="edit" size={28} />
           </Fab>
           <Fab label="Compose" size="large">
-            <Text>Compose</Text>
+            <Icon name="edit" size={36} />
           </Fab>
         </PhoneRow>
       </PhonePreview>
       <PhonePreview label="Fab — color: primary · secondary · tertiary · fills">
         <PhoneRow>
           <Fab label="Compose" color="primary">
-            <Text>Compose</Text>
+            <Icon name="add" size={24} />
           </Fab>
           <Fab label="Compose" color="secondary">
-            <Text>Compose</Text>
+            <Icon name="add" size={24} />
+          </Fab>
+          <Fab label="Compose" color="tertiary">
+            <Icon name="add" size={24} />
           </Fab>
           <Fab label="Compose" color="primary-fill">
-            <Text>Compose</Text>
+            <Icon name="add" size={24} />
           </Fab>
         </PhoneRow>
       </PhonePreview>
-    </>
+    </PhoneStack>
   );
 }
 
@@ -632,19 +651,6 @@ export function NativeSnackbarDemo() {
   );
 }
 
-export function NativeLoadingButtonDemo() {
-  return (
-    <PhonePreview label="LoadingButton — embedded progress">
-      <View style={{ gap: 8 }}>
-        <LoadingButton loading>Save</LoadingButton>
-        <LoadingButton loading={false} variant="tonal">
-          Save
-        </LoadingButton>
-      </View>
-    </PhonePreview>
-  );
-}
-
 export function NativeMeterDemo() {
   return (
     <PhoneStack>
@@ -744,23 +750,47 @@ export function NativeIconButtonDemo() {
       <PhonePreview label="IconButton — variant: standard · filled · tonal · outlined">
         <PhoneRow>
           <IconButton label="Add" variant="standard">
-            <Text>+</Text>
+            <Icon name="add" size={20} />
           </IconButton>
           <IconButton label="Add" variant="filled">
-            <Text>+</Text>
+            <Icon name="add" size={20} />
           </IconButton>
           <IconButton label="Add" variant="tonal">
-            <Text>+</Text>
+            <Icon name="add" size={20} />
           </IconButton>
           <IconButton label="Add" variant="outlined">
-            <Text>+</Text>
+            <Icon name="add" size={20} />
+          </IconButton>
+        </PhoneRow>
+      </PhonePreview>
+      <PhonePreview label="IconButton — width: narrow · default · wide (tap to toggle)">
+        <PhoneRow>
+          <IconButton
+            label="Bookmark narrow"
+            variant="tonal"
+            width="narrow"
+            toggle
+          >
+            <Icon name="bookmark" size={20} />
+          </IconButton>
+          <IconButton
+            label="Bookmark default"
+            variant="tonal"
+            width="default"
+            toggle
+            defaultPressed
+          >
+            <Icon name="bookmark" size={20} />
+          </IconButton>
+          <IconButton label="Bookmark wide" variant="tonal" width="wide" toggle>
+            <Icon name="bookmark" size={20} />
           </IconButton>
         </PhoneRow>
       </PhonePreview>
       <PhonePreview label="IconButtonTarget — guaranteed 48dp target">
         <IconButtonTarget>
           <IconButton label="Add" variant="filled">
-            <Text>+</Text>
+            <Icon name="add" size={20} />
           </IconButton>
         </IconButtonTarget>
       </PhonePreview>
@@ -1110,22 +1140,6 @@ export function NativeNavigationRailDemo() {
         <RailSample mode="expanded" />
       </PhonePreview>
     </PhoneStack>
-  );
-}
-
-export function NativePulseButtonDemo() {
-  return (
-    <PhonePreview label="PulseButton — locked corner radius with M3 spring scale pulse">
-      <View style={{ gap: 12, flexDirection: "row", flexWrap: "wrap" }}>
-        <PulseButton variant="filled">Confirm</PulseButton>
-        <PulseButton variant="tonal" shape="square">
-          Square locked
-        </PulseButton>
-        <PulseButton variant="outlined" toggle defaultPressed>
-          Pinned
-        </PulseButton>
-      </View>
-    </PhonePreview>
   );
 }
 
@@ -1813,7 +1827,6 @@ const byExport: Record<string, MobileDemo> = {
   LinkButton: NativeLinkButtonDemo,
   ListDetail: NativeListDetailDemo,
   ListItem: NativeListItemDemo,
-  LoadingButton: NativeLoadingButtonDemo,
   Loader: NativeLoaderDemo,
   LoadingIndicator: NativeLoadingIndicatorDemo,
   Menu: NativeMenuDemo,
@@ -1826,7 +1839,6 @@ const byExport: Record<string, MobileDemo> = {
   Pane: NativePaneDemo,
   Popover: NativePopoverDemo,
   Progress: NativeProgressDemo,
-  PulseButton: NativePulseButtonDemo,
   RadioGroup: NativeRadioGroupDemo,
   RadioGroupItem: NativeRadioGroupDemo,
   RichTooltip: NativeRichTooltipDemo,

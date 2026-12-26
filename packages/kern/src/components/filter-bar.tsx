@@ -272,13 +272,13 @@ export function FilterBar({
         </div>
       ))}
       {onOpenFilters ? (
-        <Button variant="outlined" size="sm" onClick={onOpenFilters}>
+        <Button variant="outlined" size="xs" onClick={onOpenFilters}>
           {openFiltersLabel}
           {activeCount > 0 ? ` (${activeCount})` : ""}
         </Button>
       ) : null}
       {activeCount > 0 ? (
-        <Button variant="text" size="sm" onClick={clearAll}>
+        <Button variant="text" size="xs" onClick={clearAll}>
           Clear all
         </Button>
       ) : null}

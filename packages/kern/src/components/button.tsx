@@ -10,6 +10,7 @@ import {
 } from "react";
 import { assignRef } from "../utils/assignRef";
 import { cn } from "../utils/cn";
+import { attachRipple } from "../utils/ripple";
 import {
   BUTTON_EXPRESSIVE_SIZE_LADDER,
   BUTTON_SIZE_TO_KERN_SIZE,
@@ -18,18 +19,16 @@ import {
 } from "./button-shared";
 import { CircularProgress } from "./circular-progress";
 
-const buttonVariants = createButtonVariants({
-  morphOnPress: true,
-  morphOnToggle: true,
-});
+const buttonVariants = createButtonVariants();
 
 // Keep the `defaultVariants` AST node in `button.tsx` for `generate-props.mjs`.
 const _buttonDefaultVariants = {
   defaultVariants: {
     variant: "filled",
     color: "primary",
-    size: "default",
+    size: "sm",
     shape: "pill",
+    morph: true,
     block: false,
     toggle: false,
     selected: false,
@@ -45,26 +44,15 @@ export type ButtonVariant = NonNullable<ButtonCvaProps["variant"]>;
 export type ButtonColor = NonNullable<ButtonCvaProps["color"]>;
 
 /**
- * Kern button size keys, ordered by ascending container height (D1024 C2):
- * `xs` (28px compact) | `sm` (32px, M3 XS) | `default` (40px, M3 S) |
- * `md` (44px) | `xl` (48px) | `lg` (56px, M3 M) | `2xl` (96px, M3 L) |
- * `3xl` (136px, M3 XL) | `icon` (40×40px).
+ * The five M3 Expressive sizes: `xs` (32px) | `sm` (40px, default) |
+ * `md` (56px) | `lg` (96px) | `xl` (136px). Icon-only buttons are `IconButton`.
  */
-export type ButtonSize =
-  | "xs"
-  | "sm"
-  | "default"
-  | "md"
-  | "xl"
-  | "lg"
-  | "2xl"
-  | "3xl"
-  | "icon";
+export type ButtonSize = NonNullable<ButtonCvaProps["size"]>;
 
 /**
- * The shape axis: M3 round (`pill`, the full default), stepped-down corner
- * (`rounded`, Kern extension), or M3 Expressive square (per-size 12–28dp —
- * not 0px). Toggle-selected morphs round↔square automatically.
+ * The shape axis: M3 round (`pill`, the default) or M3 Expressive square
+ * (per-size 12–28px corners). With `morph`, a selected toggle swaps
+ * round↔square.
  */
 export type ButtonShape = NonNullable<ButtonCvaProps["shape"]>;
 
@@ -82,6 +70,12 @@ type ButtonDesignProps = {
   size?: ButtonSize;
   color?: ButtonColor;
   shape?: ButtonShape;
+  /**
+   * M3 Expressive shape motion: corners tighten on press and a selected
+   * toggle swaps round↔square. `false` keeps the silhouette fixed (classic
+   * M3); the ripple and state layers are unaffected. Default `true`.
+   */
+  morph?: boolean;
   /** Full-width block button. */
   block?: boolean;
   /** Shows the embedded progress indicator and blocks interaction. */
@@ -184,6 +178,7 @@ function anchorDOMProps({
   size: _size,
   color: _color,
   shape: _shape,
+  morph: _morph,
   block: _block,
   loading: _loading,
   loadingValue: _loadingValue,
@@ -215,6 +210,7 @@ function anchorDOMProps({
     _size,
     _color,
     _shape,
+    _morph,
     _block,
     _loading,
     _loadingValue,
@@ -248,6 +244,7 @@ function buttonDOMProps({
   size: _size,
   color: _color,
   shape: _shape,
+  morph: _morph,
   block: _block,
   loading: _loading,
   loadingValue: _loadingValue,
@@ -279,6 +276,7 @@ function buttonDOMProps({
     _size,
     _color,
     _shape,
+    _morph,
     _block,
     _loading,
     _loadingValue,
@@ -316,9 +314,10 @@ export function Button(rawProps: ButtonProps) {
   const {
     className,
     variant = "filled",
-    size = "default",
+    size = "sm",
     color = "primary",
     shape = "pill",
+    morph = true,
     block = false,
     loading = false,
     loadingValue,
@@ -368,6 +367,7 @@ export function Button(rawProps: ButtonProps) {
         size,
         color,
         shape,
+        morph,
         block,
         toggle: isToggle,
         selected: isToggle && isSelected,
@@ -442,6 +442,7 @@ export function Button(rawProps: ButtonProps) {
           aria-disabled={blocked || undefined}
           className={(state) => classesFor(state.pressed)}
           ref={(node) => {
+            attachRipple(node);
             assignRef(
               rawProps.ref,
               node as unknown as HTMLAnchorElement | null,
@@ -477,6 +478,7 @@ export function Button(rawProps: ButtonProps) {
         className={(state) => classesFor(state.pressed)}
         type={rawProps.type ?? "button"}
         ref={(node) => {
+          attachRipple(node);
           assignRef(rawProps.ref, node);
         }}
         {...toggleButtonProps}
@@ -518,6 +520,7 @@ export function Button(rawProps: ButtonProps) {
         aria-disabled={blocked || undefined}
         className={classesFor(false)}
         ref={(node) => {
+          attachRipple(node);
           assignRef(rawProps.ref, node as unknown as HTMLAnchorElement | null);
         }}
         onClick={(event) => {
@@ -548,6 +551,7 @@ export function Button(rawProps: ButtonProps) {
       value={rawProps.value}
       disabled={disabled || loading || undefined}
       ref={(node) => {
+        attachRipple(node);
         assignRef(rawProps.ref, node as unknown as HTMLButtonElement | null);
       }}
       {...buttonProps}

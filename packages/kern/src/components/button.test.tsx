@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -69,13 +69,17 @@ describe("Button", () => {
     expect(ref.current?.tagName).toBe("A");
   });
 
-  it("renders the xs and xl sizes without changing the default", () => {
+  it("renders the xs, md, lg, and xl sizes without changing the sm default", () => {
     const { rerender } = render(<Button>Save</Button>);
     expect(screen.getByRole("button")).toHaveClass("h-10");
     rerender(<Button size="xs">Save</Button>);
-    expect(screen.getByRole("button")).toHaveClass("h-7");
+    expect(screen.getByRole("button")).toHaveClass("h-8");
+    rerender(<Button size="md">Save</Button>);
+    expect(screen.getByRole("button")).toHaveClass("h-14");
+    rerender(<Button size="lg">Save</Button>);
+    expect(screen.getByRole("button")).toHaveClass("h-24");
     rerender(<Button size="xl">Save</Button>);
-    expect(screen.getByRole("button")).toHaveClass("h-12");
+    expect(screen.getByRole("button")).toHaveClass("h-34");
   });
 
   it("paints hover as a state layer, never a whole-button dim", () => {
@@ -124,19 +128,15 @@ describe("Button", () => {
     expect(screen.getByRole("button").className).not.toContain("error");
   });
 
-  it("renders square and rounded shapes; pill is the classless default", () => {
+  it("renders square and pill shapes; pill is the default", () => {
     const { rerender } = render(<Button>Save</Button>);
     expect(screen.getByRole("button").className).not.toContain("rounded-none");
     rerender(<Button shape="square">Save</Button>);
-    // M3 Expressive square is per-size radii (12px at default), not 0px.
+    // M3 Expressive square is per-size radii (12px at sm default), not 0px.
     expect(screen.getByRole("button")).toHaveClass(
       "rounded-(--sys-shape-corner-medium)",
     );
     expect(screen.getByRole("button").className).not.toContain("rounded-none");
-    rerender(<Button shape="rounded">Save</Button>);
-    expect(screen.getByRole("button")).toHaveClass(
-      "rounded-(--sys-shape-corner-large)",
-    );
   });
 
   it("stretches full width with block", () => {
@@ -223,11 +223,10 @@ describe("Button", () => {
   });
 
   it("keeps shape variants winning over the component token", () => {
-    const { rerender } = render(<Button shape="rounded">Save</Button>);
+    render(<Button shape="square">Save</Button>);
     expect(screen.getByRole("button")).toHaveClass(
-      "rounded-(--sys-shape-corner-large)",
+      "rounded-(--sys-shape-corner-medium)",
     );
-    rerender(<Button shape="square">Save</Button>);
     expect(screen.getByRole("button").className).not.toContain("rounded-none");
   });
 
@@ -277,16 +276,20 @@ describe("Button", () => {
     expect(container.querySelector("[data-testid]")).toBeNull();
   });
 
-  it("applies M3 Expressive 2xl (96dp) and 3xl (136dp) size classes and active corner morph", () => {
-    const { rerender } = render(<Button size="2xl">Large</Button>);
+  it("applies M3 Expressive lg (96dp) and xl (136dp) size classes, active corner morph, and morph={false}", () => {
+    const { rerender } = render(<Button size="lg">Large</Button>);
     expect(screen.getByRole("button").className).toContain("h-24");
     expect(screen.getByRole("button").className).toContain(
       "active:rounded-(--sys-shape-corner-large)",
     );
-    rerender(<Button size="3xl">Extra Large</Button>);
+    rerender(<Button size="xl">Extra Large</Button>);
     expect(screen.getByRole("button").className).toContain("h-34");
     expect(screen.getByRole("button").className).toContain(
       "active:rounded-(--sys-shape-corner-large)",
+    );
+    rerender(<Button morph={false}>Fixed</Button>);
+    expect(screen.getByRole("button").className).not.toContain(
+      "active:rounded-",
     );
   });
 
@@ -307,5 +310,14 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Filter" }).className).toContain(
       "text-(--sys-color-on-surface)",
     );
+  });
+
+  it("spawns an M3 press ripple wave from the pointer origin on press", () => {
+    render(<Button>Ripple</Button>);
+    const btn = screen.getByRole("button", { name: "Ripple" });
+    expect(btn.querySelector('[data-slot="ripple"]')).toBeNull();
+    fireEvent.pointerDown(btn, { button: 0, clientX: 20, clientY: 10 });
+    expect(btn).toHaveAttribute("data-rippling", "");
+    expect(btn.querySelector('[data-slot="ripple-wave"]')).not.toBeNull();
   });
 });

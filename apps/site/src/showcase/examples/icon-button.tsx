@@ -12,20 +12,42 @@ import type { ExampleSpec } from "../example";
 export const ICON_BUTTON_EXAMPLES: ExampleSpec[] = [
   {
     id: "icon-button-variants",
-    title: "Four emphases, one name",
+    title: "Emphasis variants & toggle state",
     description:
-      'A glyph-only button with no name is announced as "button" and means nothing. `label` supplies the name; `variant` chooses how loud the button is, never what it does.',
+      "Four Material 3 treatments (`standard`, `filled`, `tonal`, `outlined`) plus `narrow` / `default` / `wide` container widths and `toggle` selection.",
     render: () => (
       <>
-        <IconButton label="Add" variant="standard" icon={<Icon name="add" />} />
-        <IconButton label="Add" variant="filled" icon={<Icon name="add" />} />
-        <IconButton label="Add" variant="tonal" icon={<Icon name="add" />} />
-        <IconButton label="Add" variant="outlined" icon={<Icon name="add" />} />
+        <IconButton
+          label="Favorite"
+          variant="filled"
+          toggle
+          defaultPressed
+          icon={<Icon name="favorite" />}
+          selectedIcon={<Icon name="favorite" filled />}
+        />
+        <IconButton label="Edit" variant="tonal" icon={<Icon name="edit" />} />
+        <IconButton
+          label="Share"
+          variant="outlined"
+          icon={<Icon name="share" />}
+        />
+        <IconButton
+          label="Bookmark"
+          variant="standard"
+          icon={<Icon name="bookmark" />}
+        />
       </>
     ),
-    code: `<IconButton label="Add" variant="standard" icon={<Icon name="add" />} />
-<IconButton label="Add" variant="filled" icon={<Icon name="add" />} />
-<IconButton label="Add" variant="tonal" icon={<Icon name="add" />} />
-<IconButton label="Add" variant="outlined" icon={<Icon name="add" />} />`,
+    code: `<IconButton
+  label="Favorite"
+  variant="filled"
+  toggle
+  defaultPressed
+  icon={<Icon name="favorite" />}
+  selectedIcon={<Icon name="favorite" filled />}
+/>
+<IconButton label="Edit" variant="tonal" icon={<Icon name="edit" />} />
+<IconButton label="Share" variant="outlined" icon={<Icon name="share" />} />
+<IconButton label="Bookmark" variant="standard" icon={<Icon name="bookmark" />} />`,
   },
 ];

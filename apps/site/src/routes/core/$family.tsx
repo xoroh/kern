@@ -18,7 +18,6 @@ import { FamilyPage } from "../../domains/components/family-page";
 import { routeHead } from "../../domains/shared/systems/seo";
 import { COMPONENTS, FAMILIES } from "../../generated/manifest";
 import { isButtonFamilySlug } from "../../systems/component-families";
-import { systemById } from "../../systems/design-systems";
 import { coreFamilySlugs, isCoreFamily } from "../../systems/tier-nav";
 
 export const Route = createFileRoute("/core/$family")({
@@ -99,7 +98,6 @@ export const Route = createFileRoute("/core/$family")({
 function CoreFamilyPage() {
   const { family } = Route.useParams();
   const { tab } = Route.useSearch();
-  const label = systemById("m3")?.short ?? "M3";
   return (
     <FamilyPage
       slug={family}
@@ -107,7 +105,6 @@ function CoreFamilyPage() {
       familyBase="core"
       siblingBase="/core"
       siblingSlugs={coreFamilySlugs(FAMILIES)}
-      systemLabel={label}
     />
   );
 }

@@ -89,7 +89,7 @@ export function CsvExportButton({
     <Button
       data-slot="csv-export-button"
       variant="outlined"
-      size="sm"
+      size="xs"
       icon={<DownloadIcon />}
       onClick={() => {
         const csv = buildCsv(columns, rows);

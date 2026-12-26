@@ -41,21 +41,6 @@ export const BUTTON_SPRING_TOKENS = {
 
 export type ButtonSpringStage = keyof typeof BUTTON_SPRING_TOKENS;
 
-/**
- * Canonical CSS custom-property references for M3 Expressive button motion.
- * Consumed by the shared Web button style module (`button-shared.ts`) and
- * `PulseButton`.
- */
-export const BUTTON_MOTION_CSS = {
-  pressInEasing: "var(--sys-motion-spring-spatial-fast)",
-  pressOutEasing: "var(--sys-motion-spring-spatial-default)",
-  bloomEasing: "var(--sys-motion-spring-effects-default)",
-  stateEasing: "var(--sys-motion-spring-effects-fast)",
-  pressDuration: "var(--sys-motion-duration-short3)",
-  releaseDuration: "var(--sys-motion-duration-medium2)",
-  bloomDuration: "var(--sys-motion-duration-medium1)",
-} as const;
-
 export type ResolvedMotionScheme = {
   /** Algorithm id (`standard` | `expressive` | `reduced`). */
   id: MotionAlgorithmId;

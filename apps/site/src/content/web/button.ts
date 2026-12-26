@@ -18,8 +18,9 @@ export const button: ComponentDoc = {
     variants: [
       "variant: elevated · filled · tonal · outlined · text",
       "color: primary · danger",
-      "size: xs · default · sm · md · xl · lg · icon",
-      "shape: pill · rounded · square",
+      "size: xs · sm · md · lg · xl",
+      "shape: pill · square",
+      "morph: true · false",
       "toggle: binary selection with round-to-square morph",
     ],
     // M3 tabulates buttons twice: "button (elevated)" at level 1 and
@@ -87,15 +88,21 @@ export const button: ComponentDoc = {
     },
     {
       name: "size",
-      type: '"xs" | "sm" | "default" | "md" | "xl" | "lg" | "2xl" | "3xl" | "icon"',
-      default: '"default"',
-      note: "`icon` is square and expects an icon plus an `aria-label`; a text label inside `icon` is a bug. Sizes step through the `kern.button.size` M3 Expressive ladder (`xs`/`sm` XS, `default` S, `md`/`xl` M, `lg`/`2xl` L, `3xl` XL); icons come from the icon-size role, sized against the label.",
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
+      default: '"sm"',
+      note: "The five M3 Expressive button sizes (`xs`, `sm` default, `md`, `lg`, `xl`), stepping height, padding, label scale, and icon scale together.",
     },
     {
       name: "shape",
-      type: '"pill" | "rounded" | "square"',
+      type: '"pill" | "square"',
       default: '"pill"',
-      note: "M3 round (`pill`, corner-full) or square, where each size resolves its corner from the shape scale; `rounded` is the Kern step-down corner. Pressed and selected morph toward square within that same scale.",
+      note: "M3 round (`pill`, `--sys-shape-corner-full`) or `square`, where each size resolves its corner from the M3 shape scale (`--sys-shape-corner-medium` through `--sys-shape-corner-extra-large`). Pressed and selected morph toward square within that same scale unless `morph={false}`.",
+    },
+    {
+      name: "morph",
+      type: "boolean",
+      default: "true",
+      note: "Enables M3 Expressive corner radius morphing on press and toggle selection. Set `morph={false}` for classic M3 fixed-silhouette buttons (press ripple still fires).",
     },
     {
       name: "toggle",

@@ -42,7 +42,7 @@ export const switchCmp: ComponentDoc = {
     notSupported: [
       "There is no `label` prop at all — unlike `Checkbox`, which offers one. Naming the switch is entirely yours.",
       "There is no `size` or `variant`.",
-      "There is no `pending` or `loading` state. An async toggle is a `LoadingButton` plus state you own.",
+      "There is no `pending` or `loading` state. An async toggle is a `Button` with `loading` plus state you own.",
     ],
   },
   api: [

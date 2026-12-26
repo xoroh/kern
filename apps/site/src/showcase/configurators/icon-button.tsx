@@ -1,43 +1,71 @@
-import { IconButton } from "@xoroh/kern";
+import {
+  IconButton,
+  type IconButtonProps,
+  type IconButtonVariant,
+} from "@xoroh/kern";
+import { Icon } from "@xoroh/kern-icons";
 import type { ConfiguratorSpec, ConfigValues } from "../configurator";
 
-/**
- * IconButton configurator — the forty-fourth Part-4 configurator. One
- * genuine knob: `variant` (standard / filled / tonal / outlined — the
- * painted-verify axis; four visibly different surface treatments, not
- * asserted prose). Size (sm/default/lg), selected, and toggle are caller
- * choices, not knob options: the knob is the treatment, not the
- * dimensions. The icon child comes from the shipped catalog in-lane
- * (`dark-mode` moon — no package change). Label is the accessible name,
- * required in practice. The stage remounts by key on the knob so it
- * cannot drift from the fence.
- */
+type IconButtonSize = NonNullable<IconButtonProps["size"]>;
+type IconButtonShape = NonNullable<IconButtonProps["shape"]>;
+type IconButtonWidth = NonNullable<IconButtonProps["width"]>;
+
 const VARIANTS = ["standard", "filled", "tonal", "outlined"] as const;
-type IconButtonVariant = (typeof VARIANTS)[number];
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+const SHAPES = ["pill", "square"] as const;
+const WIDTHS = ["default", "narrow", "wide"] as const;
 
 function variantOf(v: ConfigValues): IconButtonVariant {
-  // ConfigValues is string|boolean (toggle knobs share the type); the select
-  // writes strings only, so a boolean can only arrive from a foreign caller —
-  // fall through to the default rather than crash on .includes.
   return typeof v.variant === "string" &&
     (VARIANTS as readonly string[]).includes(v.variant)
     ? (v.variant as IconButtonVariant)
     : "standard";
 }
 
-// Failing-first edge, run under the site's own gate shape: the converter a
-// foreign boolean through must land on the default, never throw. The package
-// suite already pins the four treatments (icon-button.test.tsx 24/24); this
-// pins the site's own adapter, the one line that can regress in this lane.
+function sizeOf(v: ConfigValues): IconButtonSize {
+  return typeof v.size === "string" &&
+    (SIZES as readonly string[]).includes(v.size)
+    ? (v.size as IconButtonSize)
+    : "sm";
+}
+
+function shapeOf(v: ConfigValues): IconButtonShape {
+  return typeof v.shape === "string" &&
+    (SHAPES as readonly string[]).includes(v.shape)
+    ? (v.shape as IconButtonShape)
+    : "pill";
+}
+
+function widthOf(v: ConfigValues): IconButtonWidth {
+  return typeof v.width === "string" &&
+    (WIDTHS as readonly string[]).includes(v.width)
+    ? (v.width as IconButtonWidth)
+    : "default";
+}
+
 export function __edge_variantOf(v: ConfigValues): IconButtonVariant {
   return variantOf(v);
 }
 
+function propsOf(v: ConfigValues): string {
+  const out: string[] = [`label="Bookmark"`];
+  if (variantOf(v) !== "standard") out.push(`variant="${variantOf(v)}"`);
+  if (sizeOf(v) !== "sm") out.push(`size="${sizeOf(v)}"`);
+  if (shapeOf(v) !== "pill") out.push(`shape="${shapeOf(v)}"`);
+  if (widthOf(v) !== "default") out.push(`width="${widthOf(v)}"`);
+  if (v.morph === false) out.push(`morph={false}`);
+  if (v.toggle === true) out.push("toggle");
+  if (v.loading === true) out.push("loading");
+  if (v.disabled === true) out.push("disabled");
+  out.push(`icon={<Icon name="bookmark" />}`);
+  return ` ${out.join(" ")}`;
+}
+
 export const ICON_BUTTON_CONFIGURATOR: ConfiguratorSpec = {
   id: "icon-button-knobs",
-  title: "Configure the icon button",
+  title: "Playground",
   description:
-    "Four surface treatments. Standard is transparent, filled sits on the container, tonal carries the secondary color, outlined draws its boundary. The knob describes the next mount (the stage remounts by key): restyling the live button does not flip it back, so a changed stage with an untouched knob is by design.",
+    "Four M3 surface treatments across five expressive sizes, two shapes, three widths, toggle mode, and press ripple.",
   controls: [
     {
       kind: "select",
@@ -46,17 +74,67 @@ export const ICON_BUTTON_CONFIGURATOR: ConfiguratorSpec = {
       options: [...VARIANTS],
       default: "standard",
     },
+    {
+      kind: "select",
+      name: "size",
+      label: "Size",
+      options: [...SIZES],
+      default: "sm",
+    },
+    {
+      kind: "select",
+      name: "shape",
+      label: "Shape",
+      options: [...SHAPES],
+      default: "pill",
+    },
+    {
+      kind: "select",
+      name: "width",
+      label: "Width",
+      options: [...WIDTHS],
+      default: "default",
+    },
+    {
+      kind: "boolean",
+      name: "morph",
+      label: "Corner morph",
+      default: true,
+    },
+    {
+      kind: "boolean",
+      name: "toggle",
+      label: "Toggle",
+      default: false,
+    },
+    {
+      kind: "boolean",
+      name: "loading",
+      label: "Loading",
+      default: false,
+    },
+    {
+      kind: "boolean",
+      name: "disabled",
+      label: "Disabled",
+      default: false,
+    },
   ],
   render: (v) => (
     <IconButton
-      key={variantOf(v)}
+      key={`${variantOf(v)}-${sizeOf(v)}-${shapeOf(v)}-${widthOf(v)}-${v.morph !== false}-${v.toggle === true}`}
       variant={variantOf(v)}
-      icon={<span aria-hidden="true">◐</span>}
-      label="Toggle theme"
+      size={sizeOf(v)}
+      shape={shapeOf(v)}
+      width={widthOf(v)}
+      morph={v.morph !== false}
+      toggle={v.toggle === true}
+      loading={v.loading === true}
+      disabled={v.disabled === true}
+      icon={<Icon name="bookmark" />}
+      selectedIcon={<Icon name="bookmark" filled />}
+      label="Bookmark"
     />
   ),
-  code: (v) =>
-    variantOf(v) === "standard"
-      ? `<IconButton icon={<MoonIcon />} label="Toggle theme" />\n\n// size, selected and toggle are caller choices; className merges, not varies.`
-      : `<IconButton variant="${variantOf(v)}" icon={<MoonIcon />} label="Toggle theme" />\n\n// size, selected and toggle are caller choices; className merges, not varies.`,
+  code: (v) => `<IconButton${propsOf(v)} />`,
 };

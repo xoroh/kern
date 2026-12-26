@@ -13,17 +13,10 @@ import { IconButton } from "./icon-button";
  * before any gate counts it.
  */
 describe("preserved variant axes", () => {
-  test.each(["xs", "default", "sm", "md", "xl", "lg", "icon"] as const)(
+  test.each(["xs", "sm", "md", "lg", "xl"] as const)(
     "Button size %s renders",
     (size) => {
-      const { unmount } = render(
-        <Button
-          size={size}
-          aria-label={size === "icon" ? "icon button" : undefined}
-        >
-          {size === "icon" ? "★" : size}
-        </Button>,
-      );
+      const { unmount } = render(<Button size={size}>{size}</Button>);
       expect(screen.getByRole("button")).toBeDefined();
       unmount();
     },
@@ -40,7 +33,7 @@ describe("preserved variant axes", () => {
     expect(md).not.toBe(lg);
   });
 
-  test.each(["xs", "sm", "default", "md", "lg", "xl"] as const)(
+  test.each(["xs", "sm", "md", "lg", "xl"] as const)(
     "IconButton size %s renders at its width",
     (size) => {
       const { unmount } = render(

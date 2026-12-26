@@ -21,7 +21,7 @@ import {
   familyMemberSlugs,
   isButtonFamilySlug,
 } from "../../../systems/component-families";
-import { CURRENT_SYSTEM_ID, systemById } from "../../../systems/design-systems";
+import { CURRENT_SYSTEM_ID } from "../../../systems/design-systems";
 import { isCoreFamily } from "../../../systems/tier-nav";
 
 export const Route = createFileRoute("/components/buttons/$component")({
@@ -95,9 +95,6 @@ export const Route = createFileRoute("/components/buttons/$component")({
 function ButtonFamilyMemberRoute() {
   const { component } = Route.useParams();
   const { tab } = Route.useSearch();
-  const label =
-    systemById(BUTTONS_FAMILY.systemId)?.short ??
-    BUTTONS_FAMILY.systemId.toUpperCase();
   return (
     <FamilyPage
       slug={component}
@@ -105,7 +102,6 @@ function ButtonFamilyMemberRoute() {
       familyBase="components/buttons"
       siblingBase={BUTTONS_FAMILY.href}
       siblingSlugs={familyMemberSlugs(BUTTONS_FAMILY)}
-      systemLabel={label}
     />
   );
 }

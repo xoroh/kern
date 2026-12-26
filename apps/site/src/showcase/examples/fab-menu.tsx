@@ -13,26 +13,26 @@ import type { ExampleSpec } from "../example";
 export const FAB_MENU_EXAMPLES: ExampleSpec[] = [
   {
     id: "fab-menu-actions",
-    title: "One button, several actions",
+    title: "Expandable speed-dial FAB menu",
     description:
-      "Each action is a row in the menu, and a disabled one stays visible but cannot be chosen. Picking an action dismisses the menu — the host never has to close it by hand.",
+      "Expands 2–6 related creation actions from a single floating trigger with keyboard focus management and automatic close-on-select.",
     render: () => (
       <FabMenu
-        label="Actions"
+        label="Create"
         icon={<Icon name="add" />}
         actions={[
-          { key: "create", label: "Create", onSelect: () => {} },
-          { key: "upload", label: "Upload", onSelect: () => {} },
+          { key: "create", label: "New document", onSelect: () => {} },
+          { key: "upload", label: "Upload file", onSelect: () => {} },
           { key: "archive", label: "Archive", disabled: true, separated: true },
         ]}
       />
     ),
     code: `<FabMenu
-  label="Actions"
+  label="Create"
   icon={<Icon name="add" />}
   actions={[
-    { key: "create", label: "Create", onSelect: () => {} },
-    { key: "upload", label: "Upload", onSelect: () => {} },
+    { key: "create", label: "New document", onSelect: () => {} },
+    { key: "upload", label: "Upload file", onSelect: () => {} },
     { key: "archive", label: "Archive", disabled: true, separated: true },
   ]}
 />`,

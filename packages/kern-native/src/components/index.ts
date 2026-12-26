@@ -13,8 +13,6 @@ export {
   LinearProgress,
   linearProgressStyles,
 } from "./linear-progress";
-export type { LoadingButtonProps } from "./loading-button";
-export { LoadingButton } from "./loading-button";
 export type { MilestoneTrioProps } from "./milestone-trio";
 export {
   MilestoneTrio,

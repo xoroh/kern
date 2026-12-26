@@ -190,22 +190,6 @@ if (order.join("\n") !== GRAMMAR_ORDER.join("\n")) {
   }
 }
 
-// The rail: OnThisPageRail in site-layout.tsx scrapes h2[id] from the
-// rendered page, so it mirrors whatever sections render by construction —
-// no static list to drift. Assert the mechanism, not a literal list.
-const layoutSrc = readFileSync(
-  new URL("../src/domains/shared/chrome/site-layout.tsx", import.meta.url),
-  "utf8",
-);
-if (
-  !layoutSrc.includes("function OnThisPageRail") ||
-  !layoutSrc.includes('querySelectorAll("h2[id]")')
-) {
-  fail(
-    "OnThisPageRail in site-layout.tsx must scrape h2[id] from the rendered page — the rail mirrors the sections by construction",
-  );
-}
-
 // Predicate wiring: the assembly gates conditional sections on the shared
 // predicates, not on inline conditions.
 for (const pred of ["hasLimitations(doc)", "hasCustomization(doc)"]) {

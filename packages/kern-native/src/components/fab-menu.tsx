@@ -136,6 +136,12 @@ export function FabMenu({
         onRequestClose={() => setOpen(false)}
       >
         <View style={scrimStyle(scheme)}>
+          <Pressable
+            accessible={false}
+            importantForAccessibility="no"
+            style={StyleSheet.absoluteFill}
+            onPress={() => setOpen(false)}
+          />
           {/* No accessibilityLabel here, deliberately: the trigger already names
               the surface, and a second name would compete with it. */}
           <View accessibilityRole="menu" style={card.card}>

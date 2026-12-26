@@ -28,10 +28,10 @@ describe("Toggle", () => {
     expect(onPressedChange).toHaveBeenCalledWith(true);
   });
 
-  it("paints pressed state in the primary fill", async () => {
+  it("paints pressed state in the secondary container fill", async () => {
     const scheme = defaultScheme();
     expect(toggleStyles(true, false, scheme).backgroundColor).toBe(
-      scheme.color.primary,
+      scheme.color.secondaryContainer,
     );
     expect(toggleStyles(false, false, scheme).backgroundColor).toBe(
       "transparent",

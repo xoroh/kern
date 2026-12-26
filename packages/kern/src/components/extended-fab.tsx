@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { cn } from "../utils/cn";
+import { attachRipple } from "../utils/ripple";
 import { FOCUS_RING_CLASS } from "./focus-ring";
 
 /**
@@ -163,6 +164,7 @@ export function ExtendedFab({
   return (
     <button
       type={type}
+      ref={attachRipple}
       data-slot="extended-fab"
       data-collapsed={isCollapsed || undefined}
       // The name is always on the element: collapsed, the visible label is gone
@@ -170,9 +172,9 @@ export function ExtendedFab({
       aria-label={label}
       disabled={disabled}
       className={cn(
-        "kern-extended-fab relative inline-flex shrink-0 items-center gap-3 pr-5 pl-4 text-(--sys-color-on-primary-container) shadow-(--sys-elevation-level3) hover:shadow-(--sys-elevation-level4) transition-[padding,color,background-color,border-color,box-shadow] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none " +
+        "kern-extended-fab relative inline-flex shrink-0 items-center gap-3 pr-5 pl-4 text-(--sys-color-on-primary-container) shadow-(--sys-elevation-level3) hover:shadow-(--sys-elevation-level4) active:shadow-(--sys-elevation-level3) transition-[padding,color,background-color,border-color,box-shadow] duration-200 ease-(--sys-motion-easing-standard) outline-none select-none " +
           FOCUS_RING_CLASS +
-          " disabled:pointer-events-none disabled:opacity-38 aria-disabled:pointer-events-none aria-disabled:opacity-38 after:absolute after:-inset-2 after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] hover:before:bg-(--sys-color-on-primary-container) focus-visible:before:opacity-[var(--sys-state-focus)] focus-visible:before:bg-(--sys-color-on-primary-container) active:before:opacity-[var(--sys-state-press)] active:before:bg-(--sys-color-on-primary-container) disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:shrink-0",
+          " disabled:pointer-events-none disabled:opacity-38 aria-disabled:pointer-events-none aria-disabled:opacity-38 after:absolute after:-inset-2 after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] hover:before:bg-(--sys-color-on-primary-container) focus-visible:before:opacity-[var(--sys-state-focus)] focus-visible:before:bg-(--sys-color-on-primary-container) active:before:opacity-[var(--sys-state-press)] active:before:bg-(--sys-color-on-primary-container) data-[rippling]:active:before:opacity-0 disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:shrink-0",
         "bg-(--sys-color-primary-container)",
         geo.bar,
         geo.icon,

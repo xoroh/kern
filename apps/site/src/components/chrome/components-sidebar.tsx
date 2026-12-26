@@ -5,7 +5,7 @@
  * groups by) plus `COMPONENT_FAMILIES` (canonical family hubs such as
  * `/components/buttons`), not hand-listed.
  */
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@xoroh/kern";
 import { Icon, type IconNameInput } from "@xoroh/kern-icons";
 import { MOBILE_DOCS, WEB_DOCS } from "../../content";
@@ -95,8 +95,8 @@ export function ComponentsSidebar() {
                 : pathname === leaf.href;
             return (
               <li key={leaf.href} className="m-0 p-0">
-                <a
-                  href={leaf.href}
+                <Link
+                  to={leaf.href}
                   aria-current={pathname === leaf.href ? "page" : undefined}
                   className={rowClass(active)}
                 >
@@ -115,7 +115,7 @@ export function ComponentsSidebar() {
                       {BUTTONS_FAMILY.members.length}
                     </span>
                   ) : null}
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -135,10 +135,7 @@ export function ComponentsSidebar() {
             const isGroupActive = activeGroup === g.id;
             return (
               <li key={g.id} className="m-0 flex flex-col p-0">
-                <a
-                  href={`#family-${g.id}`}
-                  className={rowClass(isGroupActive)}
-                >
+                <a href={`#family-${g.id}`} className={rowClass(isGroupActive)}>
                   <Icon
                     name={GROUP_ICONS[g.id]}
                     size={18}
@@ -162,8 +159,8 @@ export function ComponentsSidebar() {
                       const isItemActive = item.slug === activeComponentSlug;
                       return (
                         <li key={item.slug} className="m-0 p-0">
-                          <a
-                            href={familyHref(item.slug)}
+                          <Link
+                            to={familyHref(item.slug)}
                             aria-current={isItemActive ? "page" : undefined}
                             className={cn(
                               `flex min-h-9 items-center rounded-(--sys-shape-corner-full) px-3 no-underline ${T_BODY_SM} ${TRANSITION} ${FOCUS_RING}`,
@@ -173,7 +170,7 @@ export function ComponentsSidebar() {
                             )}
                           >
                             <span className="truncate">{item.name}</span>
-                          </a>
+                          </Link>
                         </li>
                       );
                     })}

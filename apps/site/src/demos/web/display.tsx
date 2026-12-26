@@ -8,7 +8,6 @@ import {
   Avatar,
   Badge,
   Banner,
-  BloomButton,
   BootIndicator,
   Button,
   ButtonGroup,
@@ -28,11 +27,9 @@ import {
   LinkButton,
   ListItem,
   Loader,
-  LoadingButton,
   LoadingIndicator,
   LoadingRegion,
   PageLoader,
-  PulseButton,
   Separator,
   Skeleton,
   Text,
@@ -89,26 +86,21 @@ export function ButtonDemo() {
         </Row>
       </Preview>
       <Preview
-        label="size — xs · sm · default · md · xl · lg · 2xl · 3xl · icon"
+        label="size — xs · sm (default) · md · lg · xl (M3 Expressive)"
         span={3}
       >
         <Row>
-          <Button size="xs">XS</Button>
-          <Button size="sm">Small</Button>
-          <Button>Default</Button>
+          <Button size="xs">XSmall</Button>
+          <Button>Small</Button>
           <Button size="md">Medium</Button>
           <Button size="lg">Large</Button>
-          <Button size="2xl">2XL</Button>
-          <Button size="icon" aria-label="Settings">
-            <Gear />
-          </Button>
         </Row>
       </Preview>
-      <Preview label="shape — pill · rounded · square" span={3}>
+      <Preview label="shape — pill · square · morph off" span={3}>
         <Row>
           <Button shape="pill">Pill</Button>
-          <Button shape="rounded">Rounded</Button>
           <Button shape="square">Square</Button>
+          <Button morph={false}>No morph</Button>
         </Row>
       </Preview>
       <Preview label="state — disabled · loading · block" span={3}>
@@ -228,98 +220,6 @@ export function FabDemo() {
         </Row>
       </Preview>
     </PreviewStack>
-  );
-}
-
-export function PulseButtonDemo() {
-  return (
-    <PreviewStack>
-      <Preview
-        label="PulseButton — shape-stable spring pulse (filled · tonal · outlined · elevated · text)"
-        span={3}
-      >
-        <Row>
-          <PulseButton variant="filled" icon={<Plus />}>
-            Confirm order
-          </PulseButton>
-          <PulseButton variant="tonal">Save draft</PulseButton>
-          <PulseButton variant="outlined" shape="square">
-            Square locked
-          </PulseButton>
-          <PulseButton variant="elevated">Elevated pulse</PulseButton>
-          <PulseButton variant="text">Learn more</PulseButton>
-        </Row>
-      </Preview>
-      <Preview
-        label="toggle & danger — locked silhouette across binary selection"
-        span={3}
-      >
-        <Row>
-          <PulseButton toggle defaultPressed variant="filled">
-            Pinned
-          </PulseButton>
-          <PulseButton toggle variant="tonal" shape="square">
-            Filter active
-          </PulseButton>
-          <PulseButton color="danger" variant="filled">
-            Delete
-          </PulseButton>
-        </Row>
-      </Preview>
-    </PreviewStack>
-  );
-}
-
-export function BloomButtonDemo() {
-  return (
-    <PreviewStack>
-      <Preview
-        label="BloomButton — shape-stable press bloom (filled · tonal · outlined · elevated · text)"
-        span={3}
-      >
-        <Row>
-          <BloomButton variant="filled" icon={<Plus />}>
-            Confirm order
-          </BloomButton>
-          <BloomButton variant="tonal">Save draft</BloomButton>
-          <BloomButton variant="outlined" shape="square">
-            Square locked
-          </BloomButton>
-          <BloomButton variant="elevated">Elevated bloom</BloomButton>
-          <BloomButton variant="text">Learn more</BloomButton>
-        </Row>
-      </Preview>
-      <Preview
-        label="determinate loading & toggle — silhouette never morphs"
-        span={3}
-      >
-        <Row>
-          <BloomButton variant="filled" loading loadingValue={0.5}>
-            Uploading
-          </BloomButton>
-          <BloomButton toggle defaultPressed variant="tonal" shape="square">
-            Filter active
-          </BloomButton>
-          <BloomButton color="danger" variant="filled">
-            Delete
-          </BloomButton>
-        </Row>
-      </Preview>
-    </PreviewStack>
-  );
-}
-
-export function LoadingButtonDemo() {
-  return (
-    <Preview label="loading — embedded progress, interaction blocked" span={3}>
-      <Row>
-        <LoadingButton loading>Save</LoadingButton>
-        <LoadingButton loading value={0.6} variant="tonal">
-          Uploading
-        </LoadingButton>
-        <LoadingButton>Save</LoadingButton>
-      </Row>
-    </Preview>
   );
 }
 

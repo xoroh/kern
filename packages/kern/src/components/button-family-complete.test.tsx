@@ -7,7 +7,6 @@ import { Fab } from "./fab";
 import { FabMenu } from "./fab-menu";
 import { IconButton } from "./icon-button";
 import { LinkButton } from "./link-button";
-import { LoadingButton } from "./loading-button";
 import { SegmentedButton } from "./segmented-button";
 import { SplitButton } from "./split-button";
 import { Toggle } from "./toggle";
@@ -27,7 +26,7 @@ import { ToggleGroup } from "./toggle-group";
  * - Toggle group → ToggleGroup ✓
  * - Split button → SplitButton ✓
  * - Button group (layout join) → ButtonGroup ✓
- * - Loading → LoadingButton + Button[loading] ✓
+ * - Loading → Button[loading] ✓
  * - Link → LinkButton + Button[href] ✓
  * - Branded FAB → out of scope (logo-specific, documented in reference doc)
  */
@@ -48,24 +47,16 @@ describe("Button family completeness — every member renders", () => {
   });
 
   it("Button renders all five sizes", () => {
-    for (const size of ["xs", "default", "sm", "xl"] as const) {
+    for (const size of ["xs", "sm", "md", "lg", "xl"] as const) {
       const { unmount } = render(<Button size={size}>{size}</Button>);
       expect(screen.getByRole("button", { name: size })).toBeInTheDocument();
       unmount();
     }
-    render(
-      <Button size="icon" aria-label="icon-size">
-        +
-      </Button>,
-    );
-    expect(
-      screen.getByRole("button", { name: "icon-size" }),
-    ).toBeInTheDocument();
   });
 
   it("Button renders both colors and all shapes", () => {
     for (const color of ["primary", "danger"] as const) {
-      for (const shape of ["pill", "rounded", "square"] as const) {
+      for (const shape of ["pill", "square"] as const) {
         const { unmount } = render(
           <Button color={color} shape={shape}>
             {color}-{shape}
@@ -237,8 +228,8 @@ describe("Button family completeness — every member renders", () => {
     expect(screen.getByRole("button", { name: "Two" })).toBeInTheDocument();
   });
 
-  it("LoadingButton renders loading state", () => {
-    render(<LoadingButton loading>Wait</LoadingButton>);
+  it("Button renders loading state", () => {
+    render(<Button loading>Wait</Button>);
     expect(screen.getByRole("button", { name: "Wait" })).toHaveAttribute(
       "aria-busy",
       "true",

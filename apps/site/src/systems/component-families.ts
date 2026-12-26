@@ -20,7 +20,7 @@
 import { CURRENT_SYSTEM_ID } from "./design-systems";
 
 export type ComponentFamilyMemberSpec = {
-  /** Content doc slug (e.g. "button", "pulse-button"). */
+  /** Content doc slug (e.g. "button", "icon-button"). */
   slug: string;
   /** Short human label in the family switcher strip. */
   label: string;
@@ -31,7 +31,7 @@ export type ComponentFamilyMemberSpec = {
   /** Copy-ready minimal JSX snippet. */
   minimalCode: string;
   /** Group within the family hub. */
-  category: "standard" | "grouped" | "floating" | "specialized";
+  category: "standard" | "grouped" | "floating";
 };
 
 export type ComponentFamilySpec = {
@@ -55,33 +55,15 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
   systemId: CURRENT_SYSTEM_ID,
   href: "/components/buttons",
   oneLiner:
-    "All M3 Expressive action triggers in one family — standard, shape-locked, icon, split, grouped, segmented, and floating action buttons.",
+    "Material 3 Expressive buttons — common buttons, icon buttons, split buttons, connected groups, segmented buttons, and floating action buttons.",
   members: [
     {
       slug: "button",
       label: "Button",
       exportName: "Button",
       summary:
-        "Regular M3 Expressive button (5 variants × 6 sizes × 2 colors, toggle, loading, and corner morph).",
-      minimalCode: `<Button variant="filled" size="md">Save changes</Button>`,
-      category: "standard",
-    },
-    {
-      slug: "pulse-button",
-      label: "PulseButton",
-      exportName: "PulseButton",
-      summary:
-        "Shape-locked pill button with spring scale press feedback (no corner morph).",
-      minimalCode: `<PulseButton variant="filled" size="md">Confirm</PulseButton>`,
-      category: "standard",
-    },
-    {
-      slug: "bloom-button",
-      label: "BloomButton",
-      exportName: "BloomButton",
-      summary:
-        "Shape-stable expressive button: spring press scale + radial bloom + determinate loading, silhouette never morphs.",
-      minimalCode: `<BloomButton variant="filled" size="md">Confirm</BloomButton>`,
+        "Common M3 button (5 variants × 5 sizes × 2 shapes, press ripple, optional corner morph, toggle, and loading).",
+      minimalCode: `<Button variant="filled">Save</Button>`,
       category: "standard",
     },
     {
@@ -89,8 +71,8 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       label: "IconButton",
       exportName: "IconButton",
       summary:
-        "Compact icon-only action button (4 variants × 7 sizes × 3 widths, toggleable).",
-      minimalCode: `<IconButton variant="standard" label="Bookmark" icon={<Icon name="bookmark" />} />`,
+        "Compact icon-only M3 action button (4 variants × 5 sizes × 3 widths, press ripple, toggleable).",
+      minimalCode: `<IconButton label="Edit" icon={<Icon name="edit" />} />`,
       category: "standard",
     },
     {
@@ -99,7 +81,7 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       exportName: "SplitButton",
       summary:
         "Primary action paired with a trailing menu trigger that rotates 180° on open.",
-      minimalCode: `<SplitButton label="Send" onClick={send} actions={[{ key: "schedule", label: "Schedule send" }]} />`,
+      minimalCode: `<SplitButton label="Send" onClick={send} actions={items} />`,
       category: "grouped",
     },
     {
@@ -108,7 +90,7 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       exportName: "ButtonGroup",
       summary:
         "Standard or connected M3 Expressive group container with adjacent inner-corner radius pairing.",
-      minimalCode: `<ButtonGroup variant="connected"><Button variant="tonal">Day</Button><Button variant="filled">Week</Button></ButtonGroup>`,
+      minimalCode: `<ButtonGroup variant="connected">...</ButtonGroup>`,
       category: "grouped",
     },
     {
@@ -117,7 +99,7 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       exportName: "SegmentedButton",
       summary:
         "Single-select or multi-select segmented pill control for switching views or filters.",
-      minimalCode: `<SegmentedButton.Root aria-label="View"><SegmentedButton.Item value="day">Day</SegmentedButton.Item><SegmentedButton.Item value="week">Week</SegmentedButton.Item></SegmentedButton.Root>`,
+      minimalCode: `<SegmentedButton.Root defaultValue={["day"]}>...</SegmentedButton.Root>`,
       category: "grouped",
     },
     {
@@ -126,7 +108,7 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       exportName: "Fab",
       summary:
         "Floating action button for the screen's single primary constructive action (sm, default, md, large).",
-      minimalCode: `<Fab aria-label="Create" iconOnly><Icon name="add" /></Fab>`,
+      minimalCode: `<Fab aria-label="Create"><Icon name="add" /></Fab>`,
       category: "floating",
     },
     {
@@ -143,18 +125,9 @@ export const BUTTONS_FAMILY: ComponentFamilySpec = {
       label: "FabMenu",
       exportName: "FabMenu",
       summary:
-        "Speed-dial FAB that morphs into a close button and reveals 2–6 related action items.",
-      minimalCode: `<FabMenu label="Create" icon={<Icon name="add" />} actions={[{ key: "doc", label: "Document", icon: <Icon name="description" /> }]} />`,
+        "Speed-dial FAB that rotates its trigger icon and reveals 2–6 related action items.",
+      minimalCode: `<FabMenu label="Create" icon={<Icon name="add" />} actions={items} />`,
       category: "floating",
-    },
-    {
-      slug: "loading-button",
-      label: "LoadingButton",
-      exportName: "LoadingButton",
-      summary:
-        "Convenience wrapper around Button with `loading={true}` and determinate progress support.",
-      minimalCode: `<LoadingButton loading>Saving…</LoadingButton>`,
-      category: "specialized",
     },
   ],
 };
@@ -230,11 +203,11 @@ export function llmMarkdownForFamily(family: ComponentFamilySpec): string {
     "## Shared M3 Expressive Button Rules",
     "",
     "- **5 Variants**: `filled` (high emphasis), `tonal` (medium-high), `elevated` (separated surface), `outlined` (medium), `text` (low).",
-    "- **6 Sizes**: `xs` (32px), `sm` (36px), `default` (40px), `md` (48px), `lg` (56px), `xl` (96px).",
+    "- **5 Sizes**: `xs` (32px), `sm` (40px, default), `md` (56px), `lg` (96px), `xl` (136px).",
     "- **Colors**: `primary` (default) and `danger` (destructive).",
-    "- **Shapes**: `pill` (default), `rounded`, `square`.",
-    "- **Shape Contract**: `Button` morphs its corner radius on `:active` or `selected`. `PulseButton` stays pill-shaped (`rounded-full`) and uses spring scale (`active:scale-[0.97]`).",
-    "- **Built-in Loading**: Pass `loading` directly to `<Button>`, `<PulseButton>`, or `<LoadingButton>` — width stays locked and double-clicks are prevented.",
+    "- **Shapes**: `pill` (default) and `square` (per-size M3 corner tokens).",
+    "- **Press Feedback**: Expanding M3 ripple from the press origin plus state layers (8% hover, 10% focus/press). Corner morphing on press/toggle is enabled by default (`morph={true}`) and can be disabled with `morph={false}`.",
+    "- **Built-in Loading**: Pass `loading` (and optional `loadingValue`) directly to `<Button>` or `<IconButton>`.",
   ];
   return lines.join("\n");
 }

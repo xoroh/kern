@@ -50,8 +50,8 @@ export type LinkButtonProps = {
 /**
  * LinkButton — the button treatment on a navigation control.
  *
- * The native bridge onto `buttonStyles` (the same style kernel `Button` and
- * `LoadingButton` share), not a second treatment: every axis (variant,
+ * The native bridge onto `buttonStyles` (the same style kernel `Button`
+ * uses), not a second treatment: every axis (variant,
  * color, size, shape, block, toggle, icon) resolves through the one style
  * map, so the link and the button cannot drift apart. What differs is the
  * role and the press — `accessibilityRole="link"` and a default press that
@@ -64,7 +64,7 @@ export function LinkButton({
   onPress,
   children,
   variant = "filled",
-  size = "default",
+  size = "sm",
   color = "primary",
   shape = "pill",
   block = false,
@@ -122,7 +122,7 @@ export function LinkButton({
       aria-disabled={disabled}
       accessibilityHint={href}
       disabled={disabled}
-      hitSlop={size === "xs" ? 10 : size === "sm" ? 8 : size === "xl" ? 0 : 4}
+      hitSlop={size === "xs" ? 8 : size === "sm" ? 4 : 0}
       onPress={handlePress}
       style={({ pressed: isPressed }) => [
         styles.container,

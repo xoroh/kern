@@ -5,46 +5,97 @@ import {
   useId,
   useState,
 } from "react";
+import { assignRef } from "../utils/assignRef";
 import { cn } from "../utils/cn";
+import { attachRipple } from "../utils/ripple";
 import { CircularProgress } from "./circular-progress";
 import { FOCUS_RING_CLASS } from "./focus-ring";
 
+const ICON_BUTTON_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+
+/** M3 Expressive icon button square corners per size (XS 12 / S 12 / M 16 / L 28 / XL 28). */
+const ICON_BUTTON_SQUARE = {
+  xs: "rounded-(--sys-shape-corner-medium)",
+  sm: "rounded-(--sys-shape-corner-medium)",
+  md: "rounded-(--sys-shape-corner-large)",
+  lg: "rounded-(--sys-shape-corner-extra-large)",
+  xl: "rounded-(--sys-shape-corner-extra-large)",
+} as const;
+
+/** M3 Expressive pressed corners per size (XS 8 / S 8 / M 12 / L 16 / XL 16). */
+const ICON_BUTTON_PRESSED = {
+  xs: "active:rounded-(--sys-shape-corner-small)",
+  sm: "active:rounded-(--sys-shape-corner-small)",
+  md: "active:rounded-(--sys-shape-corner-medium)",
+  lg: "active:rounded-(--sys-shape-corner-large)",
+  xl: "active:rounded-(--sys-shape-corner-large)",
+} as const;
+
+const ICON_BUTTON_DEFAULT_WIDTH = {
+  xs: "size-8",
+  sm: "size-10",
+  md: "size-14",
+  lg: "size-24",
+  xl: "size-34",
+} as const;
+
+/** M3 Expressive narrow widths per size (XS 28 / S 32 / M 48 / L 64 / XL 104). */
+const ICON_BUTTON_NARROW = {
+  xs: "h-8 w-7",
+  sm: "h-10 w-8",
+  md: "h-14 w-12",
+  lg: "h-24 w-16",
+  xl: "h-34 w-26",
+} as const;
+
+/** M3 Expressive wide widths per size (XS 40 / S 52 / M 72 / L 128 / XL 184). */
+const ICON_BUTTON_WIDE = {
+  xs: "h-8 w-10",
+  sm: "h-10 w-13",
+  md: "h-14 w-18",
+  lg: "h-24 w-32",
+  xl: "h-34 w-46",
+} as const;
+
+/**
+ * M3 Expressive icon button. Hover/focus use the flat `before:` state layer;
+ * the press state is the `<Ripple />`. Disabled paints the M3 split: 12%
+ * on-surface container, 38% on-surface icon.
+ */
 const iconButtonVariants = cva(
-  `kern-icon-button group relative inline-flex shrink-0 items-center justify-center rounded-(--sys-shape-corner-full) outline-none transition-[color,background-color,border-color,border-radius] duration-200 ease-(--sys-motion-easing-standard) select-none ${FOCUS_RING_CLASS} disabled:pointer-events-none disabled:opacity-38 aria-disabled:pointer-events-none aria-disabled:opacity-38 after:absolute after:-inset-2 after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0`,
+  `kern-icon-button group relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--sys-shape-corner-full) outline-none transition-[width,height,color,background-color,border-color,border-radius] duration-200 ease-(--sys-motion-easing-standard) select-none ${FOCUS_RING_CLASS} disabled:pointer-events-none disabled:text-(--sys-color-on-surface)/38 aria-disabled:pointer-events-none aria-disabled:text-(--sys-color-on-surface)/38 after:absolute after:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-[var(--sys-state-hover)] focus-visible:before:opacity-[var(--sys-state-focus)] active:before:opacity-[var(--sys-state-press)] data-[rippling]:active:before:opacity-0 disabled:before:opacity-0 aria-disabled:before:opacity-0 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
   {
     variants: {
       variant: {
         standard:
           "text-(--sys-color-on-surface-variant) before:bg-(--sys-color-on-surface-variant)",
         filled:
-          "bg-(--sys-color-primary) text-(--sys-color-on-primary) before:bg-(--sys-color-on-primary)",
+          "bg-(--sys-color-primary) text-(--sys-color-on-primary) before:bg-(--sys-color-on-primary) disabled:bg-(--sys-color-on-surface)/12 aria-disabled:bg-(--sys-color-on-surface)/12",
         tonal:
-          "bg-(--sys-color-secondary-container) text-(--sys-color-on-secondary-container) before:bg-(--sys-color-on-secondary-container)",
+          "bg-(--sys-color-secondary-container) text-(--sys-color-on-secondary-container) before:bg-(--sys-color-on-secondary-container) disabled:bg-(--sys-color-on-surface)/12 aria-disabled:bg-(--sys-color-on-surface)/12",
         outlined:
-          "border border-(--sys-color-outline) text-(--sys-color-on-surface-variant) before:bg-(--sys-color-on-surface-variant)",
+          "border border-(--sys-color-outline-variant) text-(--sys-color-on-surface-variant) before:bg-(--sys-color-on-surface-variant) disabled:border-(--sys-color-on-surface)/12 aria-disabled:border-(--sys-color-on-surface)/12",
       },
+      /** M3 Expressive sizes: XS 32 · S 40 (default) · M 56 · L 96 · XL 136. */
       size: {
-        xs: "size-7 after:-inset-2.5 active:rounded-(--sys-shape-corner-small) [&_svg]:size-5",
-        sm: "size-8 after:-inset-2.5 active:rounded-(--sys-shape-corner-small)",
-        default: "size-10 active:rounded-(--sys-shape-corner-small)",
-        md: "size-11 active:rounded-(--sys-shape-corner-medium) [&_svg]:size-6",
-        lg: "size-12 after:-inset-1 active:rounded-(--sys-shape-corner-medium)",
-        xl: "size-14 after:-inset-0.5 active:rounded-(--sys-shape-corner-large) [&_svg]:size-7",
-        // M3 Expressive L: 96dp box.
-        "2xl":
-          "size-24 after:-inset-0 active:rounded-(--sys-shape-corner-extra-large) [&_svg]:size-8",
-        // M3 Expressive XL: 136dp box.
-        "3xl":
-          "size-34 after:-inset-0 active:rounded-(--sys-shape-corner-extra-large) [&_svg]:size-10",
+        xs: "after:-inset-2 [&_svg]:size-5",
+        sm: "after:-inset-2 [&_svg]:size-6",
+        md: "[&_svg]:size-6",
+        lg: "[&_svg]:size-8",
+        xl: "[&_svg]:size-10",
       },
       shape: {
         pill: "",
         square: "",
       },
       width: {
-        narrow: "aspect-[3/4]",
+        narrow: "",
         default: "",
-        wide: "aspect-[4/3]",
+        wide: "",
+      },
+      morph: {
+        true: "",
+        false: "",
       },
       selected: {
         true: "",
@@ -92,103 +143,41 @@ const iconButtonVariants = cva(
         class:
           "bg-(--sys-color-inverse-surface) text-(--sys-color-inverse-on-surface) border-transparent before:bg-(--sys-color-inverse-on-surface)",
       },
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        width: "default" as const,
+        size,
+        class: ICON_BUTTON_DEFAULT_WIDTH[size],
+      })),
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        width: "narrow" as const,
+        size,
+        class: ICON_BUTTON_NARROW[size],
+      })),
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        width: "wide" as const,
+        size,
+        class: ICON_BUTTON_WIDE[size],
+      })),
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        shape: "square" as const,
+        size,
+        class: ICON_BUTTON_SQUARE[size],
+      })),
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        morph: true as const,
+        size,
+        class: ICON_BUTTON_PRESSED[size],
+      })),
+      ...ICON_BUTTON_SIZES.map((size) => ({
+        morph: true as const,
+        toggle: true as const,
+        selected: true as const,
+        shape: "pill" as const,
+        size,
+        class: ICON_BUTTON_SQUARE[size],
+      })),
       {
-        shape: "square",
-        size: "xs",
-        class: "rounded-(--sys-shape-corner-small)",
-      },
-      {
-        shape: "square",
-        size: "sm",
-        class: "rounded-(--sys-shape-corner-small)",
-      },
-      {
-        shape: "square",
-        size: "default",
-        class: "rounded-(--sys-shape-corner-medium)",
-      },
-      {
-        shape: "square",
-        size: "md",
-        class: "rounded-(--sys-shape-corner-medium)",
-      },
-      {
-        shape: "square",
-        size: "lg",
-        class: "rounded-(--sys-shape-corner-large)",
-      },
-      {
-        shape: "square",
-        size: "xl",
-        class: "rounded-(--sys-shape-corner-large)",
-      },
-      {
-        shape: "square",
-        size: "2xl",
-        class: "rounded-(--sys-shape-corner-extra-large)",
-      },
-      {
-        shape: "square",
-        size: "3xl",
-        class: "rounded-(--sys-shape-corner-extra-large)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "xs",
-        class: "rounded-(--sys-shape-corner-small)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "sm",
-        class: "rounded-(--sys-shape-corner-small)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "default",
-        class: "rounded-(--sys-shape-corner-medium)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "md",
-        class: "rounded-(--sys-shape-corner-medium)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "lg",
-        class: "rounded-(--sys-shape-corner-large)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "xl",
-        class: "rounded-(--sys-shape-corner-large)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "2xl",
-        class: "rounded-(--sys-shape-corner-extra-large)",
-      },
-      {
-        toggle: true,
-        selected: true,
-        shape: "pill",
-        size: "3xl",
-        class: "rounded-(--sys-shape-corner-extra-large)",
-      },
-      {
+        morph: true,
         toggle: true,
         selected: true,
         shape: "square",
@@ -197,9 +186,10 @@ const iconButtonVariants = cva(
     ],
     defaultVariants: {
       variant: "standard",
-      size: "default",
+      size: "sm",
       shape: "pill",
       width: "default",
+      morph: true,
       selected: false,
       toggle: false,
     },
@@ -224,7 +214,7 @@ export type IconButtonProps = Omit<
   "children" | "value" | "defaultValue"
 > &
   VariantProps<typeof iconButtonVariants> & {
-    /** Icon rendered inside the 40dp target. */
+    /** Icon glyph. Sized by `size` (20/24/24/32/40px). */
     icon: ReactNode;
     /** Optional alternate icon swapped in when `toggle` is selected (M3 filled glyph). */
     selectedIcon?: ReactNode;
@@ -262,6 +252,7 @@ export function IconButton({
   size,
   shape,
   width,
+  morph,
   selected,
   icon,
   selectedIcon,
@@ -322,12 +313,16 @@ export function IconButton({
           size,
           shape,
           width,
+          morph,
           selected: isPressed,
           toggle,
         }),
         className,
       )}
-      ref={ref}
+      ref={(node) => {
+        attachRipple(node);
+        assignRef(ref, node);
+      }}
       {...props}
       onClick={(event) => {
         if (softDisabled || loading) {

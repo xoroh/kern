@@ -520,23 +520,23 @@ focus 3 / pressed 3 — identical to kern.
 
 ---
 
-## 21. PulseButton & M3 Expressive Size Ladder (D1022 / D1024)
+## 23. M3 Expressive size ladder and press feedback
 
-### Canonical M3 Expressive Size Ladder (C2)
+Kern ships exactly the five M3 Expressive sizes. There are no in-between steps.
 
-| M3 Expressive Step | Height | Square Corner | Pressed Corner | Kern Size Keys |
-| --- | --- | --- | --- | --- |
-| **XS** | 32dp | 12dp (`corner-medium`) | 8dp (`corner-small`) | `xs` (28dp compact), `sm` (32dp) |
-| **S** | 40dp | 12dp (`corner-medium`) | 8dp (`corner-small`) | `default` (40dp) |
-| **M** | 56dp | 16dp (`corner-large`) | 12dp (`corner-medium`) | `md` (56dp), `xl` (48dpweb/56dp) |
-| **L** | 96dp | 28dp (`corner-extra-large`) | 16dp (`corner-large`) | `lg` (64dp step), `2xl` (96dp) |
-| **XL** | 136dp | 28dp (`corner-extra-large`) | 16dp (`corner-large`) | `3xl` (136dp) |
+| Kern `size` | M3 size | Height | Padding | Icon | Square corner | Pressed corner | Outline |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `xs` | XSmall | 32 | 12 | 20 | 12 (`corner-medium`) | 8 (`corner-small`) | 1 |
+| `sm` (default) | Small | 40 | 16 | 20 | 12 (`corner-medium`) | 8 (`corner-small`) | 1 |
+| `md` | Medium | 56 | 24 | 24 | 16 (`corner-large`) | 12 (`corner-medium`) | 1 |
+| `lg` | Large | 96 | 48 | 32 | 28 (`corner-extra-large`) | 16 (`corner-large`) | 2 |
+| `xl` | XLarge | 136 | 64 | 40 | 28 (`corner-extra-large`) | 16 (`corner-large`) | 3 |
 
-### Shape-Stable Animated Button (`PulseButton`)
+Shapes: `pill` (round, default) and `square`. Icon-only buttons use `IconButton`.
 
-`PulseButton` shares the single `button-shared.ts` style and size engine with `Button` (D1024 C1) and reads spring physics from `@xoroh/kern-tokens` (`BUTTON_SPRING_TOKENS` / `buttonSpringConfig`, D1024 C4).
+Press feedback:
 
-- **Locked Silhouette**: `border-radius` never mutates across rest, hover, active press, or toggle selection (`data-shape-stable="true"`).
-- **Spring Scale Pulse**: Compresses to `0.97` on press via `--sys-motion-spring-fast-spatial` (`stiffness: 1400, damping: 67.3`) and rebounds on release via `--sys-motion-spring-default-spatial` (`stiffness: 700, damping: 47.6`).
-- **Radial State-Layer Bloom**: `[data-slot="pulse-bloom"]` expands from `scale(0.75)` to `scale(1)` with `--sys-motion-spring-fast-effects`.
-- **Kinetic Icon Nudge**: Leading/trailing icons shift `1.5px` and scale `1.08` on active press.
+- **Ripple** (always on): a circle in the content colour at `--sys-state-press` (10%) grows from the press point; keyboard activation ripples from the centre. Hover (8%) and focus (10%) stay on the flat state layer.
+- **Shape morph** (`morph`, default `true`): corners tighten on press and toggles swap round↔square when selected. `morph={false}` keeps the silhouette fixed — classic M3 — while ripple and state layers are unchanged.
+
+Removed as non-M3 (pre-release cleanup): `PulseButton` (scale-on-press), `BloomButton` (radial bloom), `LoadingButton` (use `<Button loading>`), the `rounded` shape, the off-spec 28/44/48px sizes, and `size="icon"`.
