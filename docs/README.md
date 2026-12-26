@@ -2,6 +2,9 @@
 
 Status: current
 
+Start with [agent guidance](../AGENTS.md) and [Kern governance](../GOVERNANCE.md).
+Use [Xoroh public standards](https://github.com/xoroh/xoroh/tree/main/docs/standards) for ecosystem proposals.
+
 Four doc kinds. Don't mix them.
 
 - **Product docs** → `apps/site/` (kern.xoroh.org): component pages, guides,
@@ -98,3 +101,5 @@ New to the repo:
 Building UI with Kern: the package README for the package you need
 (`packages/kern/README.md`), then
 [`platform-parity.md`](platform-parity.md) if you touch both renderers.
+
+[Governance guide](governance-guide.md) · [Skill index](../.agents/skills/README.md)
