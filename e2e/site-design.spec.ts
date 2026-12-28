@@ -92,9 +92,9 @@ test("search still opens, filters, and restores focus", async ({ page }) => {
 for (const path of [
   "/",
   "/docs",
-  "/components/m3/button",
+  "/components/buttons/button",
   "/playground",
-  "/showcase",
+  "/blocks",
 ]) {
   test(`phone layout stays within the viewport: ${path}`, async ({ page }) => {
     const errors: string[] = [];
@@ -131,7 +131,7 @@ test("TOC rail is visible on desktop >=1280px and hidden below", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await visit(page, "/components/m3/button");
+  await visit(page, "/components/buttons/button");
   const tocAside = page.locator("aside.site-toc");
   await expect(tocAside).toBeVisible();
   await expect(
@@ -146,7 +146,7 @@ test("document (not inner main) is the scroll container on docs pages", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await visit(page, "/components/m3/button");
+  await visit(page, "/components/buttons/button");
   const scrollModel = await page.evaluate(() => {
     const main = document.getElementById("main");
     const doc = document.documentElement;

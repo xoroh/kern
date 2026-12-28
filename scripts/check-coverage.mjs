@@ -79,6 +79,10 @@ const NOT_A_COMPONENT = new Map([
     "shared class-name strings for the menu family, not a component",
   ],
   [
+    "button-shared",
+    "shared M3 button geometry, size, and variant helpers imported by the button family modules; deliberately not barrel-exported",
+  ],
+  [
     "presentation",
     "web bindings for the @xoroh/axis presentation models, deliberately NOT barrel-exported (the generated registry treats every barrel export as a component). Surfaces import them directly; presentation.test.tsx exercises them by that direct path.",
   ],
