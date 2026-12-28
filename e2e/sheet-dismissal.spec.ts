@@ -15,11 +15,9 @@
  *     transparent, and the trigger regains focus;
  *   - the same for the close affordance, where the demo provides one.
  *
- * MEASURED, NOT ASSUMED: the live "Right sheet" demo renders
- * `role="dialog"` + `data-slot="sheet-content"` and contains NO close button of
- * its own (verified by DOM inspection before this file was written), so the
- * spec drives Escape rather than inventing a close-button selector. If a future
- * change adds one, the spec should gain a second path — recorded in the report.
+ * MEASURED, NOT ASSUMED: the live "Open sheet" configurator demo renders
+ * `role="dialog"` + `data-slot="sheet-content"` on `/core/sheet` and supports
+ * Escape dismissal.
  */
 import { expect, test } from "@playwright/test";
 import { clickUntil, gotoSettled } from "./support/interactions";
@@ -35,9 +33,9 @@ test.describe("sheet dismissal", () => {
     const sheet = page.getByRole("dialog");
     await clickUntil(
       page,
-      page.getByRole("button", { name: "Right sheet" }).first(),
+      page.getByRole("button", { name: "Open sheet" }).first(),
       sheet,
-      "the right sheet",
+      "the sheet",
     );
     await expect(sheet).toHaveAttribute("data-slot", "sheet-content");
 
@@ -56,9 +54,9 @@ test.describe("sheet dismissal", () => {
   test("Escape dismisses the sheet and it leaves the accessibility tree", async ({
     page,
   }) => {
-    const trigger = page.getByRole("button", { name: "Right sheet" }).first();
+    const trigger = page.getByRole("button", { name: "Open sheet" }).first();
     const sheet = page.getByRole("dialog");
-    await clickUntil(page, trigger, sheet, "the right sheet");
+    await clickUntil(page, trigger, sheet, "the sheet");
 
     await page.keyboard.press("Escape");
 
@@ -69,13 +67,8 @@ test.describe("sheet dismissal", () => {
   });
 
   test("dismissal restores focus to the trigger", async ({ page }) => {
-    const trigger = page.getByRole("button", { name: "Right sheet" }).first();
-    await clickUntil(
-      page,
-      trigger,
-      page.getByRole("dialog"),
-      "the right sheet",
-    );
+    const trigger = page.getByRole("button", { name: "Open sheet" }).first();
+    await clickUntil(page, trigger, page.getByRole("dialog"), "the sheet");
 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
@@ -85,32 +78,22 @@ test.describe("sheet dismissal", () => {
       return { tag: el?.tagName ?? null, text: (el?.textContent ?? "").trim() };
     });
     expect(restored.tag).toBe("BUTTON");
-    expect(restored.text).toContain("Right sheet");
+    expect(restored.text).toContain("Open sheet");
   });
 
   test("a sheet can be reopened after dismissal (no stuck state)", async ({
     page,
   }) => {
-    const trigger = page.getByRole("button", { name: "Right sheet" }).first();
+    const trigger = page.getByRole("button", { name: "Open sheet" }).first();
 
-    await clickUntil(
-      page,
-      trigger,
-      page.getByRole("dialog"),
-      "the right sheet",
-    );
+    await clickUntil(page, trigger, page.getByRole("dialog"), "the sheet");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
 
     // The regression this catches: an exit-animation left mounted, or a
     // `dismissed` flag never reset, so the second open does nothing and the user
     // is left with a control that appears broken.
-    await clickUntil(
-      page,
-      trigger,
-      page.getByRole("dialog"),
-      "the right sheet",
-    );
+    await clickUntil(page, trigger, page.getByRole("dialog"), "the sheet");
     await expect(page.locator('[data-slot="sheet-content"]')).toHaveCount(1);
   });
 });

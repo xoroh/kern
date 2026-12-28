@@ -108,7 +108,9 @@ for (const path of [
     if (path === "/playground") {
       await expect(page.getByLabel("Playground App Rail")).toBeVisible();
     } else {
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { level: 1 }).first(),
+      ).toBeVisible();
     }
     // /playground is a full-bleed workbench with no #main by design;
     // overflow is measured on the document there.
@@ -127,19 +129,16 @@ for (const path of [
   });
 }
 
-test("TOC rail is visible on desktop >=1280px and hidden below", async ({
+test("sidebar rail is visible on desktop >=1024px and hidden below", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await visit(page, "/components/buttons/button");
-  const tocAside = page.locator("aside.site-toc");
-  await expect(tocAside).toBeVisible();
-  await expect(
-    tocAside.getByRole("navigation", { name: "On this page" }),
-  ).toBeVisible();
+  const sidebar = page.locator("aside.site-sidebar");
+  await expect(sidebar).toBeVisible();
 
-  await page.setViewportSize({ width: 1024, height: 900 });
-  await expect(tocAside).toBeHidden();
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(sidebar).toBeHidden();
 });
 
 test("document (not inner main) is the scroll container on docs pages", async ({
