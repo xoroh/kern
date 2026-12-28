@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
-import type { LoadingIndicatorStyle } from "@xoroh/kern-m3";
+import type { LoadingIndicatorStyle } from "@xoroh/kern-tokens";
 import type { VariantProps } from "class-variance-authority";
 import {
   type ComponentPropsWithRef,

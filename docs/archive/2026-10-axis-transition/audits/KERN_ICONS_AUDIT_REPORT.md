@@ -39,8 +39,8 @@ This comprehensive audit of `@xoroh/kern-icons` evaluates the package architectu
 
 ### Package Scope
 The audit examined:
-- Root package: [`packages/kern-icons`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons)
-- Downstream monorepo consumers: [`packages/kern`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern), [`packages/kern-native`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native), [`packages/kern-contracts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-contracts), [`packages/mcp`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/mcp), and [`apps/site`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/apps/site).
+- Root package: [`packages/kern-icons`](packages/kern-icons)
+- Downstream monorepo consumers: [`packages/kern`](packages/kern), [`packages/kern-native`](packages/kern-native), [`packages/kern-contracts`](packages/kern-contracts), [`packages/mcp`](packages/mcp), and [`apps/site`](apps/site).
 
 ---
 
@@ -76,8 +76,8 @@ The audit examined:
 
 ### Public Entry Points
 Consumers can only import from the root package specifier `@xoroh/kern-icons`:
-- Web runtime resolves to `./dist/index.js` (compiled from [`src/index.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/src/index.ts)).
-- React Native bundlers (Metro / Expo) match the `"react-native"` export condition and resolve to `./dist/index.native.js` (compiled from [`src/index.native.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/src/index.native.ts)).
+- Web runtime resolves to `./dist/index.js` (compiled from [`src/index.ts`](packages/kern-icons/src/index.ts)).
+- React Native bundlers (Metro / Expo) match the `"react-native"` export condition and resolve to `./dist/index.native.js` (compiled from [`src/index.native.ts`](packages/kern-icons/src/index.native.ts)).
 
 ### Core Exported Symbols
 - **Components & Hooks**: `Icon` (web and native variants), `useIcon`.
@@ -200,7 +200,7 @@ export function Icon({ name, set, filled, size, color, title, testID, ...rest }:
 ## 6. Design-System and Component Integration
 
 ### Architectural Decoupling: "Slots First, Kit Second"
-As verified in [`packages/kern`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern) and [`packages/kern-native`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native):
+As verified in [`packages/kern`](packages/kern) and [`packages/kern-native`](packages/kern-native):
 - **Core Components Do Not Depend on `@xoroh/kern-icons`**:
   Components like `Button`, `IconButton`, `Chip`, `SearchBar`, `TopAppBar`, and `NavigationBar` accept an `icon?: ReactNode` or `children?: ReactNode` slot.
 - This adheres strictly to ADR-002: components do not enforce a specific icon package. Application authors can use Lucide, FontAwesome, or `@xoroh/kern-icons` interchangeably.
@@ -230,7 +230,7 @@ As verified in [`packages/kern`](file:///home/novexo/Desktop/Business/xoroh-mono
 - **CI Disconnect**: As detailed in Section 9, `tools/check.ts` does **not** run `toCanonical` when checking consumers.
 
 ### 2. Semantic Aliases Casing
-In [`src/core/semantic.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/src/core/semantic.ts):
+In [`src/core/semantic.ts`](packages/kern-icons/src/core/semantic.ts):
 - Most aliases are single words (`menu`, `close`, `back`, `forward`, `search`, `settings`).
 - Two aliases use `camelCase`: `chevronRight` and `chevronLeft`.
 - This is inconsistent with the rest of the kebab-case iconography (`chevron-right`, `chevron-left`).
@@ -249,7 +249,7 @@ Because `MaterialSymbolsName` contains 3,912 names, developer IDE autocomplete s
   - `THIRD_PARTY/Apache-2.0.txt`: Contains complete Apache-2.0 license text.
   - `THIRD_PARTY/NOTICE`: Correctly attributes Google Material Symbols Authors (2022) and the `@material-symbols/svg-400@0.47.2` extraction package.
 - **Distribution Inclusion**:
-  [`package.json`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/package.json) specifies:
+  [`package.json`](packages/kern-icons/package.json) specifies:
   `"files": ["dist", "THIRD_PARTY", "README.md", "LICENSE"]`.
   `npm pack --dry-run` verified that `THIRD_PARTY/Apache-2.0.txt` and `THIRD_PARTY/NOTICE` are packed into the release tarball.
 - **Validation Test**: `src/distribution.test.ts` programmatically asserts the presence, non-zero size, and content of `THIRD_PARTY/Apache-2.0.txt` and `THIRD_PARTY/NOTICE`.
@@ -269,7 +269,7 @@ Running `bun run --filter @xoroh/kern-icons test` executed:
   5. `src/distribution.test.ts`: License and attribution verification.
 
 ### CI Standards Gate (`bun run icons:check`)
-Running `bun run icons:check` executes [`packages/kern-icons/tools/check.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/tools/check.ts):
+Running `bun run icons:check` executes [`packages/kern-icons/tools/check.ts`](packages/kern-icons/tools/check.ts):
 ```
 $ bun packages/kern-icons/tools/check.ts
 [icons] svg standards ok
@@ -395,7 +395,7 @@ flowchart TD
 ## 13. Suggested Migration Plan
 
 ### Step 1: Fix CI Verification & Curate Missing Icon (Immediate)
-1. In [`packages/kern-icons/tools/check.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/tools/check.ts), update `collectReferencedNames` to normalize checked names to canonical kebab-case:
+1. In [`packages/kern-icons/tools/check.ts`](packages/kern-icons/tools/check.ts), update `collectReferencedNames` to normalize checked names to canonical kebab-case:
    ```ts
    const canonical = (aliasToGlyph.get(name) ?? name).replace(/_/g, "-");
    if (allowlist.has(canonical)) {
@@ -409,7 +409,7 @@ flowchart TD
 4. Update `apps/site/src/domains/playground/playground.tsx` to use canonical names (`desktop-windows`, `check-circle`, `crop-square`).
 
 ### Step 2: Native Accessibility & Testing Hardening
-1. In [`packages/kern-icons/src/render/Icon.native.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-icons/src/render/Icon.native.tsx), add:
+1. In [`packages/kern-icons/src/render/Icon.native.tsx`](packages/kern-icons/src/render/Icon.native.tsx), add:
    ```tsx
    accessible={Boolean(title)}
    accessibilityRole={title ? "image" : undefined}

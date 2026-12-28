@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import {
   aliasStage,
   assertSingleRoleTable,
@@ -15,8 +16,7 @@ import {
   themeIds,
   tokens,
   varName,
-} from "@xoroh/kern-tokens";
-import { describe, expect, it } from "vitest";
+} from "./index";
 import { themes } from "./themes";
 
 describe("pipeline stages", () => {

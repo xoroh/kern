@@ -51,7 +51,6 @@ const FIRST_PARTY = [
   // nowhere near the omission.
   { dir: "packages/kern", pkg: "kern" },
   { dir: "packages/kern-tokens", pkg: "kern-tokens" },
-  { dir: "packages/kern-m3", pkg: "kern-m3" },
   { dir: "packages/kern-native", pkg: "kern-native" },
   { dir: "packages/kern-icons", pkg: "kern-icons" },
   { dir: "packages/mcp", pkg: "kern-mcp" },

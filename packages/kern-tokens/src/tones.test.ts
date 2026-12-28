@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import {
   assertCompleteScheme,
   avatarToneFor,
@@ -24,8 +25,7 @@ import {
   TONE_ROLES,
   toneClass,
   userToneFor,
-} from "@xoroh/kern-tokens";
-import { describe, expect, it } from "vitest";
+} from "./index";
 
 const light = resolveTheme("light");
 const dark = resolveTheme("dark");

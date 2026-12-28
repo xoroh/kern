@@ -67,7 +67,6 @@
     "@xoroh/axis": "^0.1.2",
     "@xoroh/kern-tokens": "^0.0.0",
     "react-native-svg": "15",
-    "@xoroh/kern-m3": "^0.0.0",
     "@xoroh/kern-icons": "^0.0.0"
   },
   "devDependencies": {
@@ -88,7 +87,6 @@
     "tsup": "^8.5.1",
     "typescript": "5.9.3",
     "vitest": "^5.0.2",
-    "@xoroh/kern-m3": "workspace:*",
     "@xoroh/kern-icons": "workspace:*"
   }
 }

@@ -37,7 +37,6 @@ const ROOT = join(HERE, "..");
 const PACKAGES = [
   "packages/kern",
   "packages/kern-tokens",
-  "packages/kern-m3",
   "packages/kern-native",
   "packages/kern-icons",
   "packages/kern-contracts",

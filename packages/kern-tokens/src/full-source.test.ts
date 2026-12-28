@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import {
   componentsToHex,
   fromDtcg,
@@ -6,8 +7,7 @@ import {
   toDtcg,
   tokens,
   validateDtcg,
-} from "@xoroh/kern-tokens";
-import { describe, expect, test } from "vitest";
+} from "./index";
 
 /**
  * Full-source interchange proof (KERN-019/020) — the REAL tokens.json and the

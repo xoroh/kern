@@ -1,20 +1,13 @@
 /**
- * The `material-3` preset manifest — Material Design 3 as data, not as the
- * architecture. Built from the canonical role tables (`themes/material-3.json`)
- * so this file introduces no second value source: the tables stay canonical
- * until the ref/sys split (P2 batch 2b) moves them.
+ * The Material Design 3 preset manifest and contrast policy, built directly
+ * into `@xoroh/kern-tokens` (ADR-022). Built from the canonical role tables
+ * (`themes/material-3.json`) so this file introduces no second value source.
  */
 
-import {
-  type ContrastPair,
-  type ContrastPolicy,
-  type ContrastWaiver,
-  definePreset,
-  type PresetManifest,
-  registerPreset,
-  type ThemeOverrides,
-} from "@xoroh/kern-tokens";
+import type { ContrastPair, ContrastPolicy, ContrastWaiver } from "./contrast";
 import { FIXED_ACCENT_FAMILIES } from "./kern-roles";
+import { definePreset, type PresetManifest } from "./preset";
+import type { PresetTables, ThemeOverrides } from "./resolve";
 import brand from "./themes/brand.json";
 import compact from "./themes/compact.json";
 import demo from "./themes/demo.json";
@@ -227,7 +220,7 @@ export const MATERIAL_3_POLICY: ContrastPolicy = {
  */
 export function material3PresetRegistrations(): Array<{
   id: string;
-  tables: Parameters<typeof registerPreset>[1];
+  tables: PresetTables;
 }> {
   return [
     {
@@ -260,22 +253,4 @@ export function material3PresetRegistrations(): Array<{
       },
     })),
   ];
-}
-
-/**
- * Register the material-3 base tables, the four override presets and the M3
- * contrast policy with the universal resolver. THE one registration entry
- * point for this system — importing `@xoroh/kern-m3` registers nothing
- * (decision 010: no system is the implicit global default; a renderer that
- * registered on import would choose the system for every app that imports
- * it). Applications call this once at entry, before anything resolves an
- * M3 theme id; an unregistered id fails loud at resolve time.
- *
- * Idempotent: the resolver stores presets in a map, so a double call
- * overwrites with identical tables.
- */
-export function registerM3(): void {
-  for (const { id, tables } of material3PresetRegistrations()) {
-    registerPreset(id, tables);
-  }
 }

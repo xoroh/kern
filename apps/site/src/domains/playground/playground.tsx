@@ -26,7 +26,6 @@ import {
   Tabs,
 } from "@xoroh/kern";
 import { Icon } from "@xoroh/kern-icons";
-import catalogJson from "@xoroh/kern-m3/themes/index.json";
 import {
   type CustomTheme,
   getVariant,
@@ -39,6 +38,7 @@ import {
   themeIds,
   varName,
 } from "@xoroh/kern-tokens";
+import catalogJson from "@xoroh/kern-tokens/themes/index.json";
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { CopyButton } from "../../showcase/copy-button";

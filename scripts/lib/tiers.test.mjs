@@ -13,7 +13,6 @@ import {
 import {
   applyOverrides,
   effectiveExportTier,
-  fileComponentExports,
   fileRelativeImports,
   isFoundation,
   loadTierData,

@@ -313,7 +313,7 @@ export function effectiveExportTier(
 export function resolveExportFile(data, platform, exportName, preferredPath) {
   const preferred = `${platform}:${preferredPath}`;
   const entry = data.get(preferred);
-  if (entry && entry.componentExports.includes(exportName)) return preferred;
+  if (entry?.componentExports.includes(exportName)) return preferred;
   for (const [key, candidate] of data) {
     if (
       candidate.platform === platform &&

@@ -1,12 +1,8 @@
 // "@xoroh/kern-native" entry — React Native implementation.
 // StyleSheet + Kern tokens. No styling dependencies.
 
-// Registers NOTHING with the theme resolver (decision 010): a renderer must
-// not choose a design system for the app that imports it. Apps that want M3
-// call `registerM3()` from `@xoroh/kern-m3` once at entry; an unregistered
-// theme id fails loud at resolve time. (Native resolves themes lazily —
-// `defaultScheme()` — precisely so this entry is importable before that
-// call.)
+// "@xoroh/kern-native" — Material Design 3 React Native components and theme runtime.
+// Material 3 tokens and presets ship built into @xoroh/kern-tokens (ADR-022).
 
 export type {
   NativeAccordionProps,

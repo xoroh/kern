@@ -11,7 +11,6 @@ import {
 } from "@xoroh/kern-tokens";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-export { themeFromSeed } from "@xoroh/kern-m3";
 export type {
   ColorRole,
   Contrast,
@@ -34,6 +33,7 @@ export {
   resolveThemeDetails,
   shapeVarName,
   springConfig,
+  themeFromSeed,
   themeIds,
   varName,
 } from "@xoroh/kern-tokens";

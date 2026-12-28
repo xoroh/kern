@@ -63,9 +63,9 @@ const tokensBase = readJson("packages/kern-tokens/src/tokens.json");
 const THEME_IDS = ["material-3", "sharp", "brand", "compact"];
 const tokenThemes = {};
 for (const id of THEME_IDS) {
-  tokenThemes[id] = readJson(`packages/kern-m3/src/themes/${id}.json`);
+  tokenThemes[id] = readJson(`packages/kern-tokens/src/themes/${id}.json`);
 }
-const themesCatalog = readJson("packages/kern-m3/src/themes/index.json");
+const themesCatalog = readJson("packages/kern-tokens/src/themes/index.json");
 const dtcg = readJson("packages/kern-tokens/src/dtcg.json");
 
 // --- blocks: the same rows `list_blocks` parsed at runtime ----------------

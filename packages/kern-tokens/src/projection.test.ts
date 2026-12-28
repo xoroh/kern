@@ -1,11 +1,11 @@
+import { describe, expect, test } from "vitest";
 import {
   componentsToHex,
   fromDtcg,
   resolveThemeDetails,
   toDtcg,
   tokens,
-} from "@xoroh/kern-tokens";
-import { describe, expect, test } from "vitest";
+} from "./index";
 
 /**
  * Projection proof (KERN-022) — every published artifact traces to the graph.

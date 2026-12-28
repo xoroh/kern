@@ -37,13 +37,12 @@ const src = readFileSync(join(ROOT, "packages/mcp/src/manifest.ts"), "utf8");
 // the same reason — demanding `}` after `status` parses zero rows.
 const rows = [
   ...src.matchAll(
-    /\{\s*name:\s*"([^"]+)",\s*export:\s*"([^"]+)",\s*platform:\s*"(web|native)",\s*system:\s*"([^"]+)",\s*entrypoint:\s*"([^"]+)",\s*path:\s*"([^"]+)",\s*status:\s*"(real|stub)"(?:\s*,\s*tier:\s*"[^"]+",\s*builtFrom:\s*\[[^\]]*\],\s*usedBy:\s*\[[^\]]*\],?)?\s*\}/gs,
+    /\{\s*name:\s*"([^"]+)",\s*export:\s*"([^"]+)",\s*platform:\s*"(web|native)",\s*entrypoint:\s*"([^"]+)",\s*path:\s*"([^"]+)",\s*status:\s*"(real|stub)"(?:\s*,\s*tier:\s*"[^"]+",\s*builtFrom:\s*\[[^\]]*\],\s*usedBy:\s*\[[^\]]*\],?)?\s*\}/gs,
   ),
-].map(([, name, exportName, platform, system, entrypoint, path, status]) => ({
+].map(([, name, exportName, platform, entrypoint, path, status]) => ({
   name,
   exportName,
   platform,
-  system,
   entrypoint,
   path,
   status,

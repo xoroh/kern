@@ -9,7 +9,6 @@
       "type": "object",
       "required": [
         "schemaVersion",
-        "designSystem",
         "renderer",
         "name",
         "export",
@@ -23,10 +22,6 @@
         "schemaVersion": {
           "type": "string",
           "minLength": 1
-        },
-        "designSystem": {
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "renderer": {
           "enum": ["web", "native"]
@@ -142,7 +137,6 @@
       "type": "object",
       "required": [
         "schemaVersion",
-        "designSystem",
         "name",
         "title",
         "description",
@@ -156,10 +150,6 @@
         "schemaVersion": {
           "type": "string",
           "minLength": 1
-        },
-        "designSystem": {
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "name": {
           "type": "string",

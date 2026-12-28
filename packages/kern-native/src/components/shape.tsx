@@ -1,5 +1,5 @@
-import { FEEDBACK_SIZE_DP, type FeedbackShapeKind } from "@xoroh/kern-m3";
 import type { ResolvedTheme } from "@xoroh/kern-tokens";
+import { FEEDBACK_SIZE_DP, type FeedbackShapeKind } from "@xoroh/kern-tokens";
 import {
   type StyleProp,
   View,

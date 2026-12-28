@@ -94,16 +94,11 @@ import {
   registerFeedbackVariant,
   resolveFeedbackVariant,
   themes,
-} from "@xoroh/kern-m3";
+} from "@xoroh/kern-tokens";
 // react-test-renderer ships without type declarations in this workspace.
 // @ts-expect-error — untyped package.
 import { create as createTree } from "react-test-renderer";
-import {
-  arcRotations,
-  barStyles,
-  CircularProgress,
-  ringStyles,
-} from "./circular-progress";
+import { arcRotations, barStyles, CircularProgress } from "./circular-progress";
 import { LinearProgress, linearProgressStyles } from "./linear-progress";
 import { Shape, shapeStyles } from "./shape";
 

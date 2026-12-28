@@ -1,5 +1,5 @@
-import { resolveThemeDetails } from "@xoroh/kern-tokens";
 import { describe, expect, it } from "vitest";
+import { resolveThemeDetails } from "./index";
 import { KERN_EXTRA_ROLES } from "./kern-roles";
 
 /**

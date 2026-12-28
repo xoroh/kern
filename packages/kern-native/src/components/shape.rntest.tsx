@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { FEEDBACK_SIZE_DP } from "@xoroh/kern-m3";
+import { FEEDBACK_SIZE_DP } from "@xoroh/kern-tokens";
 import { defaultScheme } from "../theme";
 import { Shape, shapeStyles } from "./shape";
 

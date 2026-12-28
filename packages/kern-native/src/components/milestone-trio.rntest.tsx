@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { BRAND_TRIO } from "@xoroh/kern-m3";
+import { BRAND_TRIO } from "@xoroh/kern-tokens";
 import { defaultScheme } from "../theme";
 import { MilestoneTrio, milestoneStepStyles } from "./milestone-trio";
 

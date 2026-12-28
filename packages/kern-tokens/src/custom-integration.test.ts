@@ -1,9 +1,5 @@
-import {
-  type CustomTheme,
-  contrastRatio,
-  resolveThemeDetails,
-} from "@xoroh/kern-tokens";
 import { describe, expect, test } from "vitest";
+import { type CustomTheme, contrastRatio, resolveThemeDetails } from "./index";
 import { themeFromSeed } from "./seed-theme";
 
 /**

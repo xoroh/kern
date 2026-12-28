@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { expressiveShapePath } from "@xoroh/kern-m3";
+import { expressiveShapePath } from "@xoroh/kern-tokens";
 import { defaultScheme } from "../theme";
 import { ExpressiveShape, ShapeArt, shapeArtStyles } from "./shape-art";
 

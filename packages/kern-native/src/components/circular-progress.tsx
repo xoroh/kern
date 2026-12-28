@@ -1,3 +1,4 @@
+import type { ResolvedTheme } from "@xoroh/kern-tokens";
 import {
   arcRotations,
   FEEDBACK_SIZE_DP,
@@ -7,8 +8,7 @@ import {
   isLoadingStyleRendered,
   type LoadingIndicatorStyle,
   resolveFeedbackVariant,
-} from "@xoroh/kern-m3";
-import type { ResolvedTheme } from "@xoroh/kern-tokens";
+} from "@xoroh/kern-tokens";
 import { useEffect, useRef } from "react";
 import {
   Animated,

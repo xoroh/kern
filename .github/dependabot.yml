@@ -1,12 +1,12 @@
 version: 2
 updates:
-  # Workspace package.json + bun.lock version ranges (bun.lock is not npm's
-  # lockfile, so dependabot updates the manifests and we re-lock with
-  # `bun install` when a PR lands).
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
+    target-branch: main
     schedule:
       interval: weekly
+      day: monday
+      time: "04:00"
     open-pull-requests-limit: 10
     labels:
       - dependencies
@@ -26,11 +26,22 @@ updates:
         patterns:
           - "@types/*"
           - "typescript*"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: main
     schedule:
       interval: weekly
+      day: monday
+      time: "04:00"
     open-pull-requests-limit: 5
     labels:
       - dependencies
+    groups:
+      github-actions:
+        patterns:
+          - "*"

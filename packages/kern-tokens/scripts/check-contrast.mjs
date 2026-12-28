@@ -9,31 +9,37 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  MATERIAL_3_POLICY,
-  textRolePairs,
-  uiRolePairs,
-} from "../../kern-m3/src/material-3.ts";
-import {
   activeWaivers,
   contrastIssues,
   orphanedRoles,
 } from "../src/contrast.ts";
+import {
+  MATERIAL_3_POLICY,
+  textRolePairs,
+  uiRolePairs,
+} from "../src/material-3.ts";
 
 const ROOT = new URL("../../..", import.meta.url).pathname;
 const M3 = JSON.parse(
   readFileSync(
-    join(ROOT, "packages/kern-m3/src/themes/material-3.json"),
+    join(ROOT, "packages/kern-tokens/src/themes/material-3.json"),
     "utf8",
   ),
 );
 const SHARP = JSON.parse(
-  readFileSync(join(ROOT, "packages/kern-m3/src/themes/sharp.json"), "utf8"),
+  readFileSync(
+    join(ROOT, "packages/kern-tokens/src/themes/sharp.json"),
+    "utf8",
+  ),
 );
 const BRAND = JSON.parse(
-  readFileSync(join(ROOT, "packages/kern-m3/src/themes/brand.json"), "utf8"),
+  readFileSync(
+    join(ROOT, "packages/kern-tokens/src/themes/brand.json"),
+    "utf8",
+  ),
 );
 const DEMO = JSON.parse(
-  readFileSync(join(ROOT, "packages/kern-m3/src/themes/demo.json"), "utf8"),
+  readFileSync(join(ROOT, "packages/kern-tokens/src/themes/demo.json"), "utf8"),
 );
 const TOKENS = JSON.parse(
   readFileSync(join(ROOT, "packages/kern-tokens/src/tokens.json"), "utf8"),

@@ -87,6 +87,12 @@ const EXEMPT = new Map([
       "longer tracked. The marker is documentation about another file; this " +
       "file is not an artifact.",
   ],
+  [
+    ".agents/skills/README.md",
+    "Generated and checked by tools/check-guidance.py (verified in " +
+      ".github/workflows/repository-guidance.yml), independent of the Bun " +
+      "design-system build generators.",
+  ],
 ]);
 
 /** Every TRACKED file in the repo, repo-relative, POSIX-separated. */

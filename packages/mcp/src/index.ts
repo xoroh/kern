@@ -3,7 +3,6 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import {
-  DEFAULT_SYSTEM,
   designAudit,
   getBlock,
   getComponent,
@@ -33,7 +32,7 @@ function text(payload: unknown) {
 
 server.tool(
   "list_components",
-  "List Kern UI components with build status. Filter by platform, tier (core primitives vs composites) and design system.",
+  "List Kern UI Material 3 components with build status. Filter by platform and tier (core primitives vs composites).",
   {
     platform: z
       .enum(["web", "native"])
@@ -43,16 +42,11 @@ server.tool(
       .enum(["core", "component"])
       .optional()
       .describe("IA tier: core M3 primitives or composites built from them"),
-    system: z
-      .string()
-      .default(DEFAULT_SYSTEM)
-      .describe("design system id (kern-m3, the only current system)"),
   },
-  async ({ platform, system, tier }) => {
+  async ({ platform, tier }) => {
     return text(
       await listComponents(
         platform as Platform | undefined,
-        system ?? DEFAULT_SYSTEM,
         tier as "core" | "component" | undefined,
       ),
     );
@@ -65,19 +59,9 @@ server.tool(
   {
     name: z.string().describe("kebab-case component name, e.g. button"),
     platform: z.enum(["web", "native"]).default("web"),
-    system: z
-      .string()
-      .default(DEFAULT_SYSTEM)
-      .describe("design system id (kern-m3, the only current system)"),
   },
-  async ({ name, platform, system }) => {
-    return text(
-      await getComponent(
-        name,
-        (platform ?? "web") as Platform,
-        system ?? DEFAULT_SYSTEM,
-      ),
-    );
+  async ({ name, platform }) => {
+    return text(await getComponent(name, (platform ?? "web") as Platform));
   },
 );
 
@@ -159,19 +143,9 @@ server.tool(
   {
     name: z.string().describe("kebab-case component name, e.g. button"),
     platform: z.enum(["web", "native"]).default("web"),
-    system: z
-      .string()
-      .default(DEFAULT_SYSTEM)
-      .describe("design system id (kern-m3, the only current system)"),
   },
-  async ({ name, platform, system }) => {
-    return text(
-      await installPlan(
-        name,
-        (platform ?? "web") as Platform,
-        system ?? DEFAULT_SYSTEM,
-      ),
-    );
+  async ({ name, platform }) => {
+    return text(await installPlan(name, (platform ?? "web") as Platform));
   },
 );
 

@@ -1,7 +1,7 @@
 {
   "name": "@xoroh/kern-tokens",
   "version": "0.0.0",
-  "description": "Kern design tokens and themes: colour roles, type, shape, elevation, motion.",
+  "description": "Kern Material Design 3 tokens, themes, presets, and contrast policy: colour roles, type, shape, elevation, motion.",
   "license": "MIT",
   "author": "Xoroh",
   "repository": {
@@ -31,6 +31,7 @@
     "src/motion.css",
     "src/tones.css",
     "src/tailwind.css",
+    "src/themes/*.json",
     "README.md",
     "LICENSE"
   ],
@@ -67,7 +68,9 @@
     "./comp-tokens": "./src/comp-tokens.css",
     "./motion": "./src/motion.css",
     "./tones": "./src/tones.css",
-    "./tailwind": "./src/tailwind.css"
+    "./tailwind": "./src/tailwind.css",
+    "./themes/*": "./src/themes/*",
+    "./package.json": "./package.json"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",

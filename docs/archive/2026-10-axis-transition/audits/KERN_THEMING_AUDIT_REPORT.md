@@ -36,13 +36,13 @@ The 0.1.0 Preview naming migration renamed `themes/kern.json` to `themes/materia
 
 | File | Status | Verification Detail |
 | :--- | :--- | :--- |
-| [`packages/kern-tokens/src/resolve.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-tokens/src/resolve.ts) | **Verified Complete** | Line 15 imports `./themes/material-3.json`. `loadPreset()` correctly resolves `"material-3"`. |
-| [`packages/kern-tokens/src/tokens.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-tokens/src/tokens.ts) | **Verified Complete** | Line 8 imports `./themes/material-3.json`. Default export `material3` configured correctly. |
-| [`packages/kern-tokens/src/material-3.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-tokens/src/material-3.ts) | **Verified Complete** | New file created. Exports typed `material3Theme` importing `./themes/material-3.json`. |
+| [`packages/kern-tokens/src/resolve.ts`](packages/kern-tokens/src/resolve.ts) | **Verified Complete** | Line 15 imports `./themes/material-3.json`. `loadPreset()` correctly resolves `"material-3"`. |
+| [`packages/kern-tokens/src/tokens.ts`](packages/kern-tokens/src/tokens.ts) | **Verified Complete** | Line 8 imports `./themes/material-3.json`. Default export `material3` configured correctly. |
+| [`packages/kern-tokens/src/material-3.ts`](packages/kern-tokens/src/material-3.ts) | **Verified Complete** | New file created. Exports typed `material3Theme` importing `./themes/material-3.json`. |
 
 ### Residual Stale References & Failures
 Because the authorization was strictly limited to those three files, stale references to `./themes/kern.json` remain in test and script files:
-1. **Failing Test**: [`packages/kern-tokens/src/tokens-css.test.ts`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-tokens/src/tokens-css.test.ts#L5)
+1. **Failing Test**: [`packages/kern-tokens/src/tokens-css.test.ts`](packages/kern-tokens/src/tokens-css.test.ts#L5)
    - Still imports `./themes/kern.json`.
    - Results in `vitest` failure: `Cannot find module './themes/kern.json'`.
    - Results in `tsc --noEmit` build error: `TS2307: Cannot find module './themes/kern.json'`.
@@ -60,8 +60,8 @@ Because the authorization was strictly limited to those three files, stale refer
 ## 3. Component Independence Findings: Web vs Native
 
 We audited representative component implementations across buttons, inputs, dialogs, cards, chips, and switches:
-- Web: [`packages/kern/src/components/button.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern/src/components/button.tsx), [`input.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern/src/components/input.tsx), [`dialog.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern/src/components/dialog.tsx), [`chip.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern/src/components/chip.tsx), [`switch.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern/src/components/switch.tsx)
-- Native: [`packages/kern-native/src/components/button.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native/src/components/button.tsx), [`chip.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native/src/components/chip.tsx), [`dialog.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native/src/components/dialog.tsx), [`switch.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native/src/components/switch.tsx)
+- Web: [`packages/kern/src/components/button.tsx`](src/components/button.tsx), [`input.tsx`](src/components/input.tsx), [`dialog.tsx`](src/components/dialog.tsx), [`chip.tsx`](src/components/chip.tsx), [`switch.tsx`](src/components/switch.tsx)
+- Native: [`packages/kern-native/src/components/button.tsx`](packages/kern-native/src/components/button.tsx), [`chip.tsx`](packages/kern-native/src/components/chip.tsx), [`dialog.tsx`](packages/kern-native/src/components/dialog.tsx), [`switch.tsx`](packages/kern-native/src/components/switch.tsx)
 
 ### Web (`@xoroh/kern`)
 
@@ -272,7 +272,7 @@ flowchart LR
 
 ### Stage 3: Decouple `@xoroh/kern-native` Components
 - **Scope**:
-  - Centralize theme access in [`packages/kern-native/src/theme.tsx`](file:///home/novexo/Desktop/Business/xoroh-monorepo/kern/packages/kern-native/src/theme.tsx).
+  - Centralize theme access in [`packages/kern-native/src/theme.tsx`](packages/kern-native/src/theme.tsx).
   - Update native components to use `useKernScheme()` backed by the static pre-resolved scheme rather than calling `resolveThemeDetails()` on module evaluation.
   - Keep `<KernThemeProvider>` for optional scheme overrides.
 - **Validation Gate 3**:

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import tokens from "@xoroh/kern-tokens/tokens.json";
 import { describe, expect, it } from "vitest";
 import m3 from "./themes/material-3.json";
+import tokens from "./tokens.json";
 
 const THEME_DIR = dirname(fileURLToPath(import.meta.url));
 const css = readFileSync(

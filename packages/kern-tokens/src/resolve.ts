@@ -1,4 +1,5 @@
 import { type ContrastPolicy, contrastIssues } from "./contrast";
+import { material3PresetRegistrations } from "./material-3";
 
 export type Mode = "light" | "dark";
 export type Contrast = "standard" | "medium" | "high";
@@ -78,6 +79,18 @@ export type PresetTables = {
 
 const presets = new Map<string, PresetTables>();
 
+let builtinsLoaded = false;
+
+function ensureBuiltins(): void {
+  if (builtinsLoaded) return;
+  builtinsLoaded = true;
+  for (const { id, tables } of material3PresetRegistrations()) {
+    if (!presets.has(id)) {
+      presets.set(id, tables);
+    }
+  }
+}
+
 const COMP_KEY_RE = /^[a-z][a-z0-9-]{1,48}$/;
 const COMP_VALUE_RE = /^(\d+(\.\d+)?px|\d+(\.\d+)?rem)$/;
 
@@ -111,6 +124,7 @@ function assertCompTable(comp: CompTable | undefined, where: string): void {
  * not deep inside a render.
  */
 export function registerPreset(id: string, tables: PresetTables): void {
+  ensureBuiltins();
   if (!/^[a-z][a-z0-9-]{1,31}$/.test(id)) {
     throw new Error(`Invalid preset id: ${id}`);
   }
@@ -138,10 +152,12 @@ export function registerPreset(id: string, tables: PresetTables): void {
 
 /** Every registered preset id, in registration order. */
 export function themeIds(): string[] {
+  ensureBuiltins();
   return [...presets.keys()];
 }
 
 function baseTables(id: string): PresetTables {
+  ensureBuiltins();
   const record = presets.get(id);
   if (record === undefined) {
     throw new Error(
@@ -156,6 +172,7 @@ function baseTables(id: string): PresetTables {
 }
 
 function overridesFor(selection: ThemeSelection): ThemeOverrides {
+  ensureBuiltins();
   if (typeof selection !== "string") return selection.overrides;
   const record = presets.get(selection);
   if (record === undefined) {
@@ -241,6 +258,7 @@ function resolveBase(id: string): {
   comp: Record<string, string>;
   contrast: Record<string, Partial<Record<string, string>>>;
 } {
+  ensureBuiltins();
   const seen: string[] = [];
   let current: string | undefined = id;
   while (current !== undefined) {
@@ -273,11 +291,8 @@ function resolveBase(id: string): {
 export function resolveThemeDetails(
   mode: Mode = "light",
   contrast: Contrast = "standard",
-  // Default preset id, resolved through the registry like any other id: with
-  // no preset registered under this id the call fails loud listing what is
-  // registered. The id itself is owned by the `@xoroh/kern-m3`
-  // registration, not by this module — custom systems resolve by passing
-  // their own registered id (or a validated CustomTheme) explicitly.
+  // Defaults to the built-in Material 3 preset (ADR-022). Custom themes and
+  // named M3 presets resolve through the same map.
   variant: ThemeSelection = "material-3",
 ): ResolvedTheme {
   const base = resolveBase(

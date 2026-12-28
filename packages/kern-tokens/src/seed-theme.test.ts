@@ -1,5 +1,5 @@
-import { contrastIssues, resolveThemeDetails } from "@xoroh/kern-tokens";
 import { describe, expect, it } from "vitest";
+import { contrastIssues, resolveThemeDetails } from "./index";
 import { M3_ROLES } from "./kern-roles";
 import { MATERIAL_3_POLICY } from "./material-3";
 import { themeFromSeed } from "./seed-theme";

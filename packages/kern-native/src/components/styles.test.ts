@@ -5,7 +5,7 @@ vi.mock(
   async () => await import("../../test-doubles/react-native"),
 );
 
-import { themes } from "@xoroh/kern-m3";
+import { themes } from "@xoroh/kern-tokens";
 import { defaultScheme } from "../theme";
 import { badgeStyles } from "./badge";
 import { cardStyles } from "./card";

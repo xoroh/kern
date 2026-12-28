@@ -66,7 +66,7 @@ Per-package detail lives in each package's README.
 | `@xoroh/kern-native` | `packages/kern-native` | React Native components (StyleSheet + tokens) + the native scheme hook |
 | `@xoroh/kern-icons` | `packages/kern-icons` | Material Symbols registry and the `Icon` renderer (web + native) |
 | `@xoroh/kern-mcp` | `packages/mcp` | MCP server: components, tokens, themes, icons, blocks, install plans, validation |
-| `@xoroh/kern-contracts` | `packages/kern-contracts` | Versioned contract schema: provider/component/block/icon/install metadata types + validators. Pure: no React/DOM/RN |
+| `@xoroh/kern-contracts` | `packages/kern-contracts` | Versioned contract schema: component/block/icon/install/feedback metadata types + validators. Pure: no React/DOM/RN |
 | `@xoroh/kern-cli` | `packages/kern-cli` | `kern` installer (init/add/list/diff/upgrade) + programmatic API; transactional installs, receipt v2, bundled registry payload |
 
 Seven packages publish; each versions independently.
@@ -111,7 +111,7 @@ bun run typecheck
 bun run test:all
 bun run check:kern       # M3 contract: roles, tokens, shape scale
 bun run check:contrast # WCAG across presets x modes x contrast levels
-bun run check:publish  # publint + are-the-types-wrong, all 6 packages
+bun run check:publish  # publint + are-the-types-wrong, all 7 packages
 ```
 
 ## License

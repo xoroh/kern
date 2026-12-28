@@ -211,7 +211,7 @@ for (const manifestFile of manifestFiles) {
     // path; the export may live in a sibling file on the same platform).
     let fileKey = `${plat}:${row.path}`;
     let fileEntry = data.get(fileKey);
-    if (!fileEntry || !fileEntry.componentExports.includes(row.export)) {
+    if (!fileEntry?.componentExports.includes(row.export)) {
       const alt = [...data.values()].find(
         (e) => e.platform === plat && e.componentExports.includes(row.export),
       );

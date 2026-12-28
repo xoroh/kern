@@ -295,7 +295,6 @@ jobs:
       matrix:
         dir:
           - packages/kern-tokens
-          - packages/kern-m3
           - packages/kern
           - packages/kern-icons
           - packages/kern-native

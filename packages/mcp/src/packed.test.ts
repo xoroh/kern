@@ -159,8 +159,7 @@ describe.skipIf(!ONLINE)(
         expect(existsSync(serverPath)).toBe(true);
         const dataCalls = [
           { name: "list_components", arguments: {} },
-          { name: "list_components", arguments: { system: "kern-m3" } },
-          { name: "list_components", arguments: { system: "nope" } },
+          { name: "list_components", arguments: { platform: "web" } },
           { name: "get_component", arguments: { name: "button" } },
           { name: "install_plan", arguments: { name: "button" } },
           { name: "get_tokens", arguments: { preset: "base" } },
@@ -176,18 +175,14 @@ describe.skipIf(!ONLINE)(
         const payload = (i: number) => byCall.get(i) as Record<string, unknown>;
 
         // Registry, tokens, DTCG, themes, blocks, audit: DATA, no checkout.
-        for (const i of [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+        for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
           expect("error" in payload(i), `call ${i} errored`).toBe(false);
         }
         expect((payload(0) as { count: number }).count).toBeGreaterThan(100);
-        expect((payload(5) as { tokens: unknown }).tokens).toBeDefined();
-        expect((payload(9) as { count: number }).count).toBeGreaterThan(0);
-        // Unknown system resolves against the bundled registry, packed.
-        expect(payload(2)).toMatchObject({
-          error: expect.stringContaining('unknown system "nope"'),
-        });
+        expect((payload(4) as { tokens: unknown }).tokens).toBeDefined();
+        expect((payload(8) as { count: number }).count).toBeGreaterThan(0);
         // Component sources are never embedded: explicit pointer, not a crash.
-        expect(payload(3)).toMatchObject({
+        expect(payload(2)).toMatchObject({
           sourceCode: expect.stringContaining("(not bundled"),
         });
         // Optional packages absent in the fixture: explicit errors by design.

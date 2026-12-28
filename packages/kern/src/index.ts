@@ -1,9 +1,7 @@
 // "@xoroh/kern" — web components (React, Base UI behaviors, Kern tokens).
 
-// Registers NOTHING with the theme resolver (decision 010): a renderer must
-// not choose a design system for the app that imports it. Apps that want M3
-// call `registerM3()` from `@xoroh/kern-m3` once at entry; an unregistered
-// theme id fails loud at resolve time.
+// "@xoroh/kern" — Material Design 3 web components and theme runtime.
+// Material 3 tokens and presets ship built into @xoroh/kern-tokens (ADR-022).
 
 export * from "./components/index";
 export * from "./tokens";

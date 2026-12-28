@@ -11,9 +11,6 @@
  * records so a generator cannot emit a half-row that reads as complete.
  */
 
-/** Design-system identity, e.g. `"material-3"`. Never a renderer or preset. */
-export type DesignSystemId = string;
-
 export type Renderer = "web" | "native";
 export type ComponentStatus = "real" | "stub";
 /** Where the export is published from. */
@@ -40,8 +37,6 @@ export type DependencySet = {
 
 export type ComponentRecord = {
   schemaVersion: string;
-  /** Design system this component implements, e.g. `"material-3"`. */
-  designSystem: DesignSystemId;
   renderer: Renderer;
   /** Registry name, e.g. `"rich-tooltip"`. */
   name: string;
@@ -81,8 +76,6 @@ function fail(what: string): never {
 /** Fail-loud validation for a component record. Returns the record. */
 export function defineComponent(record: ComponentRecord): ComponentRecord {
   if (!record.schemaVersion.trim()) fail("schemaVersion is blank");
-  if (!NAME_RE.test(record.designSystem))
-    fail(`designSystem is ${record.designSystem}`);
   if (record.renderer !== "web" && record.renderer !== "native") {
     fail(`renderer is ${record.renderer}`);
   }

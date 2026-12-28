@@ -20,13 +20,11 @@ resolve the same scheme, so a token change lands everywhere at once.
 
 | Package | Directory | Renderer | Owns |
 | --- | --- | --- | --- |
-| `@xoroh/kern-tokens` | `packages/kern-tokens` | platform-free | `tokens.json` (canonical source), theme presets, contrast overlays, tones, feedback spec, variant registry, generated CSS |
-| `@xoroh/kern-m3` | `packages/kern-m3` | platform-free | Material Design 3 preset tables, themes, and M3 algorithms |
-| `@xoroh/kern-contracts` | `packages/kern-contracts` | platform-free | Provider/component/block/icon/install record schemas + validators |
+| `@xoroh/kern-tokens` | `packages/kern-tokens` | platform-free | `tokens.json` (canonical source), Material Design 3 role tables, presets, contrast overlays, seed-theme generator, tones, feedback spec, expressive shapes, generated CSS |
+| `@xoroh/kern-contracts` | `packages/kern-contracts` | platform-free | Component/block/icon/install/feedback record schemas + validators |
 | `@xoroh/kern` | `packages/kern` | web (DOM) | The web component set, the web theme runtime, `cn` helpers |
 | `@xoroh/kern/start` | `packages/kern/src/start` | web (DOM) | Composition: blocks, top app bar, navigation, panes, scaffolds, link seam |
-| `@xoroh/kern-native` | `packages/kern-native` | native (RN) | The React Native component set and the native scheme hook |
-| `@xoroh/kern-primitives` | `libs/kern-primitives` | platform-free | Renderer-agnostic behaviour logic shared by the web and native renderers (see [`conventions/primitives.md`](conventions/primitives.md)) |
+| `@xoroh/kern-native` | `packages/kern-native` | native (RN) | The React Native component set and the native scheme hook (built on `@xoroh/axis`) |
 | `@xoroh/kern-icons` | `packages/kern-icons` | both | Material Symbols registry + `Icon` renderer (web and native) |
 | `@xoroh/kern-mcp` | `packages/mcp` | node | MCP server so agents can list components, fetch source, read tokens, audit screens |
 | `@xoroh/kern-cli` | `packages/kern-cli` | — | Unpublished installer (0.0.0): `kern create` scaffolds a new app, `kern init` configures an existing project, `kern add` vendors web components (`src/create.ts` + `create.test.ts`, `src/init.ts` + `init.test.ts`, `src/add.ts` + `add.test.ts`); receipts stamped from day one; `kern list` / `diff` / `upgrade` shipped |
@@ -183,7 +181,7 @@ reproducible.
 | `bun run check:generated` | fresh regeneration byte-matches committed artifacts |
 | `bun run check:kern` | Roles complete in every scheme; tokens only; shape scale only |
 | `bun run check:contrast` | 4.5:1 text and 3:1 UI across presets × modes × contrast |
-| `bun run check:publish` | `publint` + `are-the-types-wrong` on all eight publishable packages |
+| `bun run check:publish` | `publint` + `are-the-types-wrong` on all seven publishable packages |
 | `bun run icons:check` | Committed icon registry matches its source |
 
 `check:kern` and `check:contrast` are the design law made executable — the M3

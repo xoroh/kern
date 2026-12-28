@@ -16,7 +16,6 @@ import { schemaCompatible, versionCoordinates } from "./version";
 
 const component = (over: Partial<ComponentRecord> = {}): ComponentRecord => ({
   schemaVersion: "1.0.0",
-  designSystem: "material-3",
   renderer: "web",
   name: "rich-tooltip",
   export: "RichTooltip",
@@ -40,18 +39,6 @@ describe("component", () => {
         }),
       ).entrypoint,
     ).toBe("./start");
-  });
-
-  test("a blank designSystem fails", () => {
-    expect(() => defineComponent(component({ designSystem: "  " }))).toThrow(
-      "designSystem",
-    );
-  });
-
-  test("a second design system validates — identity is not hardcoded", () => {
-    expect(
-      defineComponent(component({ designSystem: "custom" })).designSystem,
-    ).toBe("custom");
   });
 
   test("replaces accepts a registry key and rejects garbage", () => {
@@ -110,7 +97,6 @@ describe("component", () => {
 describe("block", () => {
   const block = {
     schemaVersion: "1.0.0",
-    designSystem: "material-3",
     name: "auth-form",
     title: "Auth form",
     description: "Sign-in composed section.",
@@ -133,12 +119,6 @@ describe("block", () => {
 
   test("an empty file list fails — a block with no files installs nothing", () => {
     expect(() => defineBlock({ ...block, files: [] })).toThrow("files");
-  });
-
-  test("a blank designSystem fails", () => {
-    expect(() =>
-      defineBlock({ ...block, designSystem: "custom system" }),
-    ).toThrow("designSystem");
   });
 });
 
@@ -259,7 +239,6 @@ describe("schema.json", () => {
     // complete. This pins them together.
     for (const field of [
       "schemaVersion",
-      "designSystem",
       "renderer",
       "name",
       "export",
@@ -283,7 +262,6 @@ describe("schema.json", () => {
     // requires — see the sibling suites above for the behavioral halves.
     expect(props.block.required).toEqual([
       "schemaVersion",
-      "designSystem",
       "name",
       "title",
       "description",

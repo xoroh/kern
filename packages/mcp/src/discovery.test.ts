@@ -1,11 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import {
-  DEFAULT_SYSTEM,
   getBlock,
   getComponent,
   getIcon,
   installPlan,
-  knownSystems,
   listBlocks,
   listComponents,
   listIcons,
@@ -125,34 +123,23 @@ describe("install planning", () => {
   });
 });
 
-describe("system flag (decision 009)", () => {
-  it("the registry carries one known system, defaulted", () => {
-    expect(DEFAULT_SYSTEM).toBe("kern-m3");
-    expect(knownSystems()).toContain("kern-m3");
-  });
-
-  it("lists default to kern-m3 and refuses unknown systems", async () => {
+describe("material-3 discovery and IA tiers (decision 022)", () => {
+  it("lists all Material 3 components without a design-system flag", async () => {
     const def = await listComponents();
     expect("error" in def).toBe(false);
     if ("error" in def) return;
-    expect(def.system).toBe("kern-m3");
     expect(def.count).toBeGreaterThan(100);
-    expect(def.components.every((c) => c.system === "kern-m3")).toBe(true);
-    const explicit = await listComponents("web", "kern-m3");
-    expect("error" in explicit).toBe(false);
-    const miss = await listComponents("web", "nope");
-    expect(miss).toMatchObject({
-      error: expect.stringContaining('unknown system "nope"'),
-    });
+    const web = await listComponents("web");
+    expect("error" in web).toBe(false);
   });
 
   it("filters one IA tier at a time (D1003/D1004)", async () => {
-    const core = await listComponents(undefined, "kern-m3", "core");
+    const core = await listComponents(undefined, "core");
     expect("error" in core).toBe(false);
     if ("error" in core) return;
     expect(core.count).toBeGreaterThan(0);
     expect(core.components.every((c) => c.tier === "core")).toBe(true);
-    const composite = await listComponents(undefined, "kern-m3", "component");
+    const composite = await listComponents(undefined, "component");
     expect("error" in composite).toBe(false);
     if ("error" in composite) return;
     expect(composite.count).toBeGreaterThan(0);
@@ -165,32 +152,25 @@ describe("system flag (decision 009)", () => {
     const all = await listComponents();
     if ("error" in all) return;
     expect(core.count + composite.count).toBe(all.count);
-    const bad = await listComponents(undefined, "kern-m3", "blocks" as never);
+    const bad = await listComponents(undefined, "blocks" as never);
     expect(bad).toMatchObject({
       error: expect.stringContaining('unknown tier "blocks"'),
     });
   });
 
-  it("gets default to kern-m3 and refuses unknown systems", async () => {
+  it("gets a component directly without a system parameter", async () => {
     const hit = await getComponent("button");
     expect("error" in hit).toBe(false);
     if ("error" in hit) return;
-    expect(hit.system).toBe("kern-m3");
-    expect(await getComponent("button", "web", "nope")).toMatchObject({
-      error: expect.stringContaining('unknown system "nope"'),
-    });
+    expect(hit.name).toBe("button");
   });
 
-  it("plans default to kern-m3 with system-labelled commands", async () => {
+  it("plans a component install with clean kern add commands", async () => {
     const plan = await installPlan("button");
     expect("error" in plan).toBe(false);
     if ("error" in plan) return;
-    expect(plan.system).toBe("kern-m3");
     const commands =
       plan.evidence === "resolved-closure" ? plan.instructions : [plan.command];
-    expect(commands[0]).toContain("--system kern-m3");
-    expect(await installPlan("button", "web", "nope")).toMatchObject({
-      error: expect.stringContaining('unknown system "nope"'),
-    });
+    expect(commands[0]).toBe("kern add button --platform web");
   });
 });

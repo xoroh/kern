@@ -1,9 +1,6 @@
-import {
-  type CustomTheme,
-  defineThemePreset,
-  hctSchemeRoles,
-} from "@xoroh/kern-tokens";
+import { hctSchemeRoles } from "./hct";
 import { M3_ROLES } from "./kern-roles";
+import { type CustomTheme, defineThemePreset } from "./resolve";
 
 export type SeedThemeOptions = {
   /** Human label for docs/manifests. Defaults to `Seed <hex>`. */

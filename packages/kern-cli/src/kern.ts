@@ -63,18 +63,6 @@ function tierFlag(): "core" | "component" | "components" | "blocks" | "all" {
   return value as "core" | "component" | "blocks" | "all";
 }
 
-function systemFlag(): string | undefined {
-  const value = flagValue("--system");
-  if (value === undefined) return undefined;
-  // Format-guard only; existence is resolved against the registry (which
-  // names what it carries) by add/list below. No aliases, no fallbacks.
-  if (!/^[a-z][a-z0-9-]{1,31}$/.test(value)) {
-    console.error(`kern: --system is a design-system id, not "${value}".`);
-    process.exit(1);
-  }
-  return value;
-}
-
 function pmFlag(): "bun" | "npm" | "pnpm" | "yarn" | undefined {
   const value = flagValue("--pm");
   if (value === undefined) return undefined;
@@ -99,10 +87,10 @@ function usage(): never {
       scaffold a new app (refuses if <name> exists — use init there instead)
   kern init <dir> [--from <workspace>] [--registry] [--force] [--pm bun|npm|pnpm|yarn] [--preset <id>]
       scaffold the starter into an existing project: install → run → themed screen (writes kern.json)
-  kern add <name> [--dest <dir>] [--platform web|native] [--system <id>] [--self-contained]
+  kern add <name> [--dest <dir>] [--platform web|native] [--self-contained]
       vendor a component or block + closure (transactional: a late failure
       writes nothing)
-  kern list [--platform web|native|all] [--system <id>] [--tier core|components|blocks]
+  kern list [--platform web|native|all] [--tier core|components|blocks]
       what the registry holds, with platform, entrypoint, status and tier
   kern diff [--dest <dir>]
       receipt vs destination: current, customized, removed
@@ -123,11 +111,10 @@ Options:
   --registry         emit versioned dep names instead of file: (post-publish; 404s until then)
   --force            scaffold over a non-empty dir (same kern version only)
   --pm <m>           package manager for scaffold instructions: bun (default), npm, pnpm, yarn
-  --preset <id>      design-system preset pinned into kern.json (default: material-3)
+  --preset <id>      Material 3 theme preset pinned into kern.json (default: material-3)
   --dest <dir>       where vendored code lands (default: ./components/kern)
   --platform <p>     web (default) or native; native selects the native row first
   --tier <t>         list only one IA tier: core, components (composites) or blocks
-  --system <id>      design system to install from (default: kern-m3, the only current system)
   --self-contained   vendor the token CSS snapshot too (default: hybrid — values stayed depended)
   --apply            kern upgrade: perform the plan (default is dry-run)
 
@@ -190,7 +177,6 @@ try {
     if (!name) die("kern add: missing <name>.");
     const dest = flagValue("--dest");
     const platform = platformFlag();
-    const system = systemFlag();
     const selfContained = rest.includes("--self-contained");
     // Blocks and components share the `add` verb and the name space. A name
     // that exists in BOTH is refused rather than silently resolved to one:
@@ -211,8 +197,8 @@ try {
       );
     }
     const result = isBlock
-      ? addBlock(name, { dest, selfContained, platform, system })
-      : addComponent(name, { dest, selfContained, platform, system });
+      ? addBlock(name, { dest, selfContained, platform })
+      : addComponent(name, { dest, selfContained, platform });
     console.log(
       `kern add ${name}: vendored ${result.files.length} file(s)${isBlock ? " (block)" : ""} [${result.platform}]`,
     );
@@ -222,14 +208,13 @@ try {
     for (const line of result.instructions) console.log(`  ${line}`);
   } else if (cmd === "list") {
     const platform = platformFlag() ?? "all";
-    const system = systemFlag();
     const tier = tierFlag();
     if (tier === "blocks") {
       for (const line of listBlocks()) console.log(line);
     } else {
       const rowTier =
         tier === "components" ? "component" : (tier as "core" | "all");
-      for (const line of listComponents({ platform, system, tier: rowTier }))
+      for (const line of listComponents({ platform, tier: rowTier }))
         console.log(line);
       if (tier === "all") {
         console.log("--- blocks ---");

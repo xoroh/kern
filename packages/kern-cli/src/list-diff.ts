@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadBlocks } from "./blocks.js";
-import { loadRegistry, resolveSystem, WORKSPACE_ROOT } from "./manifest.js";
+import { loadRegistry, WORKSPACE_ROOT } from "./manifest.js";
 import { readReceipt } from "./receipt.js";
 
 function sha16(bytes: string): string {
@@ -25,8 +25,6 @@ function sha16(bytes: string): string {
 export type ListOptions = {
   root?: string;
   platform?: "web" | "native" | "all";
-  /** Design system to list (decision 009). Default: the only current system. */
-  system?: string;
   /** IA tier to list (D1003/D1004). Default: all tiers. */
   tier?: "core" | "component" | "all";
 };
@@ -35,7 +33,6 @@ export function listComponents(
   opts: {
     root?: string;
     platform?: "web" | "native" | "all";
-    system?: string;
     tier?: "core" | "component" | "all";
   } = {},
 ): string[] {
@@ -44,17 +41,15 @@ export function listComponents(
   const platform = opts.platform ?? "all";
   const tier = opts.tier ?? "all";
   const { rows } = loadRegistry(root);
-  const system = resolveSystem(rows, opts.system);
   return rows
     .filter(
       (r) =>
         (platform === "all" || r.platform === platform) &&
-        r.system === system &&
         (tier === "all" || r.tier === tier),
     )
     .map(
       (r) =>
-        `${r.name} — ${r.export} (${r.platform}, ${r.entrypoint}, ${r.status}, ${r.system}, ${r.tier})`,
+        `${r.name} — ${r.export} (${r.platform}, ${r.entrypoint}, ${r.status}, ${r.tier})`,
     )
     .sort();
 }

@@ -103,7 +103,6 @@ function packWithNpm(dir) {
 const MANIFESTS = [
   "packages/kern",
   "packages/kern-tokens",
-  "packages/kern-m3",
   "packages/kern-native",
   "packages/kern-icons",
   "packages/mcp",

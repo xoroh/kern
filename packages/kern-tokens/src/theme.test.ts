@@ -1,5 +1,5 @@
-import { defineThemePreset, resolveTheme, varName } from "@xoroh/kern-tokens";
 import { describe, expect, it } from "vitest";
+import { defineThemePreset, resolveTheme, varName } from "./index";
 import { themes } from "./themes";
 
 describe("resolveTheme", () => {

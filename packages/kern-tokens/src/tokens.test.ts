@@ -1,5 +1,5 @@
-import { resolveTheme, varName } from "@xoroh/kern-tokens";
 import { describe, expect, it } from "vitest";
+import { resolveTheme, varName } from "./index";
 import { themes } from "./themes";
 
 const kern = themes["material-3"] as unknown as {

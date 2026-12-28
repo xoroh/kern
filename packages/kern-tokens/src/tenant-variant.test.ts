@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import {
   assertCompleteScheme,
   getVariant,
@@ -5,8 +6,7 @@ import {
   registerVariant,
   resolveThemeDetails,
   resolveThemeLayers,
-} from "@xoroh/kern-tokens";
-import { describe, expect, it } from "vitest";
+} from "./index";
 
 /**
  * U3 (kern-oss-upstream-v1): tenant partial-scheme register + completeness

@@ -26,7 +26,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { KERN_ELEVATION_COMPONENTS } from "../packages/kern-m3/src/kern-elevation.ts";
+import { KERN_ELEVATION_COMPONENTS } from "../packages/kern-tokens/src/kern-elevation.ts";
 import { classifyElevation } from "./lib/elevation-audit.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,7 +39,7 @@ const manifest = readFileSync(
 );
 const rows = [
   ...manifest.matchAll(
-    /name:\s*"([^"]+)",\s*export:\s*"[^"]+",\s*platform:\s*"(web|native)",\s*system:\s*"[^"]+",\s*entrypoint:\s*"[^"]+",\s*path:\s*"([^"]+)"/g,
+    /name:\s*"([^"]+)",\s*export:\s*"[^"]+",\s*platform:\s*"(web|native)",\s*entrypoint:\s*"[^"]+",\s*path:\s*"([^"]+)"/g,
   ),
 ].map((m) => ({ name: m[1], platform: m[2], path: m[3] }));
 const webConcepts = [

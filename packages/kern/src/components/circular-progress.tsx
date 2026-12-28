@@ -5,7 +5,7 @@ import {
   isLoadingStyleRendered,
   type LoadingIndicatorStyle,
   resolveFeedbackVariant,
-} from "@xoroh/kern-m3";
+} from "@xoroh/kern-tokens";
 import type { ComponentPropsWithRef, CSSProperties } from "react";
 import { cn } from "../utils/cn";
 

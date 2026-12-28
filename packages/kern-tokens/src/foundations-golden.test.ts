@@ -1,10 +1,5 @@
-import {
-  type Contrast,
-  type Mode,
-  resolveThemeDetails,
-  tokens,
-} from "@xoroh/kern-tokens";
 import { describe, expect, test } from "vitest";
+import { type Contrast, type Mode, resolveThemeDetails, tokens } from "./index";
 
 /**
  * Foundation golden baseline (KERN-017) — the approved output snapshot every

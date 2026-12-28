@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { PortalHost } from "@xoroh/axis";
-import React, { act, type ReactElement } from "react";
+import { act, type ReactElement } from "react";
 import { Pressable, Text } from "react-native";
 import { defaultScheme } from "../theme";
 import { Avatar } from "./avatar";
