@@ -80,7 +80,7 @@
     "@xoroh/kern-tokens": "workspace:*",
     "jest": "^30.5.2",
     "jest-util": "30.5.1",
-    "@jest/create-cache-key-function": "^29.7.0",
+    "@jest/create-cache-key-function": "^30.5.1",
     "react": "^19.3.0",
     "react-native": "^0.87.1",
     "react-test-renderer": "^19.3.0",
