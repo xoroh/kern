@@ -157,6 +157,9 @@ jobs:
       - name: Check no private kern imports leak
         run: bun run check:xoroh-leaks
 
+      - name: Check public repository hygiene
+        run: bun run check:hygiene
+
       - name: Check every check:* gate is actually invoked by CI
         run: bun run check:workflow
 
