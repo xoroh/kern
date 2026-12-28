@@ -112,9 +112,9 @@ export function BlocksIndex() {
                         </Link>
                       </h2>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
                       <code
-                        className={`inline-flex items-center rounded-(--sys-shape-corner-small) bg-(--sys-color-surface-container-high) px-3 py-1.5 ${T_CODE} ${INK}`}
+                        className={`inline-flex max-w-full items-center overflow-x-auto rounded-(--sys-shape-corner-small) bg-(--sys-color-surface-container-high) px-3 py-1.5 ${T_CODE} ${INK}`}
                       >
                         {installCommand(view.entry.name)}
                       </code>
@@ -128,7 +128,7 @@ export function BlocksIndex() {
                     {view.entry.description}
                   </p>
                   <div
-                    className={`flex flex-wrap items-center justify-center gap-4 p-8 ${STAGE}`}
+                    className={`flex min-w-0 max-w-full flex-wrap items-center justify-center gap-4 overflow-x-auto p-4 sm:p-8 ${STAGE}`}
                   >
                     {view.render()}
                   </div>
