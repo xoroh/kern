@@ -22,9 +22,9 @@
     "generate:routes": "tsr generate"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@tanstack/react-router": "^1.170.41",
-    "@tanstack/react-start": "^1.168.60",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-start": "^1.170.3",
     "@xoroh/kern": "workspace:*",
     "@xoroh/kern-icons": "workspace:*",
     "@xoroh/kern-mcp": "workspace:*",
@@ -32,21 +32,21 @@
     "@xoroh/kern-tokens": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-native-web": "^0.21.0"
+    "react-native-web": "^0.22.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "@tanstack/router-cli": "^1.132.0",
-    "@types/node": "^26.6.3",
-    "@types/react": "^19.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-cli": "^1.168.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.0.1",
-    "react-native-svg": "15.15.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react-native-svg": "15.16.2",
     "tailwindcss": "^4.0.0",
     "typescript": "5.9.3",
-    "vite": "^8.0.0",
-    "wrangler": "^4.70.0",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0",
     "@xoroh/axis": "^0.1.2"
   }
 }
