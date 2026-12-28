@@ -55,12 +55,12 @@
   },
   "dependencies": {
     "@xoroh/kern-contracts": "^0.0.0",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",
     "tsup": "^8.5.1",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vitest": "^5.0.2"
   }
 }
